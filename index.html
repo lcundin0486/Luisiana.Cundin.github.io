@@ -1,310 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Professional research and engineering portfolio of Luisiana X. Cundin.">
-<title>Luisiana X. Cundin | Research & Engineering</title>
-
-<style>
-:root {
-  --background: #0b1220;
-  --panel: #111d30;
-  --accent: #56b4e9;
-  --text: #e8edf4;
-  --muted: #9baabd;
-  --border: #26374c;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.7;
-}
-
-header {
-  border-bottom: 1px solid var(--border);
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.brand {
-  color: var(--text);
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-nav a, a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-nav a { color: var(--muted); }
-nav a:hover, a:hover { color: white; }
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 60px 25px;
-}
-
-.hero {
-  padding: 65px 0 75px;
-  border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-}
-
-h1 {
-  font-size: clamp(2.3rem, 6vw, 4.2rem);
-  line-height: 1.15;
-  margin: 15px 0;
-}
-
-h2 {
-  font-size: 1.8rem;
-  margin-bottom: 12px;
-}
-
-h3 { color: var(--accent); }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 1.1rem;
-  max-width: 750px;
-}
-
-.section { padding: 55px 0; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
-}
-
-.card p { color: var(--muted); }
-
-.publication {
-  border-bottom: 1px solid var(--border);
-  padding: 15px 0;
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--muted);
-  padding: 30px 15px;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 600px) {
-  header { padding: 18px 5%; }
-  nav { gap: 12px; font-size: 0.85rem; }
-  main { padding: 30px 20px; }
-  .hero { padding: 45px 0; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luisiana Cundin - Applied Physics & Mathematical Modeling</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/research-paper.css">
 </head>
-
 <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Luisiana Cundin</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<header>
-  <div class="brand">LUISIANA X. CUNDIN</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#engineering">Engineering</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero-title">Applied Physics · Mathematical Modeling · Engineering</h1>
+            <p class="hero-subtitle">
+                An interdisciplinary professional portfolio exploring mathematical physics, 
+                analytical methods, electromagnetic theory, biophysics, scientific computing, 
+                and engineering applications.
+            </p>
+        </div>
+    </header>
 
-<main>
+    <!-- Main Content -->
+    <main>
+        <!-- Professional Profile -->
+        <section id="profile" class="section">
+            <div class="container">
+                <h2 class="section-title">Professional Profile</h2>
+                <p class="section-text">
+                    My work spans applied physics, mathematical modeling, experimental research, 
+                    and engineering quality assurance. My interests include nonlinear differential 
+                    equations, Fourier analysis, integral transforms, electromagnetic phenomena, 
+                    and the application of mathematical methods to physical systems.
+                </p>
+                <p class="section-text">
+                    This website serves as a repository of research, technical investigations, 
+                    publications, computational work, and professional experience.
+                </p>
+            </div>
+        </section>
 
-<section class="hero">
-  <div class="eyebrow">Applied Physics · Mathematical Modeling · Engineering</div>
-  <h1>Research &amp; Engineering</h1>
-  <p class="subtitle">
-    An interdisciplinary professional portfolio exploring mathematical
-    physics, analytical methods, electromagnetic theory, biophysics,
-    scientific computing, and engineering applications.
-  </p>
-</section>
+        <!-- Research Areas -->
+        <section id="research" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Research & Mathematical Physics</h2>
+                
+                <div class="research-grid">
+                    <div class="research-card">
+                        <h3>Nonlinear PDEs</h3>
+                        <p>Nonlinear partial differential equations, analytical solutions, diffusion equations, and nonlinear evolution models.</p>
+                    </div>
+                    
+                    <div class="research-card">
+                        <h3>Fourier & Spectral Theory</h3>
+                        <p>Fourier transforms, spectral analysis, Hilbert transforms, Stieltjes transforms, and integral operator methods.</p>
+                    </div>
+                    
+                    <div class="research-card">
+                        <h3>Electromagnetic Theory</h3>
+                        <p>Electromagnetic propagation, dielectric response, field theory, and mathematical models of physical media.</p>
+                    </div>
+                    
+                    <div class="research-card">
+                        <h3>Biophysics</h3>
+                        <p>Biological tissue modeling, bioheat transfer, dosimetry, and electromagnetic interactions with biological systems.</p>
+                    </div>
+                </div>
 
-<section class="section" id="about">
-  <h2>Professional Profile</h2>
-  <p>
-    My work spans applied physics, mathematical modeling, experimental
-    research, and engineering quality assurance. My interests include
-    nonlinear differential equations, Fourier analysis, integral
-    transforms, electromagnetic phenomena, and the application of
-    mathematical methods to physical systems.
-  </p>
-  <p>
-    This website serves as a repository of research, technical
-    investigations, publications, computational work, and professional
-    experience.
-  </p>
-</section>
-
-<section class="section" id="research">
-  <h2>Research &amp; Mathematical Physics</h2>
-  <div class="grid">
-
-    <div class="card">
-      <h3>Nonlinear PDEs</h3>
-      <p>
-        Nonlinear partial differential equations, analytical solutions,
-        diffusion equations, and nonlinear evolution models.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Fourier &amp; Spectral Theory</h3>
-      <p>
-        Fourier transforms, spectral analysis, Hilbert transforms,
-        Stieltjes transforms, and integral operator methods.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Electromagnetic Theory</h3>
-      <p>
-        Electromagnetic propagation, dielectric response, field theory,
-        and mathematical models of physical media.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Biophysics</h3>
-      <p>
-        Biological tissue modeling, bioheat transfer, dosimetry,
-        and electromagnetic interactions with biological systems.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" id="engineering">
-  <h2>Engineering &amp; Technical Applications</h2>
-  <div class="grid">
-
-    <div class="card">
-      <h3>Electrical Insulation</h3>
-      <p>
-        Insulation systems, dielectric behavior, stress grading,
-        partial discharge, and technical failure analysis.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Quality Assurance</h3>
-      <p>
-        Construction inspection, engineering quality assurance,
-        contractual compliance, and technical documentation.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Experimental Research</h3>
-      <p>
-        Experimental design, statistical analysis, laboratory
-        research, and multidisciplinary scientific investigation.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Scientific Computing</h3>
-      <p>
-        Mathematica, Python, MATLAB, numerical methods,
-        computational modeling, and scientific visualization.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" id="publications">
-  <h2>Selected Publications</h2>
-
-  <div class="publication">
-    <a href="https://arxiv.org/abs/2409.01501" target="_blank">
-      Newell-Whitehead-Segel Equation: An Exact, Generalized Solution
-    </a>
-    <p>2024 · Mathematical Physics</p>
-  </div>
-
-  <div class="publication">
-    <a href="https://arxiv.org/abs/2108.10450" target="_blank">
-      A Novel Solution for the General Diffusion
-    </a>
-    <p>2021 · Mathematical Physics</p>
-  </div>
-
-  <div class="publication">
-    <a href="https://arxiv.org/abs/2008.01726" target="_blank">
-      General Solution for Generalised Newell-Whitehead-Segel Equations
-    </a>
-    <p>2020 · Mathematical Physics</p>
-  </div>
-
-  <p>
-    Additional publications, proceedings, and research contributions
-    will be organized in the publications archive.
-  </p>
-</section>
-
-<section class="section" id="contact">
-  <h2>Professional Contact</h2>
-  <p>
-    For research collaboration, technical inquiries, and professional
-    opportunities, please get in touch.
-  </p>
-  <p>Email: <span style="color:var(--muted)">Contact information to be added.</span></p>
-</section>
-
-</main>
-
-<footer>
-  © 2026 Luisiana X. Cundin · Research &amp; Engineering Portfolio
-</footer>
-
-</body>
-</html>
+                <h2 class="section-title" style="margin-top: 3rem;">Engineering & Technical Applications</h2>
+                
+                <div class="research-grid">
+                    <div class="research-card">
+                        <h3>Electrical Insulation</h3>
+                        <p>
