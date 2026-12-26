@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Paper Title] - Luisiana Cundin Portfolio</title>
+    <title>Kramers-Kronig Analysis - Luisiana Cundin</title>
     <link rel="stylesheet" href="../css/research-paper.css">
     <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- Navigation (same as template) -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="../index.html" class="nav-logo">Luisiana Cundin</a>
@@ -21,173 +21,136 @@
         </div>
     </nav>
 
-    <!-- Paper Header -->
     <header class="paper-header">
         <div class="container">
-            <span class="paper-type">[Article/Preprint/Book]</span>
-            <h1 class="paper-title">[Paper Title Here]</h1>
+            <span class="paper-type">Article</span>
+            <h1 class="paper-title">Kramers-Kronig Analysis of Biological Skin</h1>
             <div class="paper-meta">
-                <span class="paper-date">[Month Year]</span>
-                <span class="paper-venue">[Journal/Conference/Venue]</span>
+                <span class="paper-date">October 2010</span>
+                <span class="paper-venue">Available on arXiv</span>
             </div>
             <div class="paper-authors">
                 <strong>Authors:</strong> 
-                <span class="author primary">Luisiana Cundin</span>
-                <span class="co-authors">[, Co-author 1, Co-author 2]</span>
+                <span class="author primary">Luisiana Cundin</span>,
+                <span class="co-authors">William Roach</span>
             </div>
             <div class="paper-links">
-                <a href="[LINK_TO_PDF]" class="btn btn-primary" target="_blank">📄 Download PDF</a>
-                <a href="[RESEARCHGATE_LINK]" class="btn btn-secondary" target="_blank">ResearchGate</a>
-                <a href="[ARXIV_LINK]" class="btn btn-secondary" target="_blank">arXiv</a>
-                <a href="[DOI_LINK]" class="btn btn-secondary" target="_blank">DOI</a>
+                <a href="https://www.researchgate.net/publication/[YOUR-LINK]" class="btn btn-primary" target="_blank">📄 Download PDF</a>
+                <a href="https://arxiv.org/abs/[ARXIV-ID]" class="btn btn-secondary" target="_blank">arXiv</a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="paper-content">
         <div class="container">
             
-            <!-- Abstract Section -->
             <section class="paper-section abstract-section">
                 <h2>Abstract</h2>
                 <div class="abstract-text">
-                    <p>[Insert full abstract or summary here. Keep it concise but informative. This should give readers a clear understanding of what the paper accomplishes.]</p>
+                    <p>A treatise on the optical property of biological tissue is presented. Water is postulated to be a topological basis and serves to discriminate published skin data. Electromagnetic theory governing dielectric behavior is concisely detailed pertaining to certain optical constants and Kramers-Kronig relation. The Kramers-Kronig analysis reveals the complete electromagnetic response of biological tissue across the entire spectrum, from RF to optical frequencies.</p>
                 </div>
             </section>
 
-            <!-- Key Contributions -->
             <section class="paper-section contributions-section">
                 <h2>Key Contributions</h2>
                 <ul class="contributions-list">
-                    <li><strong>[Contribution 1]:</strong> [Brief description of first major contribution]</li>
-                    <li><strong>[Contribution 2]:</strong> [Brief description of second major contribution]</li>
-                    <li><strong>[Contribution 3]:</strong> [Brief description of third major contribution]</li>
+                    <li><strong>Full-Spectrum Analysis:</strong> Applied Kramers-Kronig relations to generate complete refractive index values across RF to optical frequencies</li>
+                    <li><strong>Stern Layer Identification:</strong> Identified cellular membrane capacitance as the confounding factor in low-frequency RF measurements</li>
+                    <li><strong>Data Reconciliation:</strong> Removed membrane effects to reveal true tissue dielectric properties</li>
+                    <li><strong>Theoretical Framework:</strong> Established water as the topological basis for discriminating published skin data</li>
                 </ul>
             </section>
 
-            <!-- Methodology -->
             <section class="paper-section methodology-section">
                 <h2>Methodology</h2>
                 <div class="methodology-content">
-                    <p>[Describe the approach, methods, and techniques used in this research. Include mathematical frameworks if relevant.]</p>
+                    <p>The Kramers-Kronig relations connect the real and imaginary parts of the complex refractive index through causality constraints. By applying these fundamental relations to experimental absorption data, we can derive the complete electromagnetic response.</p>
                     
-                    <!-- Optional: Mathematical Framework Box -->
                     <div class="math-box">
-                        <h3>Mathematical Framework</h3>
+                        <h3>Kramers-Kronig Relations</h3>
                         <div class="equation">
-                            <p>[Insert key equation(s) here using MathJax or images]</p>
+                            <p>n(ω) = 1 + (2/π) P ∫₀^∞ [ω'κ(ω')/(ω'² - ω²)] dω'</p>
                         </div>
-                        <p class="equation-note">[Explain the equation and its significance]</p>
+                        <p class="equation-note">where n is the refractive index, κ is the extinction coefficient, ω is angular frequency, and P denotes the Cauchy principal value.</p>
                     </div>
+                    
+                    <p><strong>Key Steps:</strong></p>
+                    <ol>
+                        <li>Collect experimental absorption data across multiple frequency ranges</li>
+                        <li>Identify and model Stern layer (cellular membrane) contribution at low frequencies</li>
+                        <li>Subtract membrane effects from total measured response</li>
+                        <li>Apply Kramers-Kronig transformation to obtain refractive index</li>
+                        <li>Validate against independent measurements</li>
+                    </ol>
                 </div>
             </section>
 
-            <!-- Results & Findings -->
             <section class="paper-section results-section">
                 <h2>Results & Findings</h2>
                 
-                <!-- Finding 1 -->
                 <div class="finding-card">
-                    <h3>Finding 1: [Title]</h3>
-                    <p>[Description of the finding]</p>
-                    <!-- Optional: Add figure -->
-                    <figure class="paper-figure">
-                        <img src="../images/papers/[paper-folder]/figure1.png" alt="[Description of figure]">
-                        <figcaption>Figure 1: [Caption describing the figure]</figcaption>
-                    </figure>
+                    <h3>Finding 1: Stern Layer Dominates Low-Frequency Response</h3>
+                    <p>Cellular membrane capacitance creates significant artifacts in RF measurements, masking the true dielectric properties of bulk tissue. Once removed, the underlying tissue response follows expected theoretical behavior.</p>
                 </div>
 
-                <!-- Finding 2 -->
                 <div class="finding-card">
-                    <h3>Finding 2: [Title]</h3>
-                    <p>[Description of the finding]</p>
+                    <h3>Finding 2: Complete Spectral Characterization</h3>
+                    <p>The analysis produces a self-consistent set of optical constants spanning from radio frequencies through visible light, enabling accurate modeling of tissue-electromagnetic interactions across all therapeutic and diagnostic bands.</p>
                 </div>
 
-                <!-- Add more findings as needed -->
-            </section>
-
-            <!-- Visualizations -->
-            <section class="paper-section visualizations-section">
-                <h2>Visualizations</h2>
-                <div class="figure-gallery">
-                    <figure class="gallery-item">
-                        <img src="../images/papers/[paper-folder]/plot1.png" alt="[Description]">
-                        <figcaption>Figure X: [Caption]</figcaption>
-                    </figure>
-                    <figure class="gallery-item">
-                        <img src="../images/papers/[paper-folder]/plot2.png" alt="[Description]">
-                        <figcaption>Figure Y: [Caption]</figcaption>
-                    </figure>
-                    <!-- Add more figures as needed -->
+                <div class="finding-card">
+                    <h3>Finding 3: Water as Topological Basis</h3>
+                    <p>Water content serves as the fundamental discriminator for tissue optical properties, providing a unifying framework for understanding variations across different tissue types and conditions.</p>
                 </div>
             </section>
 
-            <!-- Impact & Applications -->
             <section class="paper-section impact-section">
                 <h2>Impact & Applications</h2>
                 <div class="impact-grid">
                     <div class="impact-item">
                         <h4>🔬 Research Impact</h4>
-                        <p>[How this work advances the field]</p>
+                        <p>Provides rigorous foundation for biophysics research requiring accurate tissue electromagnetic properties. Extended in subsequent publications on THz radiation and bioheat transfer.</p>
                     </div>
                     <div class="impact-item">
                         <h4>⚙️ Practical Applications</h4>
-                        <p>[Real-world applications]</p>
+                        <p>Enables accurate dosimetry for electromagnetic therapies, improves medical imaging algorithms, and supports development of non-invasive diagnostic tools.</p>
                     </div>
                     <div class="impact-item">
-                        <h4>📊 Citations</h4>
-                        <p>[Number of citations if available]</p>
+                        <h4>📊 Follow-up Work</h4>
+                        <p>Led to extended analysis in "An electromagnetic model for biological tissue" (2011) and recent developments in "Biological_skin.pdf" (2026).</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Related Work -->
             <section class="paper-section related-section">
                 <h2>Related Publications</h2>
                 <ul class="related-list">
                     <li>
-                        <a href="[link-to-related-paper1.html]">[Related Paper Title 1]</a>
-                        <span class="related-year">(Year)</span>
+                        <a href="electromagnetic-model-tissue.html">An Electromagnetic Model for Biological Tissue</a>
+                        <span class="related-year">(2011)</span>
                     </li>
                     <li>
-                        <a href="[link-to-related-paper2.html]">[Related Paper Title 2]</a>
-                        <span class="related-year">(Year)</span>
+                        <a href="optical-properties-skin.html">Optical Property of Human Skin</a>
+                        <span class="related-year">(2009)</span>
+                    </li>
+                    <li>
+                        <a href="biological-skin-2026.html">Biological Skin: Stern Layer Implications</a>
+                        <span class="related-year">(2026)</span>
                     </li>
                 </ul>
-            </section>
-
-            <!-- Code & Data -->
-            <section class="paper-section code-section">
-                <h2>Code & Data</h2>
-                <p>Supporting code and data are available at:</p>
-                <div class="code-links">
-                    <a href="[GITHUB_REPO_LINK]" class="btn btn-github" target="_blank">
-                        💻 View on GitHub
-                    </a>
-                    <a href="[DATA_LINK]" class="btn btn-secondary" target="_blank">
-                        📊 Download Data
-                    </a>
-                </div>
             </section>
 
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <p>&copy; 2026 Luisiana Cundin. All rights reserved.</p>
             <div class="footer-links">
-                <a href="mailto:[your-email]">Email</a>
-                <a href="[LINKEDIN_URL]" target="_blank">LinkedIn</a>
-                <a href="[RESEARCHGATE_URL]" target="_blank">ResearchGate</a>
+                <a href="mailto:your.email@example.com">Email</a>
+                <a href="https://www.researchgate.net/profile/Luisiana-Cundin" target="_blank">ResearchGate</a>
             </div>
         </div>
     </footer>
-
-    <!-- Optional: MathJax for equations -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </body>
 </html>
