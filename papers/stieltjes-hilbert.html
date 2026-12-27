@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analysis and Mathematica implementation of the alternate Hilbert transform in Stieltjes Integral Theorem & The Hilbert Transform by Luisiana Xavier Cundin and Norman Barsalou.">
+    <title>Stieltjes Integral Theorem &amp; The Hilbert Transform - Luisiana Cundin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/research-paper.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Luisiana Cundin</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#publications">Publications</a></li>
+                <li><a href="../resume.html">Résumé</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="paper-header">
+        <div class="container">
+            <span class="paper-type">Preprint</span>
+            <h1 class="paper-title">Stieltjes Integral Theorem &amp; The Hilbert Transform</h1>
+            <div class="paper-meta"><span>May 2011</span><span>arXiv:1105.4179</span><span>Mathematical physics</span></div>
+            <div class="paper-authors">
+                <strong>Authors:</strong>
+                <span class="author primary">Luisiana Xavier Cundin</span> and
+                <span class="co-authors">Norman Barsalou</span>
+            </div>
+            <div class="paper-links">
+                <a href="https://arxiv.org/abs/1105.4179" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on arXiv</a>
+                <a href="https://arxiv.org/pdf/1105.4179" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download PDF</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="paper-content">
+        <div class="container">
+            <section class="paper-section">
+                <h2>Overview</h2>
+                <div class="abstract-text">
+                    <p>The paper applies integration by parts (the Stieltjes integral theorem) to the classical Hilbert transform. The singular reciprocal kernel is replaced by a logarithmic kernel acting on the derivative of the signal. It then uses Fourier analysis to connect this alternate form to one-sided frequency selection, reports discrete-transform runtimes, and derives a contour-integral formula with a logarithmic kernel.</p>
+                </div>
+            </section>
+
+            <section class="paper-section">
+                <h2>Core Idea</h2>
+                <p>With the paper's sign convention, the classical Hilbert transform is</p>
+                <div class="math-box">
+                    <div class="equation"><p>H₁[f](x) = −(1/π) PV ∫<sub>−∞</sub><sup>∞</sup> f(t)/(x − t) dt</p></div>
+                    <p class="equation-note">PV denotes the Cauchy principal value at the singular point t = x.</p>
+                </div>
+                <p>The derivative of the logarithmic kernel is proportional to the reciprocal Hilbert kernel. Integration by parts therefore moves the derivative onto the signal and gives a logarithmic-kernel representation:</p>
+                <div class="math-box">
+                    <div class="equation"><p>H₂[f](x) = (1/π) PV ∫<sub>−∞</sub><sup>∞</sup> Log(x − t) f′(t) dt</p></div>
+                    <p class="equation-note">The complex logarithm is branch-dependent. Boundary terms, decay, and the choice of branch matter to the precise identity.</p>
+                </div>
+                <p>In Fourier space, the paper's equation (2.8) expresses the two branch choices as</p>
+                <div class="math-box">
+                    <div class="equation"><p>F{H₂,σ[f]}(s) = −i (sgn(s) + σ) F{f}(s), &nbsp; σ ∈ {−1, +1}</p></div>
+                    <p class="equation-note">For σ = +1, positive frequencies are retained and scaled by −2i; for σ = −1, negative frequencies are retained and scaled by +2i. The zero and Nyquist bins need an explicit discrete convention.</p>
+                </div>
+            </section>
+
+            <section class="paper-section">
+                <h2>Mathematica: Discrete Second-Form Transform</h2>
+                <p>This implementation applies the equation (2.8) multiplier to sampled data. It returns a complex list. The even-length Nyquist bin is assigned half weight, consistent with the usual discrete analytic-signal convention.</p>
+                <div class="code-panel">
+                    <h3>Transform function</h3>
+                    <pre><code>ClearAll[secondHilbertDiscrete];
+
+secondHilbertDiscrete::branch = "branch must be +1 or -1.";
+
+secondHilbertDiscrete[x_List, branch_: 1] := Module[
+  {n = Length[x], bins, signedBins, multiplier},
+
+  If[! MemberQ[{-1, 1}, branch],
+    Message[secondHilbertDiscrete::branch];
+    Return[$Failed]
+  ];
+
+  If[n == 0, Return[{}]];
+
+  bins = Range[0, n - 1];
+  signedBins = Map[
+    Function[k, If[k &lt;= Floor[(n - 1)/2], k, k - n]],
+    bins
+  ];
+
+  (* Equation (2.8): -i (Sign[frequency] + branch) *)
+  multiplier = -I (Sign[signedBins] + branch);
+
+  (* Half weight for the even-length Nyquist bin. *)
+  If[EvenQ[n], multiplier[[n/2 + 1]] = -I branch];
+
+  InverseFourier[
+    multiplier Fourier[x, FourierParameters -&gt; {0, -1}],
+    FourierParameters -&gt; {0, -1}
+  ]
+]</code></pre>
+                </div>
+
+                <div class="code-panel">
+                    <h3>Cosine check</h3>
+                    <pre><code>n = 256;
+k = 7;
+theta = 2 Pi k Range[0, n - 1]/n;
+x = Cos[theta];
+
+yMinus = secondHilbertDiscrete[x, -1];
+yPlus = secondHilbertDiscrete[x, 1];
+
+(* Both real parts should be Sin[theta]. *)
+Max[Abs[Re[yMinus] - Sin[theta]]]
+Max[Abs[Re[yPlus] - Sin[theta]]]
+
+(* Branch -1 carries +x in the imaginary part;
+   branch +1 carries -x. *)
+Max[Abs[Im[yMinus] - x]]
+Max[Abs[Im[yPlus] + x]]</code></pre>
+                </div>
+                <div class="analysis-note">
+                    <strong>Observed result:</strong> In the author's test, branch −1 produced the conventional Hilbert transform in the real component and the original real signal in the imaginary component. Branch +1 kept the same real component and reversed the imaginary component's sign. This is a 180° sign reversal of that component, not a full-cycle phase shift.
+                </div>
+            </section>
+
+            <section class="paper-section">
+                <h2>Analysis &amp; Findings</h2>
+                <div class="finding-card">
+                    <h3>1. A useful alternative representation</h3>
+                    <p>The integration-by-parts step replaces the singular reciprocal kernel with a logarithmic kernel and the signal derivative. This can be advantageous when the logarithmic form is easier to integrate or when the transform is implemented spectrally.</p>
+                </div>
+                <div class="finding-card">
+                    <h3>2. The branch choice encodes frequency direction</h3>
+                    <p>The equation (2.8) multiplier removes one frequency half-line, connecting the complex second-form output to analytic-signal and one-sided-spectrum ideas. The complex output should not be confused with the real-valued classical Hilbert transform alone.</p>
+                </div>
+                <div class="finding-card">
+                    <h3>3. The paper reports faster inverse transforms</h3>
+                    <p>On Mathematica 5.2 and the hardware described in the paper, the reported mean inverse-DFT runtime fell from 2.367 ms to 0.385 ms for the 2<sup>10</sup> case, and from 3283.840 ms to 740.877 ms for the 2<sup>20</sup> case. The authors attribute the gain to shortening the inverse-transform list after one frequency half is suppressed.</p>
+                    <p>These are historical, implementation-specific timings. Since the compared inverse-transform lengths differ, they demonstrate the benefit of that shortened-list implementation rather than a hardware-independent speed guarantee for the integral formula.</p>
+                </div>
+                <div class="finding-card">
+                    <h3>4. A logarithmic contour formula</h3>
+                    <p>The paper extends the logarithmic-kernel representation to a closed contour, proposing an alternative form of Cauchy's integral formula:</p>
+                    <div class="equation"><p>f(z) = −1/(2πi) ∮<sub>Γ</sub> Log(z − z′) f′(z′) dz′</p></div>
+                    <p>Its use depends on the contour, analyticity, and a consistent logarithm branch.</p>
+                </div>
+            </section>
+
+            <section class="paper-section">
+                <h2>Mathematical Reading Note</h2>
+                <div class="analysis-note">
+                    <p>The PDF's equations (2.8), (2.10), and (2.11) do not appear to agree on the coefficient of the local imaginary term. Equation (2.8)'s spectral multiplier gives a branch relation of the form H₂ = −H₁ ± if under its stated Fourier convention, while equation (2.11) prints ±2if. The Mathematica code above follows equation (2.8), which is also the form used to explain the observed branch outputs. A rigorous comparison should state the logarithm branch, transform convention, function decay assumptions, and treatment of zero frequency explicitly.</p>
+                </div>
+            </section>
+
+            <section class="paper-section related-section">
+                <h2>Related Work</h2>
+                <ul class="related-list">
+                    <li><a href="kramers-kronig.html">Kramers-Kronig Analysis of Biological Skin</a><span class="related-year">(2010)</span></li>
+                    <li><a href="electromagnetic-model.html">An Electromagnetic Model for Biological Tissue</a><span class="related-year">(2011)</span></li>
+                    <li><a href="nws-simpler-proof.html">Newell-Whitehead-Segel Equation: A Simpler Proof</a><span class="related-year">(2026)</span></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-layout">
+            <p>&copy; 2026 Luisiana Cundin</p>
+            <a href="../index.html">Portfolio home</a>
+        </div>
+    </footer>
+</body>
+</html>

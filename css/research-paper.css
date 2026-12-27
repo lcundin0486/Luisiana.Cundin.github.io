@@ -169,6 +169,41 @@
     margin: 1.5rem 0;
 }
 
+.code-panel {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border-radius: 8px;
+    background: #172033;
+    color: #e7ecf7;
+}
+
+.code-panel h3 {
+    margin: 0 0 0.8rem;
+    color: #cbd3ff;
+}
+
+.code-panel pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    tab-size: 2;
+}
+
+.code-panel code {
+    color: inherit;
+}
+
+.analysis-note {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid #667eea;
+    border-radius: 5px;
+    background: #f4f6ff;
+    color: #45516a;
+}
+
 .math-box h3 {
     color: #b8860b;
     margin-top: 0;
