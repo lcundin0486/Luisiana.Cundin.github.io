@@ -71,6 +71,20 @@
             </section>
 
             <section class="paper-section">
+                <h2>Wider Applications: Dawson's Integral</h2>
+                <p>The logarithmic kernel also connects the Hilbert transform to special functions. For the Gaussian f(t) = e<sup>−t²</sup>, its derivative gives the following real-line integral:</p>
+                <div class="math-box">
+                    <div class="equation"><p>∫<sub>−∞</sub><sup>∞</sup> (−2t)e<sup>−t²</sup> log|x − t| dt = 2√π F(x)</p></div>
+                    <p class="equation-note">For real x, Dawson's integral is F(x) = e<sup>−x²</sup> ∫<sub>0</sub><sup>x</sup> e<sup>u²</sup> du. The logarithmic singularity is integrable.</p>
+                </div>
+                <p>The same example has a complex boundary-value interpretation. For Im z &gt; 0, define the Gaussian's Cauchy transform C(z) = (1/2πi) ∫<sub>−∞</sub><sup>∞</sup> e<sup>−t²</sup>/(t − z) dt. Its upper boundary value is</p>
+                <div class="math-box">
+                    <div class="equation"><p>C(x + i0) = ½e<sup>−x²</sup> + (i/√π) F(x).</p></div>
+                </div>
+                <p>Thus the Gaussian and Dawson's integral appear together in one boundary value. Integration by parts expresses C using f′ and a complex logarithm; the logarithm's branch jump supplies the Gaussian term, while its real logarithmic part supplies the Dawson term. This illustrates a wider connection between logarithmic integrals, special functions, and complex boundary values, rather than a claim that the representation is always computationally faster.</p>
+            </section>
+
+            <section class="paper-section">
                 <h2>Mathematica: Discrete Second-Form Transform</h2>
                 <p>This implementation applies the equation (2.8) multiplier to sampled data. It returns a complex list. The even-length Nyquist bin is assigned half weight, consistent with the usual discrete analytic-signal convention.</p>
                 <div class="code-panel">
