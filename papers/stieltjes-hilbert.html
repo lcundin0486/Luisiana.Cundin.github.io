@@ -154,7 +154,10 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
                             <option value="1">+1</option>
                         </select>
                     </div>
-                    <canvas class="interactive-plot" id="hilbert-plot" role="img" aria-label="Signal, Hilbert transform, and second-form components"></canvas>
+                    <h4 class="interactive-plot-title">Input signal f</h4>
+                    <canvas class="interactive-plot" id="hilbert-input-plot" role="img" aria-label="Selected input signal"></canvas>
+                    <h4 class="interactive-plot-title">Computed transform outputs</h4>
+                    <canvas class="interactive-plot" id="hilbert-plot" role="img" aria-label="Classical Hilbert transform and real and imaginary parts of the second-form transform"></canvas>
                     <p class="interactive-result" id="hilbert-result" aria-live="polite"></p>
                 </article>
 
@@ -384,10 +387,12 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
             const [secondReal, secondImag] = secondForm(signal, branch);
             const indices = Array.from({ length: n }, (_, i) => i);
             drawChart(document.getElementById("hilbert-plot"), [
-                { name: "f", color: colors[0], values: indices.map(i => ({ x: i, y: signal[i] })) },
                 { name: "H₁[f]", color: colors[1], values: indices.map(i => ({ x: i, y: hilbert[i] })) },
                 { name: "Re H₂", color: colors[2], dash: true, values: indices.map(i => ({ x: i, y: secondReal[i] })) },
                 { name: "Im H₂", color: colors[3], values: indices.map(i => ({ x: i, y: secondImag[i] })) }
+            ], { xLabel: "sample index", digits: 1 });
+            drawChart(document.getElementById("hilbert-input-plot"), [
+                { name: "f(x)", color: colors[0], values: indices.map(i => ({ x: i, y: signal[i] })) }
             ], { xLabel: "sample index", digits: 1 });
             const realError = Math.max(...indices.map(i => Math.abs(hilbert[i] - secondReal[i])));
             const imagError = Math.max(...indices.map(i => Math.abs(secondImag[i] - (branch === -1 ? signal[i] : -signal[i]))));
@@ -401,11 +406,16 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
             const real = new Float64Array(half), imag = new Float64Array(half);
             for (let j = 0; j < half; j++) {
                 const k = half + j;
+                const endpointWeight = j === 0 ? 0.5 : 1;
                 real[j] = -spectrumImag[k];
                 imag[j] = spectrumReal[k];
+                if (j === 0) {
+                    real[j] -= spectrumImag[0];
+                    imag[j] += spectrumReal[0];
+                }
+                real[j] *= endpointWeight;
+                imag[j] *= endpointWeight;
             }
-            real[0] -= spectrumImag[0];
-            imag[0] += spectrumReal[0];
             fft(real, imag, true);
             return [real, imag];
         }
@@ -447,7 +457,7 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
             const n = 2 ** power;
             document.getElementById("benchmark-length").value = n.toLocaleString();
             const signal = Float64Array.from({ length: n }, (_, i) =>
-                Math.sin(2 * Math.PI * 17 * i / n) + 0.3 * Math.cos(2 * Math.PI * 43 * i / n));
+                0.25 + Math.sin(2 * Math.PI * 17 * i / n) + 0.3 * Math.cos(2 * Math.PI * 43 * i / n));
             classicalTransform(signal);
             fullSecondTransform(signal);
             shortenedSecondTransform(signal);
