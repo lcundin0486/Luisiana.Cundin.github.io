@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A full-spectrum Kramers-Kronig analysis of biological skin by Luisiana Cundin and William Roach.">
     <title>Kramers-Kronig Analysis - Luisiana Cundin</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/research-paper.css">
     <link rel="stylesheet" href="../css/main.css">
 </head>
-<body>
-    <!-- Navigation (same as template) -->
-    <nav class="navbar">
+<body class="kk-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="navbar" aria-label="Primary navigation">
         <div class="nav-container">
             <a href="../index.html" class="nav-logo">Luisiana Cundin</a>
             <ul class="nav-menu">
@@ -23,47 +24,120 @@
         </div>
     </nav>
 
-    <header class="paper-header">
+    <header class="paper-header kk-header">
         <div class="container">
-            <span class="paper-type">Article</span>
-            <h1 class="paper-title">Kramers-Kronig Analysis of Biological Skin</h1>
-            <div class="paper-meta">
-                <span class="paper-date">October 2010</span>
-                <span class="paper-venue">Available on arXiv</span>
-            </div>
-            <div class="paper-authors">
-                <strong>Authors:</strong> 
-                <span class="author primary">Luisiana Cundin</span>,
-                <span class="co-authors">William Roach</span>
-            </div>
-            <div class="paper-links">
-                <a href="https://arxiv.org/abs/1010.3752" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on arXiv</a>
-                <a href="https://www.researchgate.net/profile/Luisiana-Cundin" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">ResearchGate profile</a>
+            <div class="kk-header-grid">
+                <div class="kk-header-copy">
+                    <span class="paper-type">Article · 2010</span>
+                    <h1 class="paper-title">Kramers-Kronig Analysis of Biological Skin</h1>
+                    <p class="kk-deck">Recovering the complete electromagnetic response of tissue—from radio frequencies to visible light.</p>
+                    <div class="paper-meta">
+                        <span class="paper-date">October 2010</span>
+                        <span class="paper-venue">arXiv:1010.3752</span>
+                    </div>
+                    <div class="paper-authors">
+                        <strong>Authors:</strong>
+                        <span class="author primary">Luisiana Cundin</span>,
+                        <span class="co-authors">William Roach</span>
+                    </div>
+                    <div class="paper-links">
+                        <a href="https://arxiv.org/abs/1010.3752" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on arXiv</a>
+                        <a href="https://www.researchgate.net/profile/Luisiana-Cundin" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">ResearchGate profile</a>
+                    </div>
+                </div>
+                <figure class="spectrum-figure">
+                    <div class="spectrum-figure-heading"><span>THE SPECTRAL BRIDGE</span><span>RF → OPTICAL</span></div>
+                    <svg viewBox="0 0 520 280" role="img" aria-labelledby="spectrum-title spectrum-description">
+                        <title id="spectrum-title">Conceptual frequency range from radio to visible light</title>
+                        <desc id="spectrum-description">A schematic logarithmic frequency axis connecting radio frequencies, terahertz, infrared, and visible light.</desc>
+                        <defs>
+                            <linearGradient id="spectrumGradient" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#77d5cb"/>
+                                <stop offset=".36" stop-color="#85c9ed"/>
+                                <stop offset=".7" stop-color="#af9af1"/>
+                                <stop offset="1" stop-color="#f1a16d"/>
+                            </linearGradient>
+                        </defs>
+                        <g class="spectrum-grid">
+                            <line x1="32" y1="66" x2="488" y2="66"/>
+                            <line x1="32" y1="96" x2="488" y2="96"/>
+                            <line x1="32" y1="126" x2="488" y2="126"/>
+                            <line x1="32" y1="156" x2="488" y2="156"/>
+                        </g>
+                        <text class="axis-label" x="32" y="36">LOWER FREQUENCY</text>
+                        <text class="axis-label" x="488" y="36" text-anchor="end">HIGHER FREQUENCY</text>
+                        <rect class="spectrum-band" x="32" y="104" width="456" height="18" rx="9"/>
+                        <rect class="spectrum-band-core" x="32" y="104" width="456" height="18" rx="9"/>
+                        <g class="spectrum-ticks">
+                            <line x1="32" y1="98" x2="32" y2="130"/>
+                            <line x1="158" y1="98" x2="158" y2="130"/>
+                            <line x1="284" y1="98" x2="284" y2="130"/>
+                            <line x1="396" y1="98" x2="396" y2="130"/>
+                            <line x1="488" y1="98" x2="488" y2="130"/>
+                        </g>
+                        <g class="spectrum-annotations">
+                            <text x="32" y="160">RADIO / RF</text>
+                            <text x="158" y="160" text-anchor="middle">MICROWAVE</text>
+                            <text x="284" y="160" text-anchor="middle">TERAHERTZ</text>
+                            <text x="396" y="160" text-anchor="middle">INFRARED</text>
+                            <text x="488" y="160" text-anchor="end">VISIBLE</text>
+                        </g>
+                        <path class="spectrum-bracket" d="M45 206v9h91v-9"/>
+                        <text class="spectrum-callout" x="90" y="238" text-anchor="middle">Stern layer correction</text>
+                        <circle class="spectrum-dot" cx="45" cy="113" r="5"/>
+                        <circle class="spectrum-dot" cx="136" cy="113" r="5"/>
+                        <path class="spectrum-flow" d="M145 113h326"/>
+                        <path class="spectrum-arrow" d="m466 107 8 6-8 6"/>
+                    </svg>
+                    <figcaption>Conceptual frequency range · not digitized data from the paper</figcaption>
+                </figure>
             </div>
         </div>
     </header>
 
-    <main class="paper-content">
+    <section class="kk-facts" aria-label="Paper at a glance">
+        <div class="container kk-facts-inner">
+            <div><span>01</span><strong>2010</strong><small>Publication</small></div>
+            <div><span>02</span><strong>Biological skin</strong><small>System studied</small></div>
+            <div><span>03</span><strong>RF → optical</strong><small>Spectral span</small></div>
+            <div><span>04</span><strong>Causality</strong><small>Transform principle</small></div>
+        </div>
+    </section>
+
+    <nav class="kk-index" aria-label="On this page">
+        <div class="container kk-index-inner">
+            <span>ON THIS PAGE</span>
+            <a href="#overview">Overview</a>
+            <a href="#contributions">Contributions</a>
+            <a href="#method">Method</a>
+            <a href="#findings">Findings</a>
+            <a href="#impact">Impact</a>
+        </div>
+    </nav>
+
+    <main class="paper-content" id="main-content">
         <div class="container">
-            
-            <section class="paper-section abstract-section">
+            <section class="paper-section abstract-section" id="overview">
+                <p class="section-kicker">The central question</p>
                 <h2>Abstract</h2>
                 <div class="abstract-text">
                     <p>A treatise on the optical property of biological tissue is presented. Water is postulated to be a topological basis and serves to discriminate published skin data. Electromagnetic theory governing dielectric behavior is concisely detailed pertaining to certain optical constants and Kramers-Kronig relation. The Kramers-Kronig analysis reveals the complete electromagnetic response of biological tissue across the entire spectrum, from RF to optical frequencies.</p>
                 </div>
             </section>
 
-            <section class="paper-section contributions-section">
+            <section class="paper-section contributions-section" id="contributions">
+                <p class="section-kicker">What the work adds</p>
                 <h2>Key Contributions</h2>
                 <ul class="contributions-list">
-                    <li><strong>Full-Spectrum Analysis:</strong> Applied Kramers-Kronig relations to generate complete refractive index values across RF to optical frequencies</li>
-                    <li><strong>Stern Layer Identification:</strong> Identified cellular membrane capacitance as the confounding factor in low-frequency RF measurements</li>
-                    <li><strong>Data Reconciliation:</strong> Removed membrane effects to reveal true tissue dielectric properties</li>
-                    <li><strong>Theoretical Framework:</strong> Established water as the topological basis for discriminating published skin data</li>
+                    <li><span class="contribution-number">01</span><div><strong>Full-Spectrum Analysis</strong><p>Generated complete refractive index values across RF to optical frequencies.</p></div></li>
+                    <li><span class="contribution-number">02</span><div><strong>Stern Layer Identification</strong><p>Identified membrane capacitance as a confounding factor in low-frequency RF measurements.</p></div></li>
+                    <li><span class="contribution-number">03</span><div><strong>Data Reconciliation</strong><p>Removed membrane effects to reveal the true dielectric properties of bulk tissue.</p></div></li>
+                    <li><span class="contribution-number">04</span><div><strong>Theoretical Framework</strong><p>Established water as a topological basis for discriminating published skin data.</p></div></li>
                 </ul>
             </section>
 
-            <section class="paper-section methodology-section">
+            <section class="paper-section methodology-section" id="method">
+                <p class="section-kicker">How it works</p>
                 <h2>Methodology</h2>
                 <div class="methodology-content">
                     <p>The Kramers-Kronig relations connect the real and imaginary parts of the complex refractive index through causality constraints. By applying these fundamental relations to experimental absorption data, we can derive the complete electromagnetic response.</p>
@@ -76,49 +150,52 @@
                         <p class="equation-note">where n is the refractive index, κ is the extinction coefficient, ω is angular frequency, and P denotes the Cauchy principal value.</p>
                     </div>
                     
-                    <p><strong>Key Steps:</strong></p>
-                    <ol>
-                        <li>Collect experimental absorption data across multiple frequency ranges</li>
-                        <li>Identify and model Stern layer (cellular membrane) contribution at low frequencies</li>
-                        <li>Subtract membrane effects from total measured response</li>
-                        <li>Apply Kramers-Kronig transformation to obtain refractive index</li>
-                        <li>Validate against independent measurements</li>
+                    <ol class="method-steps">
+                        <li><span>Collect</span><p>Experimental absorption data across multiple frequency ranges</p></li>
+                        <li><span>Model</span><p>The Stern layer and cellular membrane contribution at low frequencies</p></li>
+                        <li><span>Separate</span><p>Membrane effects from the total measured tissue response</p></li>
+                        <li><span>Transform</span><p>Apply the Kramers-Kronig relations to obtain refractive index</p></li>
+                        <li><span>Validate</span><p>Check the spectral result against independent measurements</p></li>
                     </ol>
                 </div>
             </section>
 
-            <section class="paper-section results-section">
+            <section class="paper-section results-section" id="findings">
+                <p class="section-kicker">Principal findings</p>
                 <h2>Results & Findings</h2>
-                
-                <div class="finding-card">
-                    <h3>Finding 1: Stern Layer Dominates Low-Frequency Response</h3>
-                    <p>Cellular membrane capacitance creates significant artifacts in RF measurements, masking the true dielectric properties of bulk tissue. Once removed, the underlying tissue response follows expected theoretical behavior.</p>
-                </div>
-
-                <div class="finding-card">
-                    <h3>Finding 2: Complete Spectral Characterization</h3>
-                    <p>The analysis produces a self-consistent set of optical constants spanning from radio frequencies through visible light, enabling accurate modeling of tissue-electromagnetic interactions across all therapeutic and diagnostic bands.</p>
-                </div>
-
-                <div class="finding-card">
-                    <h3>Finding 3: Water as Topological Basis</h3>
-                    <p>Water content serves as the fundamental discriminator for tissue optical properties, providing a unifying framework for understanding variations across different tissue types and conditions.</p>
+                <div class="finding-grid">
+                    <div class="finding-card">
+                        <span class="finding-index">1</span>
+                        <h3>Stern Layer Dominates at Low Frequency</h3>
+                        <p>Cellular membrane capacitance creates artifacts in RF measurements, masking bulk tissue properties. Once removed, the underlying response follows expected theoretical behavior.</p>
+                    </div>
+                    <div class="finding-card">
+                        <span class="finding-index">2</span>
+                        <h3>Complete Spectral Characterization</h3>
+                        <p>The analysis produces a self-consistent set of optical constants spanning from radio frequencies through visible light.</p>
+                    </div>
+                    <div class="finding-card">
+                        <span class="finding-index">3</span>
+                        <h3>Water as Topological Basis</h3>
+                        <p>Water content provides a unifying discriminator for tissue optical properties across tissue types and conditions.</p>
+                    </div>
                 </div>
             </section>
 
-            <section class="paper-section impact-section">
+            <section class="paper-section impact-section" id="impact">
+                <p class="section-kicker">Why it matters</p>
                 <h2>Impact & Applications</h2>
                 <div class="impact-grid">
                     <div class="impact-item">
-                        <h4>🔬 Research Impact</h4>
+                        <h4><span aria-hidden="true">01</span> Research Impact</h4>
                         <p>Provides rigorous foundation for biophysics research requiring accurate tissue electromagnetic properties. Extended in subsequent publications on THz radiation and bioheat transfer.</p>
                     </div>
                     <div class="impact-item">
-                        <h4>⚙️ Practical Applications</h4>
+                        <h4><span aria-hidden="true">02</span> Practical Applications</h4>
                         <p>Enables accurate dosimetry for electromagnetic therapies, improves medical imaging algorithms, and supports development of non-invasive diagnostic tools.</p>
                     </div>
                     <div class="impact-item">
-                        <h4>📊 Follow-up Work</h4>
+                        <h4><span aria-hidden="true">03</span> Follow-up Work</h4>
                         <p>Led to extended analysis in "An electromagnetic model for biological tissue" (2011) and recent developments in "Biological_skin.pdf" (2026).</p>
                     </div>
                 </div>
@@ -138,7 +215,7 @@
     </main>
 
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-layout">
             <p>&copy; 2026 Luisiana Cundin. All rights reserved.</p>
             <div class="footer-links">
                 <a href="https://www.researchgate.net/profile/Luisiana-Cundin" target="_blank" rel="noopener noreferrer">ResearchGate</a>
