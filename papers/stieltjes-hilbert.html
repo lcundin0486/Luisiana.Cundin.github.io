@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Analysis and Mathematica implementation of the alternate Hilbert transform in Stieltjes Integral Theorem & The Hilbert Transform by Luisiana Xavier Cundin and Norman Barsalou.">
+    <meta name="description" content="Analysis of the logarithmic-kernel Hilbert transform, Fourier representation, Cauchy integral formula, and Mathematica implementation in Stieltjes Integral Theorem & The Hilbert Transform by Luisiana Xavier Cundin and Norman Barsalou.">
     <title>Stieltjes Integral Theorem &amp; The Hilbert Transform - Luisiana Cundin</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/main.css">
@@ -45,7 +45,8 @@
             <section class="paper-section">
                 <h2>Overview</h2>
                 <div class="abstract-text">
-                    <p>The paper applies integration by parts (the Stieltjes integral theorem) to the classical Hilbert transform. The singular reciprocal kernel is replaced by a logarithmic kernel acting on the derivative of the signal. It then uses Fourier analysis to connect this alternate form to one-sided frequency selection, reports discrete-transform runtimes, and derives a contour-integral formula with a logarithmic kernel.</p>
+                    <p>This paper presents a reformulation of the Hilbert transform obtained by applying the Stieltjes integral theorem, or integration by parts. The authors replace the classical Cauchy-principal-value kernel with a logarithmic kernel acting on the derivative of the signal, define a “second form” of the Hilbert transform, and examine its Fourier representation and complex-contour implications.</p>
+                    <p>Through Fourier analysis, the second form is shown to retain or suppress one side of the frequency spectrum according to a branch parameter. The paper also proposes an alternative logarithmic-kernel form of Cauchy’s integral formula and examines possible computational advantages for discrete data.</p>
                 </div>
             </section>
 
@@ -66,6 +67,7 @@
                     <div class="equation"><p>F{H₂,σ[f]}(s) = −i (sgn(s) + σ) F{f}(s), &nbsp; σ ∈ {−1, +1}</p></div>
                     <p class="equation-note">For σ = +1, positive frequencies are retained and scaled by −2i; for σ = −1, negative frequencies are retained and scaled by +2i. The zero and Nyquist bins need an explicit discrete convention.</p>
                 </div>
+                <p>Writing the classical Hilbert transform as H₁, the paper’s branch-dependent Fourier relations are used to connect the second form to H₁ and the original function. Depending on the sign and logarithm branch, the paper reports relations of the form H₂ = −H₁ ± 2if. Those coefficients should be interpreted together with the equations’ Fourier convention and zero-frequency treatment.</p>
             </section>
 
             <section class="paper-section">
@@ -142,8 +144,8 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
                 </div>
                 <div class="finding-card">
                     <h3>3. The paper reports faster inverse transforms</h3>
-                    <p>On Mathematica 5.2 and the hardware described in the paper, the reported mean inverse-DFT runtime fell from 2.367 ms to 0.385 ms for the 2<sup>10</sup> case, and from 3283.840 ms to 740.877 ms for the 2<sup>20</sup> case. The authors attribute the gain to shortening the inverse-transform list after one frequency half is suppressed.</p>
-                    <p>These are historical, implementation-specific timings. Since the compared inverse-transform lengths differ, they demonstrate the benefit of that shortened-list implementation rather than a hardware-independent speed guarantee for the integral formula.</p>
+                    <p>The paper’s computational motivation is that suppressing one half of the spectrum permits a shorter inverse transform on the retained spectral data. On Mathematica 5.2 and the hardware described in the paper, the reported mean inverse-DFT runtime fell from 2.367 ms to 0.385 ms for the 2<sup>10</sup> case, and from 3283.840 ms to 740.877 ms for the 2<sup>20</sup> case.</p>
+                    <p>These are historical, implementation-specific timings. A shortened inverse is useful when the application requires only the decimated half-spectrum output. Recovering every sample of a full complex output by combining reconstructed pieces can require additional inverse transforms and does not, by itself, guarantee a full-input-to-full-output speedup.</p>
                 </div>
                 <div class="finding-card">
                     <h3>4. A logarithmic contour formula</h3>

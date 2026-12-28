@@ -4,7 +4,9 @@
 
 /* Base Styles */
 .paper-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(153, 167, 255, 0.15), transparent 24rem),
+        linear-gradient(135deg, #111827 0%, #29366d 58%, #4d356f 100%);
     color: white;
     padding: 3rem 0;
     margin-bottom: 2rem;
@@ -115,7 +117,7 @@
 .paper-section {
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid #29344a;
 }
 
 .paper-section:last-child {
@@ -123,7 +125,7 @@
 }
 
 .paper-section h2 {
-    color: #667eea;
+    color: #aab6ff;
     font-size: 1.8rem;
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
@@ -133,7 +135,7 @@
 
 /* Abstract Section */
 .abstract-text {
-    background: #f8f9fa;
+    background: #141d2d;
     padding: 1.5rem;
     border-left: 4px solid #667eea;
     border-radius: 5px;
@@ -150,7 +152,7 @@
 .contributions-list li {
     padding: 1rem;
     margin-bottom: 1rem;
-    background: #f8f9fa;
+    background: #141d2d;
     border-radius: 5px;
     border-left: 4px solid #764ba2;
     line-height: 1.6;
@@ -162,8 +164,8 @@
 
 /* Math Box */
 .math-box {
-    background: #fff9e6;
-    border: 2px solid #ffd700;
+    background: #1b2030;
+    border: 2px solid #c9a84a;
     border-radius: 8px;
     padding: 1.5rem;
     margin: 1.5rem 0;
@@ -200,18 +202,19 @@
     padding: 1.25rem 1.5rem;
     border-left: 4px solid #667eea;
     border-radius: 5px;
-    background: #f4f6ff;
-    color: #45516a;
+    background: #182239;
+    color: #c7d0e7;
 }
 
 .math-box h3 {
-    color: #b8860b;
+    color: #e0c36b;
     margin-top: 0;
     margin-bottom: 1rem;
 }
 
 .equation {
-    background: white;
+    background: #101827;
+    color: #edf1ff;
     padding: 1rem;
     border-radius: 5px;
     text-align: center;
@@ -222,13 +225,13 @@
 .equation-note {
     margin-top: 1rem;
     font-style: italic;
-    color: #666;
+    color: #aeb7c9;
 }
 
 /* Finding Cards */
 .finding-card {
-    background: white;
-    border: 1px solid #e0e0e0;
+    background: #141d2d;
+    border: 1px solid #29344a;
     border-radius: 8px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -236,9 +239,14 @@
 }
 
 .finding-card h3 {
-    color: #764ba2;
+    color: #b2a0d8;
     margin-top: 0;
     margin-bottom: 1rem;
+    color: #b0bad0;
+}
+
+.paper-content {
+    color: #dce3f3;
 }
 
 /* Figures */
@@ -257,7 +265,7 @@
 .paper-figure figcaption {
     margin-top: 0.8rem;
     font-size: 0.95rem;
-    color: #666;
+    color: #aeb7c9;
     font-style: italic;
 }
 
@@ -283,7 +291,7 @@
 .gallery-item figcaption {
     margin-top: 0.8rem;
     font-size: 0.9rem;
-    color: #666;
+    color: #aeb7c9;
 }
 
 /* Impact Grid */
@@ -295,7 +303,7 @@
 }
 
 .impact-item {
-    background: #f8f9fa;
+    background: #141d2d;
     padding: 1.5rem;
     border-radius: 8px;
     border-top: 4px solid #667eea;
@@ -315,7 +323,7 @@
 
 .related-list li {
     padding: 0.8rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #29344a;
 }
 
 .related-list li:last-child {
@@ -323,7 +331,7 @@
 }
 
 .related-list a {
-    color: #667eea;
+    color: #aab6ff;
     text-decoration: none;
     font-weight: 600;
 }
@@ -333,7 +341,7 @@
 }
 
 .related-year {
-    color: #999;
+    color: #9da7ba;
     margin-left: 0.5rem;
 }
 

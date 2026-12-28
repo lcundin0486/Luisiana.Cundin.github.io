@@ -16,8 +16,8 @@ html {
 body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     line-height: 1.65;
-    color: #172033;
-    background: #fff;
+    color: #dce3f3;
+    background: #0b1120;
 }
 
 a {
@@ -142,12 +142,12 @@ a:focus-visible {
 }
 
 .section-alt {
-    background: #f5f7fb;
+    background: #101827;
 }
 
 .section-title {
     font-size: clamp(2rem, 4vw, 3.25rem);
-    color: #172033;
+    color: #f2f5ff;
     line-height: 1.12;
     letter-spacing: -0.035em;
     margin: 0.4rem 0 0;
@@ -158,12 +158,12 @@ a:focus-visible {
     font-size: 1.1rem;
     line-height: 1.8;
     margin-bottom: 1.5rem;
-    color: #555;
+    color: #b0bad0;
 }
 
 .section-intro {
     font-size: 1.1rem;
-    color: #666;
+    color: #abb5c9;
     margin-bottom: 2rem;
 }
 
@@ -176,11 +176,11 @@ a:focus-visible {
 }
 
 .research-card {
-    background: white;
+    background: #141d2d;
     padding: 2rem;
-    border: 1px solid #e5e8ef;
+    border: 1px solid #29344a;
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.04);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -190,7 +190,7 @@ a:focus-visible {
 }
 
 .research-card h3 {
-    color: #667eea;
+    color: #9faaff;
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
@@ -205,18 +205,18 @@ a:focus-visible {
 }
 
 .research-card p {
-    color: #666;
+    color: #b0bad0;
     line-height: 1.6;
 }
 
 /* Publication Cards */
 .publication-card {
-    background: white;
-    border: 1px solid #e0e0e0;
+    background: #141d2d;
+    border: 1px solid #29344a;
     border-radius: 8px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     position: relative;
     transition: box-shadow 0.3s ease;
 }
@@ -227,7 +227,7 @@ a:focus-visible {
 
 .publication-card.featured {
     border-left: 5px solid #667eea;
-    background: linear-gradient(to right, #f8f9ff, white);
+    background: linear-gradient(to right, #182239, #141d2d);
 }
 
 .publication-badge {
@@ -247,7 +247,7 @@ a:focus-visible {
 }
 
 .publication-card h3 a {
-    color: #2c3e50;
+    color: #f0f3ff;
     text-decoration: none;
     font-size: 1.4rem;
 }
@@ -271,7 +271,7 @@ a:focus-visible {
 }
 
 .publication-summary {
-    color: #555;
+    color: #b0bad0;
     line-height: 1.7;
     margin-bottom: 1rem;
 }
@@ -284,8 +284,8 @@ a:focus-visible {
 }
 
 .tag {
-    background: #f0f0f0;
-    color: #666;
+    background: #252f43;
+    color: #cbd3e4;
     padding: 0.3rem 0.8rem;
     border-radius: 15px;
     font-size: 0.85rem;
@@ -315,7 +315,7 @@ a:focus-visible {
 .pub-item {
     padding: 1.5rem;
     margin-bottom: 1rem;
-    background: white;
+    background: #141d2d;
     border-radius: 8px;
     border-left: 3px solid #e0e0e0;
     transition: border-color 0.3s ease;
@@ -330,7 +330,7 @@ a:focus-visible {
 }
 
 .pub-item h4 a {
-    color: #2c3e50;
+    color: #f0f3ff;
     text-decoration: none;
 }
 
@@ -345,7 +345,7 @@ a:focus-visible {
 }
 
 .pub-item p {
-    color: #666;
+    color: #b0bad0;
     font-size: 0.95rem;
 }
 
@@ -363,7 +363,7 @@ a:focus-visible {
 }
 
 .contact-card {
-    background: white;
+    background: #141d2d;
     padding: 2rem;
     border-radius: 8px;
     text-align: center;
@@ -377,7 +377,7 @@ a:focus-visible {
 }
 
 .contact-card a {
-    color: #2c3e50;
+    color: #eef2ff;
     text-decoration: none;
     font-weight: 600;
 }
@@ -426,7 +426,7 @@ a:focus-visible {
 
 /* Footer */
 .footer {
-    background: #2c3e50;
+    background: #070b14;
     color: white;
     padding: 2rem 0;
     text-align: center;
@@ -457,7 +457,7 @@ a:focus-visible {
 
 .profile-copy {
     font-size: 1.08rem;
-    color: #536076;
+    color: #b0bad0;
 }
 
 .profile-copy p + p {
@@ -492,7 +492,7 @@ a:focus-visible {
 }
 
 .contact-intro {
-    color: #536076;
+    color: #b0bad0;
     margin-top: 1.25rem;
     max-width: 520px;
 }
@@ -576,14 +576,14 @@ a:focus-visible {
 
 .resume-summary {
     padding: 2.5rem 0;
-    background: #f5f7fb;
-    border-bottom: 1px solid #e8ebf2;
+    background: #101827;
+    border-bottom: 1px solid #29344a;
 }
 
 .resume-summary p:last-child {
     max-width: 900px;
     margin-top: 0.5rem;
-    color: #45516a;
+    color: #b0bad0;
     font-size: 1.08rem;
 }
 
@@ -592,7 +592,7 @@ a:focus-visible {
 }
 
 .resume-section-alt {
-    background: #f5f7fb;
+    background: #101827;
 }
 
 .resume-section-heading {
@@ -601,14 +601,14 @@ a:focus-visible {
 
 .resume-section-heading h2 {
     margin-top: 0.35rem;
-    color: #172033;
+    color: #f2f5ff;
     font-size: clamp(1.8rem, 4vw, 2.5rem);
     letter-spacing: -0.03em;
     line-height: 1.15;
 }
 
 .resume-timeline {
-    border-left: 2px solid #dce2f0;
+    border-left: 2px solid #2b374d;
     margin-left: 0.45rem;
     padding-left: 1.6rem;
 }
@@ -629,7 +629,7 @@ a:focus-visible {
     left: -2.03rem;
     width: 0.7rem;
     height: 0.7rem;
-    border: 3px solid white;
+    border: 3px solid #0b1120;
     border-radius: 50%;
     background: #6674c7;
     content: "";
@@ -644,19 +644,19 @@ a:focus-visible {
 
 .resume-entry h3,
 .resume-education h3 {
-    color: #172033;
+    color: #f0f3ff;
     font-size: 1.2rem;
     line-height: 1.35;
 }
 
 .resume-employer {
     margin-top: 0.1rem;
-    color: #5966b3;
+    color: #aab6ff;
     font-weight: 700;
 }
 
 .resume-date {
-    color: #667085;
+    color: #9da7ba;
     font-size: 0.92rem;
     font-weight: 650;
     text-align: right;
@@ -665,14 +665,14 @@ a:focus-visible {
 
 .resume-context {
     margin: 0.35rem 0 0.6rem;
-    color: #69758b;
+    color: #9da7ba;
     font-size: 0.93rem;
 }
 
 .resume-entry ul,
 .resume-highlights {
     padding-left: 1.2rem;
-    color: #45516a;
+    color: #b0bad0;
 }
 
 .resume-entry li + li,
@@ -688,15 +688,15 @@ a:focus-visible {
 
 .resume-education {
     padding: 1.5rem;
-    border: 1px solid #e1e6f0;
+    border: 1px solid #29344a;
     border-radius: 9px;
-    background: white;
+    background: #141d2d;
     break-inside: avoid;
 }
 
 .resume-education p:last-child {
     margin-top: 0.65rem;
-    color: #59657a;
+    color: #b0bad0;
 }
 
 .resume-highlights {
@@ -706,13 +706,13 @@ a:focus-visible {
 
 .resume-highlights a,
 .resume-publications a {
-    color: #5264c2;
+    color: #aab6ff;
     font-weight: 650;
 }
 
 .resume-publications {
     padding-left: 1.6rem;
-    color: #45516a;
+    color: #b0bad0;
 }
 
 .resume-publications li {
@@ -733,10 +733,10 @@ a:focus-visible {
 
 .skill-list li {
     padding: 0.4rem 0.8rem;
-    border: 1px solid #e1e6f0;
+    border: 1px solid #29344a;
     border-radius: 99px;
-    background: white;
-    color: #45516a;
+    background: #141d2d;
+    color: #c2cbe0;
     font-size: 0.92rem;
 }
 
