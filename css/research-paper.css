@@ -114,6 +114,11 @@
     padding: 0 2rem;
 }
 
+.paper-content > .container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
 .paper-section {
     margin-bottom: 3rem;
     padding-bottom: 2rem;
@@ -204,6 +209,113 @@
     border-radius: 5px;
     background: #182239;
     color: #c7d0e7;
+}
+
+.interactive-card {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border: 1px solid #29344a;
+    border-radius: 10px;
+    background: #141d2d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.interactive-card h3 {
+    margin: 0 0 0.5rem;
+    color: #d8defe;
+}
+
+.interactive-card > p {
+    color: #b0bad0;
+}
+
+.interactive-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border: 1px solid #29344a;
+    border-radius: 8px;
+    background: #101827;
+}
+
+.interactive-controls label {
+    color: #dce3f3;
+    font-size: 0.92rem;
+    font-weight: 650;
+}
+
+.interactive-controls select {
+    max-width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #46536b;
+    border-radius: 5px;
+    background: #182239;
+    color: #f0f3ff;
+    font: inherit;
+}
+
+.interactive-controls input[type="range"] {
+    accent-color: #aab6ff;
+}
+
+.interactive-controls output {
+    color: #aab6ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.interactive-plot-title {
+    margin: 1.25rem 0 0.5rem;
+    color: #cbd3ff;
+    font-size: 1rem;
+}
+
+.interactive-button {
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    border-radius: 5px;
+    background: #667eea;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.interactive-button:hover,
+.interactive-button:focus-visible {
+    background: #788aff;
+}
+
+.interactive-plot {
+    display: block;
+    width: 100%;
+    height: 310px;
+    border: 1px solid #29344a;
+    border-radius: 7px;
+    background: #0e1625;
+}
+
+.interactive-plot.contour-plot {
+    height: 300px;
+}
+
+.interactive-plot.benchmark-plot {
+    height: 250px;
+}
+
+.interactive-result {
+    min-height: 1.6em;
+    margin: 0.9rem 0;
+    color: #dce3f3;
+    font-variant-numeric: tabular-nums;
+}
+
+.interactive-caveat {
+    margin-top: 0.75rem;
+    color: #98a5bd !important;
+    font-size: 0.9rem;
 }
 
 .math-box h3 {

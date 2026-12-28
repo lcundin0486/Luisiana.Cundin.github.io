@@ -146,6 +146,69 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
                 </div>
             </section>
 
+            <section class="paper-section interactive-section" aria-labelledby="interactive-title">
+                <h2 id="interactive-title">Interactive Demonstrations</h2>
+                <p>These browser demos make the paper’s Fourier and contour ideas tangible. They are explanatory numerical experiments, not proofs; the discrete FFT demo states its periodic-signal convention, and the contour demo uses a sampled principal logarithm.</p>
+
+                <article class="interactive-card">
+                    <h3>1. Hilbert transform and second-form branches</h3>
+                    <p>Compare the classical discrete Hilbert transform with the real and imaginary components of the paper’s second-form Fourier multiplier. The FFT treats the sampled signal as periodic, so endpoint discontinuities can create wraparound effects.</p>
+                    <div class="interactive-controls">
+                        <label for="hilbert-function">Test signal</label>
+                        <select id="hilbert-function">
+                            <option value="gaussian">Gaussian pulse</option>
+                            <option value="lorentzian">Lorentzian pulse</option>
+                            <option value="damped">Damped sinusoid</option>
+                        </select>
+                        <label for="hilbert-width">Width / decay <output id="hilbert-width-value">1.5</output></label>
+                        <input id="hilbert-width" type="range" min="0.5" max="4" step="0.1" value="1.5">
+                        <label for="hilbert-branch">Branch σ</label>
+                        <select id="hilbert-branch">
+                            <option value="-1">−1</option>
+                            <option value="1">+1</option>
+                        </select>
+                    </div>
+                    <h4 class="interactive-plot-title">Input signal f</h4>
+                    <canvas class="interactive-plot" id="hilbert-input-plot" role="img" aria-label="Selected input signal"></canvas>
+                    <h4 class="interactive-plot-title">Computed transform outputs</h4>
+                    <canvas class="interactive-plot" id="hilbert-plot" role="img" aria-label="Classical Hilbert transform and real and imaginary parts of the second-form transform"></canvas>
+                    <p class="interactive-result" id="hilbert-result" aria-live="polite"></p>
+                </article>
+
+                <article class="interactive-card">
+                    <h3>2. Measured FFT benchmark: full output vs. shortened inverse</h3>
+                    <p>This runs actual radix-2 FFTs in your browser. The shortened inverse reconstructs every other sample of the second-form output from its retained half-spectrum; its output is half as long as the full transform, so this is not an equal-output-size comparison.</p>
+                    <div class="interactive-controls">
+                        <label for="benchmark-power">Input length 2<sup>p</sup> <output id="benchmark-length">4,096</output></label>
+                        <input id="benchmark-power" type="range" min="8" max="18" step="1" value="12">
+                        <button class="interactive-button" id="run-benchmark" type="button">Run benchmark</button>
+                    </div>
+                    <canvas class="interactive-plot benchmark-plot" id="benchmark-plot" role="img" aria-label="Measured runtime of full and shortened FFT methods"></canvas>
+                    <p class="interactive-result" id="benchmark-result" aria-live="polite">Choose an input size and run the benchmark. Results vary with device and browser load.</p>
+                    <p class="interactive-caveat">Each timing includes a forward FFT. The shortened path uses one inverse FFT of length N/2 and returns N/2 complex samples; it does not produce the full second-form output. Timings are local measurements, not a guarantee of speedup.</p>
+                </article>
+
+                <article class="interactive-card">
+                    <h3>3. Logarithmic contour integral</h3>
+                    <p>Explore the proposed contour expression for a few analytic functions. The contour is a circle and the marked point is fixed at z = 0.2 + 0.1i.</p>
+                    <div class="interactive-controls">
+                        <label for="contour-function">Function</label>
+                        <select id="contour-function">
+                            <option value="square">f(z) = z²</option>
+                            <option value="exp">f(z) = eᶻ</option>
+                            <option value="sin">f(z) = sin(z)</option>
+                        </select>
+                        <label for="contour-radius">Contour radius <output id="contour-radius-value">1.5</output></label>
+                        <input id="contour-radius" type="range" min="0.5" max="3" step="0.1" value="1.5">
+                        <label for="contour-samples">Samples <output id="contour-samples-value">512</output></label>
+                        <input id="contour-samples" type="range" min="128" max="1024" step="128" value="512">
+                    </div>
+                    <canvas class="interactive-plot contour-plot" id="contour-plot" role="img" aria-label="Circular contour and evaluation point in the complex plane"></canvas>
+                    <p class="interactive-result" id="contour-result" aria-live="polite"></p>
+                    <p class="interactive-caveat">The numerical integral uses the principal complex logarithm at sampled points. A branch cut makes the logarithm discontinuous along some closed contours; its principal-value Riemann sum is illustrative and does not establish the stated formula for arbitrary contours or functions.</p>
+                </article>
+            </section>
+
             <section class="paper-section">
                 <h2>Analysis &amp; Findings</h2>
                 <div class="finding-card">
@@ -193,5 +256,355 @@ Max[Abs[Im[yPlus] + x]]</code></pre>
             <a href="../index.html">Portfolio home</a>
         </div>
     </footer>
+    <script>
+    (() => {
+        const colors = ["#aab6ff", "#f0b36b", "#75d6b2", "#e48da3"];
+        const complex = (re, im = 0) => ({ re, im });
+        const add = (a, b) => complex(a.re + b.re, a.im + b.im);
+        const multiply = (a, b) => complex(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+
+        function fft(real, imag, inverse = false) {
+            const n = real.length;
+            for (let i = 1, j = 0; i < n; i++) {
+                let bit = n >> 1;
+                for (; j & bit; bit >>= 1) j ^= bit;
+                j ^= bit;
+                if (i < j) {
+                    [real[i], real[j]] = [real[j], real[i]];
+                    [imag[i], imag[j]] = [imag[j], imag[i]];
+                }
+            }
+            for (let length = 2; length <= n; length <<= 1) {
+                const angle = (inverse ? 2 : -2) * Math.PI / length;
+                const stepReal = Math.cos(angle), stepImag = Math.sin(angle);
+                for (let start = 0; start < n; start += length) {
+                    let weightReal = 1, weightImag = 0;
+                    for (let j = 0; j < length / 2; j++) {
+                        const even = start + j, odd = even + length / 2;
+                        const tempReal = weightReal * real[odd] - weightImag * imag[odd];
+                        const tempImag = weightReal * imag[odd] + weightImag * real[odd];
+                        const evenReal = real[even], evenImag = imag[even];
+                        real[even] = evenReal + tempReal;
+                        imag[even] = evenImag + tempImag;
+                        real[odd] = evenReal - tempReal;
+                        imag[odd] = evenImag - tempImag;
+                        const nextReal = weightReal * stepReal - weightImag * stepImag;
+                        weightImag = weightReal * stepImag + weightImag * stepReal;
+                        weightReal = nextReal;
+                    }
+                }
+            }
+            if (inverse) {
+                for (let i = 0; i < n; i++) {
+                    real[i] /= n;
+                    imag[i] /= n;
+                }
+            }
+        }
+
+        function spectrum(signal) {
+            const real = Float64Array.from(signal), imag = new Float64Array(signal.length);
+            fft(real, imag);
+            return [real, imag];
+        }
+
+        function fullHilbert(signal) {
+            const [real, imag] = spectrum(signal), n = signal.length;
+            for (let k = 0; k < n; k++) {
+                const frequencySign = k === 0 || k === n / 2 ? 0 : (k < n / 2 ? 1 : -1);
+                const multiplier = -frequencySign;
+                const r = real[k], im = imag[k];
+                real[k] = -im * multiplier;
+                imag[k] = r * multiplier;
+            }
+            fft(real, imag, true);
+            return real;
+        }
+
+        function secondForm(signal, branch) {
+            const [real, imag] = spectrum(signal), n = signal.length;
+            for (let k = 0; k < n; k++) {
+                const frequencySign = k === 0 ? 0 : (k <= n / 2 ? 1 : -1);
+                const multiplier = k === n / 2 ? -branch : -(frequencySign + branch);
+                const r = real[k], im = imag[k];
+                real[k] = -im * multiplier;
+                imag[k] = r * multiplier;
+            }
+            fft(real, imag, true);
+            return [real, imag];
+        }
+
+        function drawChart(canvas, series, options = {}) {
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width) return;
+            const ratio = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * ratio);
+            canvas.height = Math.round((options.height || 310) * ratio);
+            const ctx = canvas.getContext("2d");
+            ctx.scale(ratio, ratio);
+            const width = rect.width, height = options.height || 310;
+            const pad = { left: 58, right: 20, top: 46, bottom: 42 };
+            const plotW = width - pad.left - pad.right, plotH = height - pad.top - pad.bottom;
+            ctx.clearRect(0, 0, width, height);
+            ctx.font = "12px system-ui, sans-serif";
+            ctx.fillStyle = "#aeb7c9";
+            ctx.strokeStyle = "#344058";
+            ctx.lineWidth = 1;
+            const all = series.flatMap(item => item.values.map(point => point.y)).filter(Number.isFinite);
+            let min = options.min ?? Math.min(...all), max = options.max ?? Math.max(...all);
+            if (max === min) { max += 1; min -= 1; }
+            const xMin = options.xMin ?? Math.min(...series.flatMap(item => item.values.map(point => point.x)));
+            const xMax = options.xMax ?? Math.max(...series.flatMap(item => item.values.map(point => point.x)));
+            const yMap = value => pad.top + (max - value) / (max - min) * plotH;
+            const xMap = value => pad.left + (value - xMin) / (xMax - xMin || 1) * plotW;
+            for (let tick = 0; tick <= 4; tick++) {
+                const y = pad.top + plotH * tick / 4;
+                const value = max - (max - min) * tick / 4;
+                ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
+                ctx.textAlign = "right"; ctx.fillText(value.toFixed(options.digits ?? 2), pad.left - 8, y + 4);
+            }
+            ctx.strokeStyle = "#73809a";
+            ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, height - pad.bottom); ctx.lineTo(width - pad.right, height - pad.bottom); ctx.stroke();
+            ctx.textAlign = "center"; ctx.fillStyle = "#aeb7c9";
+            ctx.fillText(options.xLabel || "sample", pad.left + plotW / 2, height - 9);
+            series.forEach((item, index) => {
+                ctx.strokeStyle = item.color || colors[index % colors.length];
+                ctx.lineWidth = item.width || 2;
+                ctx.setLineDash(item.dash ? [5, 4] : []);
+                ctx.beginPath();
+                item.values.forEach((point, i) => {
+                    const x = xMap(point.x), y = yMap(point.y);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.stroke(); ctx.setLineDash([]);
+                const legendX = pad.left + (index % 2) * plotW / 2;
+                ctx.fillStyle = item.color || colors[index % colors.length];
+                const legendY = 6 + Math.floor(index / 2) * 16;
+                ctx.fillRect(legendX, legendY, 12, 3);
+                ctx.textAlign = "left"; ctx.fillText(item.name, legendX + 16, legendY + 4);
+            });
+        }
+
+        function updateHilbert() {
+            const kind = document.getElementById("hilbert-function").value;
+            const width = Number(document.getElementById("hilbert-width").value);
+            const branch = Number(document.getElementById("hilbert-branch").value);
+            document.getElementById("hilbert-width-value").value = width.toFixed(1);
+            const n = 256;
+            const signal = Float64Array.from({ length: n }, (_, i) => {
+                const x = (i - n / 2) / 16;
+                if (kind === "gaussian") return Math.exp(-(x * x) / (2 * width * width));
+                if (kind === "lorentzian") return 1 / (1 + (x / width) ** 2);
+                return Math.exp(-width * Math.abs(x) / 4) * Math.sin(2 * x);
+            });
+            const hilbert = fullHilbert(signal);
+            const [secondReal, secondImag] = secondForm(signal, branch);
+            const indices = Array.from({ length: n }, (_, i) => i);
+            drawChart(document.getElementById("hilbert-plot"), [
+                { name: "H₁[f]", color: colors[1], values: indices.map(i => ({ x: i, y: hilbert[i] })) },
+                { name: "Re H₂", color: colors[2], dash: true, values: indices.map(i => ({ x: i, y: secondReal[i] })) },
+                { name: "Im H₂", color: colors[3], values: indices.map(i => ({ x: i, y: secondImag[i] })) }
+            ], { xLabel: "sample index", digits: 1 });
+            drawChart(document.getElementById("hilbert-input-plot"), [
+                { name: "f(x)", color: colors[0], values: indices.map(i => ({ x: i, y: signal[i] })) }
+            ], { xLabel: "sample index", digits: 1 });
+            const realError = Math.max(...indices.map(i => Math.abs(hilbert[i] - secondReal[i])));
+            const imagError = Math.max(...indices.map(i => Math.abs(secondImag[i] - (branch === -1 ? signal[i] : -signal[i]))));
+            document.getElementById("hilbert-result").textContent =
+                `Branch σ = ${branch}: max |H₁ − Re(H₂)| = ${realError.toExponential(2)}; ` +
+                `max imaginary-component relation error = ${imagError.toExponential(2)}.`;
+        }
+
+        function shortenedInverse(spectrumReal, spectrumImag) {
+            const n = spectrumReal.length, half = n / 2;
+            const real = new Float64Array(half), imag = new Float64Array(half);
+            for (let j = 0; j < half; j++) {
+                const k = half + j;
+                const endpointWeight = j === 0 ? 0.5 : 1;
+                real[j] = -spectrumImag[k];
+                imag[j] = spectrumReal[k];
+                if (j === 0) {
+                    real[j] -= spectrumImag[0];
+                    imag[j] += spectrumReal[0];
+                }
+                real[j] *= endpointWeight;
+                imag[j] *= endpointWeight;
+            }
+            fft(real, imag, true);
+            return [real, imag];
+        }
+
+        function classicalTransform(signal) {
+            const [real, imag] = spectrum(signal);
+            const n = real.length;
+            for (let k = 0; k < n; k++) {
+                const sign = k === 0 || k === n / 2 ? 0 : (k < n / 2 ? 1 : -1);
+                const factor = -sign, r = real[k], im = imag[k];
+                real[k] = -im * factor;
+                imag[k] = r * factor;
+            }
+            fft(real, imag, true);
+            return real;
+        }
+
+        function fullSecondTransform(signal) {
+            const [real, imag] = spectrum(signal);
+            const n = real.length;
+            for (let k = 0; k < n; k++) {
+                const sign = k === 0 ? 0 : (k <= n / 2 ? 1 : -1);
+                const factor = k === n / 2 ? 1 : -(sign - 1);
+                const r = real[k], im = imag[k];
+                real[k] = -im * factor;
+                imag[k] = r * factor;
+            }
+            fft(real, imag, true);
+            return [real, imag];
+        }
+
+        function shortenedSecondTransform(signal) {
+            const [real, imag] = spectrum(signal);
+            return shortenedInverse(real, imag);
+        }
+
+        function benchmarkRun() {
+            const power = Number(document.getElementById("benchmark-power").value);
+            const n = 2 ** power;
+            document.getElementById("benchmark-length").value = n.toLocaleString();
+            const signal = Float64Array.from({ length: n }, (_, i) =>
+                0.25 + Math.sin(2 * Math.PI * 17 * i / n) + 0.3 * Math.cos(2 * Math.PI * 43 * i / n));
+            classicalTransform(signal);
+            fullSecondTransform(signal);
+            shortenedSecondTransform(signal);
+            const times = { classical: [], full: [], short: [] };
+            let maxError = 0;
+            for (let run = 0; run < 5; run++) {
+                let classical, full, short;
+                const order = run % 2 ? ["short", "classical", "full"] : ["classical", "full", "short"];
+                for (const method of order) {
+                    const start = performance.now();
+                    const output = method === "classical" ? classicalTransform(signal)
+                        : method === "full" ? fullSecondTransform(signal)
+                            : shortenedSecondTransform(signal);
+                    times[method].push(performance.now() - start);
+                    if (method === "classical") classical = output;
+                    else if (method === "full") full = output;
+                    else short = output;
+                }
+                for (let i = 0; i < short[0].length; i++) {
+                    maxError = Math.max(maxError,
+                        Math.abs(short[0][i] - full[0][2 * i]),
+                        Math.abs(short[1][i] - full[1][2 * i]),
+                        Math.abs(classical[2 * i] - full[0][2 * i]));
+                }
+            }
+            const median = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+            const classicalMs = median(times.classical), fullMs = median(times.full), shortMs = median(times.short);
+            drawBenchmarkBars(classicalMs, shortMs);
+            document.getElementById("benchmark-result").textContent =
+                `N = ${n.toLocaleString()}: conventional Hilbert (N output) ${classicalMs.toFixed(3)} ms; ` +
+                `second form (N/2 output) ${shortMs.toFixed(3)} ms; ` +
+                `full second-form time ${fullMs.toFixed(3)} ms; max comparison error ${maxError.toExponential(2)}.`;
+        }
+
+        function drawBenchmarkBars(fullMs, shortMs) {
+            const canvas = document.getElementById("benchmark-plot");
+            const rect = canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
+            const height = 250;
+            canvas.width = Math.round(rect.width * ratio); canvas.height = Math.round(height * ratio);
+            const ctx = canvas.getContext("2d"); ctx.scale(ratio, ratio); ctx.clearRect(0, 0, rect.width, height);
+            const max = Math.max(fullMs, shortMs) * 1.2 || 1, base = height - 38, chartHeight = height - 75;
+            ctx.strokeStyle = "#344058"; ctx.fillStyle = "#aeb7c9"; ctx.font = "12px system-ui, sans-serif";
+            ctx.beginPath(); ctx.moveTo(48, base); ctx.lineTo(rect.width - 12, base); ctx.stroke();
+            [[fullMs, "Full second form (N)", colors[1]], [shortMs, "Short form (N/2)", colors[2]]].forEach(([value, label, color], i) => {
+                const x = rect.width * (i + 1) / 3, barHeight = value / max * chartHeight;
+                ctx.fillStyle = color; ctx.fillRect(x - 42, base - barHeight, 84, barHeight);
+                ctx.textAlign = "center"; ctx.fillStyle = "#dce3f3";
+                ctx.fillText(`${value.toFixed(3)} ms`, x, base - barHeight - 7);
+                ctx.fillStyle = "#aeb7c9"; ctx.fillText(label, x, height - 12);
+            });
+        }
+
+        function evaluateFunction(kind, z) {
+            if (kind === "square") return [multiply(z, z), complex(2 * z.re, 2 * z.im)];
+            if (kind === "exp") {
+                const e = Math.exp(z.re);
+                const f = complex(e * Math.cos(z.im), e * Math.sin(z.im));
+                return [f, f];
+            }
+            const f = complex(Math.sin(z.re) * Math.cosh(z.im), Math.cos(z.re) * Math.sinh(z.im));
+            const derivative = complex(Math.cos(z.re) * Math.cosh(z.im), -Math.sin(z.re) * Math.sinh(z.im));
+            return [f, derivative];
+        }
+
+        function updateContour() {
+            const kind = document.getElementById("contour-function").value;
+            const radius = Number(document.getElementById("contour-radius").value);
+            const samples = Number(document.getElementById("contour-samples").value);
+            const point = complex(0.2, 0.1);
+            document.getElementById("contour-radius-value").value = radius.toFixed(1);
+            document.getElementById("contour-samples-value").value = String(samples);
+            if (Math.hypot(point.re, point.im) >= radius) {
+                document.getElementById("contour-result").textContent = "The marked evaluation point must lie inside the circle; increase the contour radius.";
+                return;
+            }
+            let integral = complex(0, 0);
+            const contourX = [], contourY = [];
+            for (let j = 0; j < samples; j++) {
+                const theta = 2 * Math.PI * j / samples;
+                const zp = complex(radius * Math.cos(theta), radius * Math.sin(theta));
+                const dz = complex(-radius * Math.sin(theta), radius * Math.cos(theta));
+                const [unused, derivative] = evaluateFunction(kind, zp);
+                const delta = complex(point.re - zp.re, point.im - zp.im);
+                const log = complex(Math.log(Math.hypot(delta.re, delta.im)), Math.atan2(delta.im, delta.re));
+                const term = multiply(multiply(log, derivative), dz);
+                integral = add(integral, complex(-term.im, term.re));
+                contourX.push(zp.re); contourY.push(zp.im);
+            }
+            integral = complex(integral.re / samples, integral.im / samples);
+            const [value] = evaluateFunction(kind, point);
+            const error = Math.hypot(integral.re - value.re, integral.im - value.im);
+            drawContour(document.getElementById("contour-plot"), contourX, contourY, point, radius);
+            document.getElementById("contour-result").textContent =
+                `Principal-log Riemann sum ≈ ${integral.re.toFixed(4)} ${integral.im < 0 ? "−" : "+"} ${Math.abs(integral.im).toFixed(4)}i; ` +
+                `f(z) = ${value.re.toFixed(4)} ${value.im < 0 ? "−" : "+"} ${Math.abs(value.im).toFixed(4)}i; ` +
+                `absolute difference ≈ ${error.toExponential(2)}.`;
+        }
+
+        function drawContour(canvas, xs, ys, point, radius) {
+            const rect = canvas.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1, height = 300;
+            canvas.width = Math.round(rect.width * ratio); canvas.height = Math.round(height * ratio);
+            const ctx = canvas.getContext("2d"); ctx.scale(ratio, ratio); ctx.clearRect(0, 0, rect.width, height);
+            const pad = 24, size = Math.min(rect.width - 2 * pad, height - 2 * pad);
+            const scale = size / (2 * radius * 1.15), cx = rect.width / 2, cy = height / 2;
+            ctx.strokeStyle = "#344058"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(cx - size / 2, cy); ctx.lineTo(cx + size / 2, cy); ctx.moveTo(cx, cy - size / 2); ctx.lineTo(cx, cy + size / 2); ctx.stroke();
+            ctx.strokeStyle = colors[0]; ctx.lineWidth = 2; ctx.beginPath();
+            xs.forEach((x, i) => {
+                const px = cx + x * scale, py = cy - ys[i] * scale;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.closePath(); ctx.stroke();
+            ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(cx + point.re * scale, cy - point.im * scale, 5, 0, 2 * Math.PI); ctx.fill();
+            ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = "#dce3f3"; ctx.textAlign = "left";
+            ctx.fillText("Γ", cx + radius * scale * 0.72, cy - radius * scale * 0.72);
+            ctx.fillText("z", cx + point.re * scale + 8, cy - point.im * scale - 6);
+        }
+
+        document.getElementById("hilbert-function").addEventListener("change", updateHilbert);
+        document.getElementById("hilbert-width").addEventListener("input", updateHilbert);
+        document.getElementById("hilbert-branch").addEventListener("change", updateHilbert);
+        document.getElementById("benchmark-power").addEventListener("input", () => {
+            document.getElementById("benchmark-length").value = (2 ** Number(document.getElementById("benchmark-power").value)).toLocaleString();
+        });
+        document.getElementById("run-benchmark").addEventListener("click", benchmarkRun);
+        document.getElementById("contour-function").addEventListener("change", updateContour);
+        document.getElementById("contour-radius").addEventListener("input", updateContour);
+        document.getElementById("contour-samples").addEventListener("input", updateContour);
+        window.addEventListener("resize", () => { updateHilbert(); updateContour(); });
+        updateHilbert();
+        updateContour();
+    })();
+    </script>
 </body>
 </html>
