@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A compact analytic kernel for laser-induced optoacoustic waves in absorbing fluids, by Luisiana Cundin and colleagues.">
+    <title>When Light Becomes Sound | Luisiana Cundin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/main.css?v=dark-research-1">
+    <link rel="stylesheet" href="../css/optoacoustic.css">
+</head>
+<body class="acoustic-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Luisiana Cundin</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#publications">Publications</a></li>
+                <li><a href="../resume.html">Résumé</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="acoustic-hero">
+        <div class="container acoustic-hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow-line">Mathematical physics <span>/</span> 2012</p>
+                <h1>When light<br>becomes <em>sound.</em></h1>
+                <p class="hero-intro">A pulse of light. A ripple through fluid. One compact expression connecting them.</p>
+                <div class="hero-actions">
+                    <a class="acoustic-button primary" href="#solution">See equation 19 <span aria-hidden="true">↓</span></a>
+                    <a class="acoustic-button" href="https://arxiv.org/abs/1211.1049v1" target="_blank" rel="noopener noreferrer">Read the paper <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="hero-authors">L. Cundin · W. Elliott · N. Barsalou · S. Voss</p>
+            </div>
+            <div class="wave-art" aria-hidden="true">
+                <svg viewBox="0 0 540 540" role="presentation">
+                    <defs>
+                        <radialGradient id="glow"><stop stop-color="#f7bc81" stop-opacity=".85"/><stop offset=".18" stop-color="#f68f76" stop-opacity=".22"/><stop offset="1" stop-color="#f68f76" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="beam" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8d7a2" stop-opacity="0"/><stop offset="1" stop-color="#ffc191"/></linearGradient>
+                    </defs>
+                    <circle cx="270" cy="270" r="220" fill="url(#glow)"/>
+                    <g fill="none" stroke="#f0a38e">
+                        <circle cx="270" cy="270" r="48" opacity=".8"/>
+                        <circle cx="270" cy="270" r="83" opacity=".65"/>
+                        <circle cx="270" cy="270" r="120" opacity=".5"/>
+                        <circle cx="270" cy="270" r="160" opacity=".35"/>
+                        <circle cx="270" cy="270" r="203" opacity=".22"/>
+                        <circle cx="270" cy="270" r="246" opacity=".12"/>
+                    </g>
+                    <path d="M56 34 L266 266" stroke="url(#beam)" stroke-width="2"/>
+                    <path d="M66 25 L273 263" stroke="url(#beam)" stroke-width="1" opacity=".6"/>
+                    <circle cx="270" cy="270" r="5" fill="#ffe1b5"/>
+                    <g fill="#f3c6a9" font-family="monospace" font-size="10" letter-spacing="2">
+                        <text x="35" y="515">LIGHT / HEAT / WAVE</text>
+                        <text x="416" y="38">FIG. 01</text>
+                    </g>
+                </svg>
+                <p>Conceptual illustration · not a simulation</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="container acoustic-content">
+            <section class="story-section story-intro" id="story">
+                <div><p class="section-label">01 / The idea</p><h2>A wave born<br>from <em>heat.</em></h2></div>
+                <div class="story-prose">
+                    <p class="lead">What happens when an absorbing fluid meets a very short laser pulse?</p>
+                    <p>Absorbed optical energy produces a temperature disturbance. Thermal expansion couples that disturbance to an acoustic wave, carrying information about the medium outward.</p>
+                    <p>Cundin and colleagues use spherical Fourier transforms to bring the heat and wave equations together. The result is a closed-form scalar-potential kernel designed as a starting point for more elaborate optoacoustic models.</p>
+                </div>
+            </section>
+
+            <section class="pathway" aria-label="From light to sound">
+                <div><span>01 / INPUT</span><strong>Light</strong><p>A pulsed laser deposits energy in an absorbing fluid.</p></div>
+                <div><span>02 / COUPLING</span><strong>Heat</strong><p>The temperature disturbance drives thermal expansion.</p></div>
+                <div><span>03 / RESPONSE</span><strong>Sound</strong><p>A scalar-potential kernel describes the modeled acoustic response.</p></div>
+            </section>
+
+            <section class="story-section" id="solution">
+                <div class="section-heading-custom">
+                    <div><p class="section-label">02 / The result</p><h2>The whole wave,<br><em>in one kernel.</em></h2></div>
+                    <p>The paper’s equation 19 combines the optical source, thermal diffusion and acoustic propagation in a closed-form expression. Here it is in its full form.</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-top"><span>THE CLOSED-FORM KERNEL</span><span>THE PAPER / EQUATION 19</span></div>
+                    <p class="formula-title">The expression at the heart of the paper</p>
+                    <p class="scroll-hint">Scroll horizontally to view the complete equation on a small screen.</p>
+                    <div class="formula-scroll" tabindex="0" role="region" aria-label="Equation 19; scroll horizontally if necessary">
+                        <math display="block" aria-label="Equation 19: K of r and t is one over four pi cubed v r times the square root of four alpha t naught plus gamma squared plus omega naught squared, multiplied by the sum of two Gaussian-weighted imaginary error functions with arguments r plus or minus v times t minus t naught, divided by that same square root.">
+                            <mi>K</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                            <mfrac><mn>1</mn><mrow><mn>4</mn><msup><mi>π</mi><mn>3</mn></msup><mi>v</mi><mi>r</mi><msqrt><mrow><mn>4</mn><mi>α</mi><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac>
+                            <mrow><mo class="equation-bracket">[</mo>
+                            <mtable columnalign="left" rowspacing=".65em">
+                                <mtr><mtd>
+                                    <msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>r</mi><mo>+</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><mi>α</mi><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></mrow></msup>
+                                    <mi mathvariant="normal">erfi</mi><mo>(</mo><mfrac><mrow><mi>r</mi><mo>+</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo></mrow><msqrt><mrow><mn>4</mn><mi>α</mi><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></msqrt></mfrac><mo>)</mo>
+                                </mtd></mtr>
+                                <mtr><mtd>
+                                    <mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>r</mi><mo>−</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><mi>α</mi><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></mrow></msup>
+                                    <mi mathvariant="normal">erfi</mi><mo>(</mo><mfrac><mrow><mi>r</mi><mo>−</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo></mrow><msqrt><mrow><mn>4</mn><mi>α</mi><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></msqrt></mfrac><mo>)</mo>
+                                </mtd></mtr>
+                            </mtable>
+                            <mo class="equation-bracket">]</mo></mrow>
+                        </math>
+                    </div>
+                    <p class="transform-label">The same kernel in the Fourier domain</p>
+                    <div class="formula-scroll transform-scroll" tabindex="0" role="region" aria-label="Fourier-domain definition of equation 19; scroll horizontally if necessary">
+                        <math display="block" aria-label="K of r and t equals the inverse three-dimensional Fourier transform of the Gaussian source factor times the cosine wave factor and the thermal diffusion factor.">
+                            <mi>K</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>≡</mo>
+                            <msubsup><mi>ℱ</mi><msup><mi>ℝ</mi><mn>3</mn></msup><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>
+                            <mo>{</mo>
+                            <mfrac><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>π</mi><mn>2</mn></msup><mo>(</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>)</mo><msup><mi>s</mi><mn>2</mn></msup></mrow></msup><msup><mi>π</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mfrac>
+                            <mfrac><mrow><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>s</mi><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></mrow><mrow><mn>4</mn><mi>π</mi><mi>s</mi><mi>v</mi></mrow></mfrac>
+                            <msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mi>s</mi><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>t</mi><mn>0</mn></msub></mrow></msup><mo>}</mo>
+                        </math>
+                    </div>
+                    <p class="formula-note">In the transform, <i>s</i> is the radial spatial-frequency variable. The imaginary error function is defined by erfi(<i>z</i>) = −<i>i</i> erf(<i>iz</i>). The paper considers <i>t</i> ≥ <i>t</i><sub>0</sub> and 0 ≤ <i>r</i> ≤ <i>v</i>(<i>t</i> − <i>t</i><sub>0</sub>); the displayed expression requires a limit at <i>r</i> = 0.</p>
+                </div>
+                <div class="symbol-grid" aria-label="Equation 19 variables">
+                    <div><strong><i>r</i></strong><span>Radial distance</span></div>
+                    <div><strong><i>v</i></strong><span>Acoustic speed</span></div>
+                    <div><strong><i>α</i></strong><span>Thermal diffusivity</span></div>
+                    <div><strong><i>t</i><sub>0</sub></strong><span>Pulse duration</span></div>
+                    <div><strong><i>γ</i></strong><span>Optical penetration depth</span></div>
+                    <div><strong><i>ω</i><sub>0</sub></strong><span>Beam width</span></div>
+                </div>
+                <div class="potential-card">
+                    <div><p class="section-label">From kernel to potential / equation 20</p><h3>One expression. More ways to see the wave.</h3><p>Restore the physical scaling to obtain the scalar potential. Its derivatives give the model’s fluid velocity, pressure and density perturbations.</p></div>
+                    <math display="block" aria-label="Phi equals alpha beta v squared P naught over kappa times K of r and t"><mi>Φ</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mi>β</mi><msup><mi>v</mi><mn>2</mn></msup><msub><mi>P</mi><mn>0</mn></msub></mrow><mi>κ</mi></mfrac><mi>K</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo>)</mo></math>
+                    <p class="potential-note"><i>β</i>: thermal expansion · <i>κ</i>: thermal conductivity · <i>P</i><sub>0</sub>: source power</p>
+                </div>
+                <div class="insight-grid">
+                    <article><span>01</span><h3>One shared scale</h3><p>Diffusion during the pulse, optical penetration, and beam width meet in the repeated quantity 4<i>αt</i><sub>0</sub> + <i>γ</i><sup>2</sup> + <i>ω</i><sub>0</sub><sup>2</sup>.</p></article>
+                    <article><span>02</span><h3>Two wave terms</h3><p>The paired <i>r</i> ± <i>v</i>(<i>t</i> − <i>t</i><sub>0</sub>) arguments encode the radial and time dependence of the kernel.</p></article>
+                    <article><span>03</span><h3>Many observables</h3><p>From the potential, derivatives yield fluid velocity, pressure, and density perturbations in the model.</p></article>
+                </div>
+            </section>
+
+            <section class="story-section model-section">
+                <div><p class="section-label">03 / The model</p><h2>A foundation,<br><em>not the final word.</em></h2></div>
+                <div class="story-prose">
+                    <p class="lead">The elegance comes with specific assumptions.</p>
+                    <p>The paper considers an absorbing fluid, spherical symmetry, and a simplified pulse profile. Its derivation uses a shifted impulse approximation for the acoustic response; it is not an exact description of the wave’s formation throughout a finite pulse.</p>
+                    <p>The authors propose temporal and spatial convolution of the scalar potential to build more specific models, before taking derivatives for physical observables. The kernel is a theoretical result, not a reported experimental measurement.</p>
+                </div>
+            </section>
+
+            <section class="paper-card">
+                <div>
+                    <p class="section-label">The paper / arXiv:1211.1049v1</p>
+                    <h2>A compact analytic solution describing optoacoustic phenomenon in absorbing fluid</h2>
+                    <p>Luisiana Cundin, William Elliott, Norman Barsalou &amp; Shannon Voss · 2012</p>
+                </div>
+                <a class="acoustic-button primary" href="https://arxiv.org/abs/1211.1049v1" target="_blank" rel="noopener noreferrer">Read on arXiv <span aria-hidden="true">↗</span></a>
+            </section>
+        </div>
+    </main>
+    <footer class="footer"><div class="container footer-layout"><p>&copy; 2026 Luisiana Cundin</p><a href="../index.html">Portfolio home</a></div></footer>
+</body>
+</html>

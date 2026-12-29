@@ -8,6 +8,8 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/main.css?v=dark-research-1">
     <link rel="stylesheet" href="../css/research-paper.css?v=dark-research-1">
+    <link rel="stylesheet" href="../css/kk-lookup.css">
+    <script type="module" src="../scripts/skin-optical-lookup.mjs"></script>
 </head>
 <body class="kk-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -111,6 +113,7 @@
             <a href="#contributions">Contributions</a>
             <a href="#method">Method</a>
             <a href="#findings">Findings</a>
+            <a href="#lookup">Frequency lookup</a>
             <a href="#impact">Impact</a>
         </div>
     </nav>
@@ -179,6 +182,46 @@
                         <h3>Tissue Is Not Just Water</h3>
                         <p>Biological tissue differs from water in both refractive index and absorption. The paper predicts a lower tissue refractive index in the terahertz region; the author reports that this prediction was subsequently confirmed experimentally.</p>
                     </div>
+                </div>
+            </section>
+
+            <section class="paper-section" id="lookup">
+                <p class="section-kicker">Explore the data</p>
+                <h2>Skin optical properties by frequency</h2>
+                <p>Enter a frequency to explore the paper’s modeled complex refractive index for biological skin.</p>
+                <div class="kk-lookup-card">
+                    <form id="skin-lookup-form" novalidate>
+                        <div class="kk-lookup-fields">
+                            <div>
+                                <label for="skin-frequency">Frequency</label>
+                                <input id="skin-frequency" name="frequency" type="text" inputmode="decimal" placeholder="e.g. 1 or 1e-3" autocomplete="off" aria-describedby="skin-frequency-help">
+                            </div>
+                            <div>
+                                <label for="skin-frequency-unit">Unit</label>
+                                <select id="skin-frequency-unit" name="unit">
+                                    <option value="Hz">Hz</option>
+                                    <option value="kHz">kHz</option>
+                                    <option value="MHz">MHz</option>
+                                    <option value="GHz">GHz</option>
+                                    <option value="THz" selected>THz</option>
+                                    <option value="PHz">PHz</option>
+                                </select>
+                            </div>
+                            <button class="interactive-button" type="submit">Find values</button>
+                        </div>
+                        <p id="skin-frequency-help" class="kk-lookup-help">Enter a positive frequency in the selected unit; scientific notation is accepted. Table range: 10 Hz to 10<sup>17</sup> Hz.</p>
+                        <p id="skin-lookup-error" class="kk-lookup-error" role="alert" hidden></p>
+                    </form>
+                    <div id="skin-lookup-result" class="kk-lookup-result" aria-live="polite" hidden>
+                        <p id="skin-lookup-status" class="kk-result-status"></p>
+                        <dl>
+                            <div><dt>Refractive index <i>n</i></dt><dd id="skin-result-n"></dd><small>Real part, dimensionless</small></div>
+                            <div><dt>Absorption index <i>k</i></dt><dd id="skin-result-k"></dd><small>Imaginary part, dimensionless</small></div>
+                        </dl>
+                        <p id="skin-lookup-detail" class="kk-lookup-help"></p>
+                    </div>
+                    <noscript><p class="kk-lookup-error">Enable JavaScript to use the frequency lookup.</p></noscript>
+                    <p class="kk-lookup-caveat">Source: <a href="https://arxiv.org/abs/1010.3752v1" target="_blank" rel="noopener noreferrer">Cundin &amp; Roach, tables 1–4</a>. Values between table entries are estimates: <i>n</i> and log<sub>10</sub>(<i>k</i>) are linearly interpolated against log<sub>10</sub>(frequency). This is not a new Kramers–Kronig calculation. The published model includes interpolated and water-derived data, and sparse tables can miss spectral features; it is not a clinical measurement.</p>
                 </div>
             </section>
 

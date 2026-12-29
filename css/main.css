@@ -314,6 +314,10 @@ a:focus-visible {
     text-decoration: underline;
 }
 
+.publication-card .btn-link {
+    margin-right: 1.25rem;
+}
+
 /* Publications List */
 .publications-list {
     margin-top: 2rem;
