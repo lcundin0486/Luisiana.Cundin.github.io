@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A constrained variational treatment of an optoacoustic-inspired Fourier kernel, with a worked spectral optimum and explicit limits.">
+    <title>Shaping the Source | An Optoacoustic Variational Model</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <style>
+        :root { color-scheme: dark; --bg: #0c1521; --panel: #142534; --line: #395164; --text: #e6eef1; --muted: #becdd5; --aqua: #9de5d9; --warm: #ffca96; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.7 system-ui, sans-serif; }
+        a { color: var(--aqua); }
+        a:focus-visible { outline: 3px solid var(--warm); outline-offset: 4px; }
+        .wrap { max-width: 1120px; margin: auto; padding: 0 1.5rem; }
+        .top { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+        .top a { text-decoration: none; font-weight: 650; }
+        .hero { overflow: hidden; background: radial-gradient(ellipse at 75% 30%, #294855, transparent 56%), linear-gradient(120deg, #102436, #192838); padding: 5rem 0; border-bottom: 1px solid var(--line); }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 2rem; }
+        .eyebrow, .label { color: var(--aqua); letter-spacing: .13em; text-transform: uppercase; font-size: .76rem; font-weight: 750; }
+        h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); letter-spacing: -.05em; line-height: 1.03; margin: .5rem 0 1.3rem; max-width: 12ch; }
+        h1 em { color: var(--warm); font-style: normal; }
+        .lead { max-width: 38rem; font-size: 1.15rem; color: #d3e2e8; }
+        .hero-art svg { width: 100%; max-height: 300px; }
+        .hero-art p { font-size: .8rem; color: var(--muted); text-align: center; }
+        .jump { display: inline-flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+        .jump a { border: 1px solid #6f9a9f; border-radius: 6px; padding: .55rem .9rem; text-decoration: none; }
+        main { padding-bottom: 4rem; }
+        section { padding-top: 3.5rem; scroll-margin-top: 1rem; }
+        h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -.03em; margin: .35rem 0 1rem; }
+        h3 { font-size: 1.2rem; line-height: 1.35; margin: .4rem 0; }
+        p { margin: .75rem 0; }
+        .intro { max-width: 55rem; color: #d2e0e5; }
+        .panel, .callout, .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; }
+        .panel, .callout { margin: 1.2rem 0; }
+        .callout { border-left: 4px solid var(--warm); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1.4rem 0; }
+        .step p { color: var(--muted); }
+        .formula { max-width: 100%; overflow-x: auto; padding: 1.1rem; margin: 1rem 0; background: #0a1926; border: 1px solid #354d5e; border-radius: 8px; color: #f0f7f5; font: .95rem/1.8 ui-monospace, monospace; white-space: pre; }
+        .hint, .muted { color: var(--muted); }
+        .hint { font-size: .85rem; }
+        .key { color: var(--warm); font-weight: 750; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--line); }
+        th { color: var(--muted); }
+        .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: .8rem; }
+        .control label { display: block; color: var(--text); font-weight: 650; font-size: .9rem; }
+        .control input { width: 100%; margin-top: .35rem; padding: .6rem; color: var(--text); background: #0a1926; border: 1px solid #7996a5; border-radius: 5px; font: inherit; }
+        .control input:focus-visible, button:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+        button { margin-top: 1rem; padding: .7rem 1rem; color: #0a1926; background: var(--aqua); border: 0; border-radius: 5px; font: inherit; font-weight: 700; cursor: pointer; }
+        .graph { margin: 1.5rem 0; }
+        .graph svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+        .graph figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+        .result { padding: .8rem 1rem; background: #0a1926; border-left: 3px solid var(--aqua); font-variant-numeric: tabular-nums; }
+        .error { color: #ffb6a8; font-weight: 700; }
+        footer { padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+        @media (max-width: 700px) { .hero { padding: 3.5rem 0; } .hero-grid { grid-template-columns: 1fr; } .hero-art svg { max-height: 200px; } .hero-art p { margin-bottom: 0; } }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+<nav class="top" aria-label="Page navigation"><div class="wrap"><a href="../index.html">← Portfolio home</a></div></nav>
+<header class="hero">
+    <div class="wrap hero-grid">
+        <div>
+            <p class="eyebrow">Mathematical physics / an independent model</p>
+            <h1>Shaping the <em>source.</em></h1>
+            <p class="lead">What can a spatial spectrum do at a chosen detector? A Gaussian study, an exactly solved constrained optimization, and a careful look at causality.</p>
+            <div class="jump"><a href="#explorer">Try the graphs ↓</a><a href="#comparison">Compare the analyses</a><a href="#scope">Read the assumptions</a></div>
+        </div>
+        <div class="hero-art">
+            <svg viewBox="0 0 360 260" aria-hidden="true" focusable="false">
+                <defs><radialGradient id="glow"><stop stop-color="#f8b793" stop-opacity=".45"/><stop offset="1" stop-color="#f8b793" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="180" cy="130" r="120" fill="url(#glow)"/>
+                <g fill="none" stroke="#9de5d9" stroke-width="1.5">
+                    <circle cx="180" cy="130" r="30" opacity=".9"/><circle cx="180" cy="130" r="60" opacity=".7"/><circle cx="180" cy="130" r="90" opacity=".45"/><circle cx="180" cy="130" r="120" opacity=".25"/>
+                    <path d="M25 29 L174 124" stroke="#ffca96" stroke-width="3"/><path d="M30 16 L180 122" stroke="#ffca96" opacity=".6"/>
+                </g>
+                <circle cx="180" cy="130" r="5" fill="#ffe1c1"/>
+            </svg>
+            <p>Conceptual illustration · not a simulation</p>
+        </div>
+    </div>
+</header>
+<main class="wrap">
+    <section id="scope" aria-labelledby="scope-heading">
+        <p class="eyebrow">00 / Scope</p>
+        <h2 id="scope-heading">From a forward map to a question.</h2>
+        <p class="intro">This page compares the supplied analyses with the original 2012 paper. It treats the multiplier transcribed from the paper as a <strong>mathematical forward model</strong>. The source-design optimizations and plots below are independent extensions—not results attributed to the paper or validated measurements of pressure.</p>
+        <div class="grid">
+            <div class="step"><span class="label">Choose</span><h3>A source</h3><p>A Gaussian width, or a real radial spectrum in a specified band.</p></div>
+            <div class="step"><span class="label">Propagate</span><h3>A fixed kernel</h3><p>Thermal weighting and the uploaded cosine multiplier define the forward map.</p></div>
+            <div class="step"><span class="label">Optimize</span><h3>A detector response</h3><p>State the quantity being optimized and the constraint before seeking an extremum.</p></div>
+        </div>
+        <p>Use the three-dimensional convention F[f](s) = ∫ f(x)e<sup>−2πi s·x</sup>d³x, with inverse using the positive sign and no prefactor. Write s = |s|, r = |x|, τ = t − t₀ ≥ 0, and β = αt₀ ≥ 0. Take v &gt; 0 and r &gt; 0. For a real radial spectrum P(s), define the <strong>scalar response</strong>:</p>
+        <div class="formula" role="region" aria-label="Forward model and radial inverse transform" tabindex="0">H(s, τ) = exp(−4π²βs²) cos(2πsvτ) / (4πsv)
+
+K[P](r, τ) = ∫₀∞ P(s) H(s, τ) sinc(2πsr) 4πs² ds
+sinc(z) = sin(z)/z, with sinc(0) = 1.</div>
+        <p class="hint">Equations can be scrolled horizontally on a small screen. The removable sinc value is defined by continuity; the separate 1/s factor requires care at s = 0.</p>
+    </section>
+
+    <section id="comparison" aria-labelledby="comparison-heading">
+        <p class="eyebrow">Source audit / Paper and supplied analyses</p>
+        <h2 id="comparison-heading">What agrees—and what does not.</h2>
+        <p>The original <a href="https://arxiv.org/abs/1211.1049v1">paper, version 1</a>, was inspected from the supplied PDF. It describes a spherically symmetric, separable source, a heat equation, and a scalar wave potential (pp. 3–4); it introduces a delta-function approximation for the pulse-time integral (p. 6) and displays the cosine kernel in Eq. 19 (p. 7). The paper’s Fourier transform notation references spherical transforms; the exact convention below is stated explicitly so the checks are reproducible.</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Comparison of the three newly supplied analyses with the original paper and the calculation on this page.</caption>
+                <thead><tr><th scope="col">Analysis</th><th scope="col">Contribution</th><th scope="col">Assessment</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Qwen comparison</th><td>Suggests a literature comparison and checks normalization and support.</td><td>Its confinement inequality is reversed; its numerical examples mix units and its claimed waveform-optimization DOI identifies an unrelated quantum-gravity article. Its cited experimental and literature claims do not validate this kernel.</td></tr>
+                    <tr><th scope="row">DeepSeek comparison</th><td>Separates proposed source shaping from adjacent waveform and inverse-problem literature.</td><td>Its confinement labels are reversed, its detector-weight code omits a sinc factor, and its plots rescale curves independently. Placeholder citations and numerical claims without reproducible, consistent units are not used here.</td></tr>
+                    <tr><th scope="row">“Shaping the Source” attachment</th><td>States a fixed-integral Gaussian family, a band-limited L² problem, and a separate retarded wave equation.</td><td>The constrained matched-spectrum result follows from Cauchy–Schwarz. It optimizes a scalar at one detector, not acoustic pressure or laser energy. The earlier interactive page is expanded below.</td></tr>
+                    <tr><th scope="row">Original paper, Eq. 7 and Eq. 19</th><td>Gives a Gaussian source pair and both the Fourier-domain multiplier and an erfi expression.</td><td>Under the explicit 3D convention here, the printed Eq. 7 pair has a normalization mismatch, and direct inversion of the multiplier printed in Eq. 19 gives half its printed closed form. These checks do not determine the authors’ intended normalization.</td></tr>
+                    <tr><th scope="row">Original paper, Eq. 18</th><td>Restricts the range to r ≤ v(t − t₀), t ≥ t₀ on causality grounds.</td><td>The displayed Gaussian closed form is nonzero outside that region at t = t₀. A restriction on where a formula is used is not by itself a proof of zero support outside it; a retarded physical model needs its own initial data and source.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="callout">
+            <p><strong>Normalization check.</strong> Let Δ² = γ² + ω₀². The paper’s Eq. 7 prints p(r) = Δ<sup>−3/2</sup>exp(−r²/Δ²), paired with π<sup>−3/2</sup>exp(−π²Δ²s²). Under this page’s convention the former transforms to π<sup>3/2</sup>Δ<sup>3/2</sup>exp(−π²Δ²s²). In Eq. 19, radial inversion of the <em>printed multiplier</em> gives 1/(8π³vrL), versus the printed 1/(4π³vrL). At r = v = L = 1 and τ = 0 they give approximately 0.00489544 and 0.00979088, respectively.</p>
+            <p>These are checks of the displayed formulas under a specified convention, not a conclusion about the origin of the discrepancy. In particular, changing source or transform normalization elsewhere can change prefactors.</p>
+        </div>
+    </section>
+
+    <section id="units" aria-labelledby="units-heading">
+        <p class="eyebrow">Units and interpretation</p>
+        <h2 id="units-heading">Separate physical scales from plot coordinates.</h2>
+        <p>In SI, r, Δ and L have units m; spatial frequency s has units m<sup>−1</sup>; v is m/s; τ and t₀ are s; α is m²/s; and β = αt₀ is m². The simulator instead uses dimensionless quantities: select a length ℓ and speed v, then r′ = r/ℓ, Δ′ = Δ/ℓ, s′ = ℓs, τ′ = vτ/ℓ, and β′ = αt₀/ℓ². Its v′ = 1.</p>
+        <p>If p has total source integral Q with units [Q], then P has units [Q] and K has units [Q]·s/m³ for the displayed multiplier. With p = (Q/ℓ³)p′ and ∫p′d³x′ = 1, the physical scalar response is K = QK′/(vℓ²), where K′ is computed with unit-integral spectrum P′. The simulator uses P′(0) = π<sup>−3/2</sup>, so multiply its Gaussian output by π<sup>3/2</sup> to obtain the unit-integral K′. These are formal model units, not a calibrated pressure: physical source and coupling factors are still required.</p>
+        <div class="panel">
+            <span class="label">Illustrative scale—not experimental data</span>
+            <h3>Diffusion versus width</h3>
+            <p>For α = 1.4 × 10<sup>−7</sup> m²/s, t₀ = 10 ns and Δ = 1 µm, the dimensionless ratio 4αt₀/Δ² = 0.0056. Diffusion is small relative to this width during the pulse in the Gaussian model. The exact numerical boundary depends on how width and relaxation time are defined.</p>
+            <p>The Qwen and DeepSeek comparisons describe the opposite inequality as thermal confinement; this reverses the scale comparison. A large ratio means diffusion is <em>not</em> small over the source width. Stress confinement is a separate comparison between pulse duration and an acoustic transit time, of order Δ/v.</p>
+        </div>
+    </section>
+
+    <section id="gaussian" aria-labelledby="gaussian-heading">
+        <p class="eyebrow">01 / Gaussian family</p>
+        <h2 id="gaussian-heading">Vary the width, fix the source integral.</h2>
+        <p>Choose Δ &gt; 0 and Q &gt; 0. The normalized Gaussian and its spectrum are a Fourier pair under the convention above:</p>
+        <div class="formula" role="region" aria-label="Normalized Gaussian transform" tabindex="0">pΔ(r) = Q exp(−r²/Δ²) / (π^(3/2) Δ³)
+PΔ(s) = Q exp(−π²Δ²s²)
+∫ℝ³ pΔ(x) d³x = PΔ(0) = Q.</div>
+        <p>The integral Q is fixed as Δ changes; that alone does <strong>not</strong> fix the L² norm, laser pulse energy, or acoustic energy. Δ is the 1/e radius, not the FWHM; the full width at half maximum along a line is 2√(ln 2) Δ.</p>
+        <div class="panel">
+            <span class="label">A concrete optimization</span>
+            <h3>Maximize a specified response</h3>
+            <p>Fix Q, r, τ, v and β, and restrict Δ to a closed interval 0 &lt; Δ<sub>min</sub> ≤ Δ ≤ Δ<sub>max</sub>. Set J(Δ) = |K[PΔ](r, τ)|². This continuous objective attains a maximum on that interval. Compare both endpoints and all interior stationary candidates satisfying J′(Δ) = 2K(Δ)K′(Δ) = 0; a stationary point alone need not be a maximum.</p>
+            <p>In the integral for K, K′ is obtained by replacing exp(−π²Δ²s²) with −2π²Δs² exp(−π²Δ²s²). This defines a reproducible one-dimensional search; it does not assert a universal optimum.</p>
+        </div>
+        <p>Let L² = Δ² + 4β and a = vτ. For Q = π<sup>−3/2</sup>, inversion of the displayed multiplier gives:</p>
+        <div class="formula" role="region" aria-label="Gaussian kernel in closed form" tabindex="0">KΔ(r, τ) = [e^(−((r+a)/L)²) erfi((r+a)/L)
+           + e^(−((r−a)/L)²) erfi((r−a)/L)]
+           / (8π³ v r L)</div>
+        <p>This coefficient follows from the explicitly stated multiplier and Fourier convention. It is not a claim that the original paper has a normalization error.</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Illustration: Q = π<sup>−3/2</sup>, r = v = 1, τ = 2, 4β = 0.01; dimensionless units.</caption>
+                <thead><tr><th scope="col">Δ</th><th scope="col">L</th><th scope="col">KΔ</th><th scope="col">|KΔ|</th></tr></thead>
+                <tbody>
+                    <tr><td>0.173205</td><td>0.2</td><td>−0.001563</td><td>0.001563</td></tr>
+                    <tr><td>0.489898</td><td>0.5</td><td>−0.001972</td><td>0.001972</td></tr>
+                    <tr><td>0.994987</td><td>1.0</td><td>−0.001637</td><td>0.001637</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>These three samples show that |K| is not generally monotone in width; they do not prove where the maximum lies. In this Gaussian filtering model, <span class="key">4β ≪ Δ²</span> means diffusion during t₀ is small compared with the source width, the relevant thermal-confinement comparison. It is not itself an optimization theorem.</p>
+    </section>
+
+    <section id="optimal" aria-labelledby="optimal-heading">
+        <p class="eyebrow">02 / A solved variational problem</p>
+        <h2 id="optimal-heading">Match a spectrum to the detector.</h2>
+        <p>For a mathematically explicit example, fix r, τ, v and β. Let 0 &lt; s<sub>min</sub> &lt; s<sub>max</sub> &lt; ∞ and allow real radial spectra supported in that band. Use the radial inner product and define the detector weight:</p>
+        <div class="formula" role="region" aria-label="Spectral inner product and detector weight" tabindex="0">⟨P, Q⟩ = ∫[smin,smax] P(s)Q(s) 4πs² ds
+W(s) = H(s, τ) sinc(2πsr)
+K[P](r, τ) = ⟨P, W⟩.</div>
+        <div class="panel">
+            <span class="label">Objective + constraint</span>
+            <h3>Maximize |K[P]| with ||P||² = E</h3>
+            <p>Take E &gt; 0 and W not identically zero. Cauchy–Schwarz gives |K[P]| ≤ √E ||W||. Equality is attained by either sign of the matched spectrum:</p>
+            <div class="formula" role="region" aria-label="Optimal matched spectrum" tabindex="0">P*(s) = ± √E W(s) / ||W||  on [smin, smax]
+P*(s) = 0                      outside the band
+max |K[P]| = √E ||W||.</div>
+            <p>Equality follows because P* is proportional to W and has the prescribed norm. In this bounded band, W is square-integrable and the inverse integral is well-defined. A signed objective K is maximized by the plus sign; the minus sign minimizes it.</p>
+        </div>
+        <p>This is an L² <em>spectral norm</em> constraint, not a fixed deposited heat or pulse-energy constraint. The optimizer can change sign and its band excludes zero, so P(0) = 0. If its spatial inverse is integrable, its integral is zero; a nonzero, nonnegative integrable optical deposition profile cannot satisfy that constraint. Enforcing positivity, fixed source integral, or physical energy would define a different optimization and can change the solution.</p>
+    </section>
+
+    <section id="causality" aria-labelledby="causality-heading">
+        <p class="eyebrow">03 / Causality</p>
+        <h2 id="causality-heading">Keep the propagators distinct.</h2>
+        <p>The cosine multiplier H is even in τ and contains 1/s. It cannot simply be called the retarded Green function of a forced wave equation. In particular, treating the Gaussian P as the wave’s local initial data is not justified by this multiplier alone. At τ = 0, the Gaussian closed form above is nonzero for every r &gt; 0; no origin-centered support cone follows.</p>
+        <p>For comparison, a separately specified zero-initial-data wave equation u<sub>ττ</sub> − v²∇²u = f(x)g(τ) has the retarded Fourier-domain solution:</p>
+        <div class="formula" role="region" aria-label="Retarded wave equation solution" tabindex="0">û(s, τ) = f̂(s) ∫₀^τ g(σ)
+          sin(2πsv(τ−σ)) / (2πsv) dσ,     τ ≥ 0.</div>
+        <p>At s = 0, the sine quotient is defined by the limit τ − σ. This is a different forward model with its own initial conditions and temporal forcing; linking it to optical absorption and measured pressure requires a specified coupled physical derivation. For compactly supported sources the wave equation has finite-speed dependence on the source support; a Gaussian spatial profile has tails throughout space.</p>
+    </section>
+
+    <section id="explorer" aria-labelledby="explorer-heading">
+        <p class="eyebrow">04 / Interactive numerical experiments</p>
+        <h2 id="explorer-heading">Explore the model.</h2>
+        <p>Change the parameters and calculate five plots. These are <strong>dimensionless simulations</strong> of the scalar forward map above, not experimental measurements or pressure predictions. We set v = 1 and Q = π<sup>−3/2</sup>. The matched spectrum and comparison both use E = 1 on the selected frequency band.</p>
+        <form id="model-controls" class="panel">
+            <div class="controls">
+                <div class="control"><label for="model-delta">Source width Δ</label><input id="model-delta" name="delta" type="number" min="0.2" max="2" step="0.01" value="0.60" required></div>
+                <div class="control"><label for="model-beta">Diffusion β</label><input id="model-beta" name="beta" type="number" min="0.0025" max="0.2" step="0.0025" value="0.05" required></div>
+                <div class="control"><label for="model-radius">Detector r</label><input id="model-radius" name="radius" type="number" min="0.2" max="3" step="0.05" value="1" required></div>
+                <div class="control"><label for="model-tau">Time τ</label><input id="model-tau" name="tau" type="number" min="0" max="3" step="0.05" value="2" required></div>
+                <div class="control"><label for="model-lower">Band minimum s</label><input id="model-lower" name="lower" type="number" min="0.05" max="1.95" step="0.05" value="0.20" required></div>
+                <div class="control"><label for="model-upper">Band maximum s</label><input id="model-upper" name="upper" type="number" min="0.1" max="2" step="0.05" value="2" required></div>
+            </div>
+            <button type="submit">Calculate graphs</button>
+            <p id="model-error" class="error" role="alert"></p>
+        </form>
+        <noscript><p class="callout">JavaScript is required for the interactive graphs. The equations and worked example above remain available.</p></noscript>
+        <div id="model-results" hidden>
+            <p id="model-summary" class="result" aria-live="polite"></p>
+            <figure class="graph"><svg id="plot-spectrum" viewBox="0 0 750 300" role="img" aria-label="Gaussian source spectrum and thermal filter against spatial frequency"></svg><figcaption>Gaussian spectrum and thermal filter on a shared vertical scale. The source integral Q is fixed; the two curves have different meanings.</figcaption></figure>
+            <figure class="graph"><svg id="plot-width" viewBox="0 0 750 300" role="img" aria-label="Magnitude of detector response against source width"></svg><figcaption>Width sweep: |K| at the selected detector. The dashed marker is the selected Δ. The reported grid maximum is an approximation, not a continuous global optimum.</figcaption></figure>
+            <p id="match-summary" class="result" aria-live="polite"></p>
+            <figure class="graph"><svg id="plot-match" viewBox="0 0 750 300" role="img" aria-label="Matched spectrum, detector weight and band-limited Gaussian comparison"></svg><figcaption>The matched spectrum, W, and a band-truncated Gaussian baseline share one vertical scale. Baseline width Δ = 1/(πs<sub>max</sub>); both source spectra have unit L² norm over the band.</figcaption></figure>
+            <figure class="graph"><svg id="plot-detector" viewBox="0 0 750 300" role="img" aria-label="Spatial responses from matched and baseline spectra"></svg><figcaption>Response versus observation radius using the same two fixed spectra. The dashed marker is the detector radius used to design the matched spectrum; it is not an optimum at every radius.</figcaption></figure>
+            <figure class="graph"><svg id="plot-radius" viewBox="0 0 750 300" role="img" aria-label="Gaussian kernel versus radius at selected time and time zero"></svg><figcaption>Gaussian response versus radius at the selected time and at τ = 0. The dashed marker is r = vτ, a reference location—not a support boundary for this multiplier.</figcaption></figure>
+            <div class="callout">
+                <p><strong>Numerical method.</strong> Composite Simpson quadrature evaluates the forward integral. Gaussian integrals are truncated at s = 8/L; the width search uses 101 evenly spaced samples from Δ = 0.2 to 2, including both endpoints. Band-limited integrals use 800 subintervals. Curves join sampled values. No universal error bound or experimental validation is claimed.</p>
+                <p>Independent checks use numerical integration of the Dawson representation of the Gaussian closed form and verify that the matched spectrum attains the stated bound. These checks cover selected cases, not the entire parameter domain. To compare with an experiment, specify the source and pulse normalization, material parameters and units, pressure coupling, detector response, and measured data with uncertainty. The signed, band-limited optimum is a mathematical benchmark, not necessarily a realizable optical source.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-heading">
+        <p class="eyebrow">05 / Reading the model</p>
+        <h2 id="notes-heading">What this resolves—and what it doesn’t.</h2>
+        <div class="grid">
+            <div class="step"><span class="label">Resolved</span><h3>A true optimum</h3><p>The band-limited, signed L² problem has an explicit global solution and bound.</p></div>
+            <div class="step"><span class="label">Corrected</span><h3>No conflicting source class</h3><p>The Gaussian has P(0) = Q, so it cannot satisfy a condition demanding P(0) = 0. It is not in the band-limited class used for the solved problem.</p></div>
+            <div class="step"><span class="label">Open</span><h3>Physical design</h3><p>A realistic source requires appropriate energy, positivity, material and detector constraints before an experimental claim can be made.</p></div>
+        </div>
+        <div class="callout">
+            <p>This webpage was developed iteratively using outputs from Qwen, DeepSeek, and GitHub Copilot, with user-provided analyses and the original paper.</p>
+            <p><strong>Sources.</strong> The original paper is <a href="https://arxiv.org/abs/1211.1049v1">Cundin, Elliott, Barsalou &amp; Voss, arXiv:1211.1049v1</a>; its supplied PDF was inspected directly. The accompanying <a href="optoacoustic-claim-review.html">claim review</a> discusses the first submitted draft. The three newly supplied HTML analyses are compared above.</p>
+            <p><strong>Adjacent literature, not kernel validation.</strong> Baddour and Sun, <a href="https://doi.org/10.3390/sym14112233">“Photoacoustics Waveform Design for Optimal Signal to Noise Ratio”</a> (2022), study temporal waveform design with a different objective and constraint. <a href="https://arxiv.org/abs/1509.04982">“A variational method for quantitative photoacoustic tomography with piecewise constant coefficients”</a> studies an inverse problem, not the source-design problem here. Neither establishes the predictions of this kernel. Unverifiable placeholder references in the supplied drafts are excluded.</p>
+        </div>
+    </section>
+</main>
+<footer><div class="wrap"><a href="optoacoustic.html">Explore the optoacoustic paper</a> · Independent mathematical model</div></footer>
+<script type="module" src="../scripts/optoacoustic-explorer.mjs?v=1"></script>
+</body>
+</html>

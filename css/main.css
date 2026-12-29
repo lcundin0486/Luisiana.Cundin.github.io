@@ -311,6 +311,11 @@ a:focus-visible {
     padding-top: 1.25rem;
 }
 
+.project-copy .btn-link + .btn-link {
+    margin-top: 0;
+    padding-top: .5rem;
+}
+
 /* Research Grid */
 .research-grid {
     display: grid;

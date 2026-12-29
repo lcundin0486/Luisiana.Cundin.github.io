@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An independent mathematical check of claims about a proposed optoacoustic variational model.">
+    <title>Checking the Optoacoustic Variational Models</title>
+    <style>
+        :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1521; color: #e6edf2; }
+        * { box-sizing: border-box; }
+        body { margin: 0; line-height: 1.65; }
+        a { color: #94e5dd; }
+        a:focus-visible { outline: 3px solid #e8ba81; outline-offset: 3px; }
+        header { padding: 5rem 1.5rem 4rem; background: radial-gradient(ellipse at 80% 10%, #374552, transparent 55%), #142538; border-bottom: 1px solid #3c5161; }
+        .wrap { max-width: 1050px; margin: auto; }
+        .eyebrow { color: #94e5dd; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: .78rem; }
+        h1 { max-width: 18ch; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.04em; margin: .5rem 0 1.2rem; }
+        .lead { max-width: 48rem; font-size: 1.15rem; color: #d3dee6; }
+        main { padding: 2rem 1.5rem 5rem; }
+        h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 2.8rem 0 1rem; }
+        h3 { font-size: 1.2rem; line-height: 1.3; margin: .5rem 0; }
+        p { margin: .7rem 0; }
+        .summary, .card, .note { border: 1px solid #3c5161; border-radius: 12px; background: #162432; padding: 1.4rem; margin: 1rem 0; }
+        .summary { border-left: 4px solid #e8ba81; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+        .grid .card { margin: 0; }
+        .badge { display: inline-block; font-size: .75rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #ffcf9f; }
+        .badge.partial { color: #a4deda; }
+        .math { display: block; overflow-x: auto; padding: 1rem; margin: 1rem 0; background: #0b1825; border: 1px solid #344b5c; border-radius: 8px; font-family: ui-monospace, monospace; line-height: 1.7; white-space: pre; }
+        .muted { color: #b8cbd6; }
+        table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+        th, td { padding: .5rem .75rem; text-align: left; border-bottom: 1px solid #3c5161; }
+        th { color: #b8cbd6; }
+        .table-wrap { overflow-x: auto; }
+        footer { padding: 1.5rem; border-top: 1px solid #3c5161; color: #b8cbd6; }
+        @media (max-width: 600px) { header { padding-top: 3rem; } .summary, .card, .note { padding: 1.1rem; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <p class="eyebrow">Mathematical review / Optoacoustics</p>
+        <h1>Checking the variational models.</h1>
+        <p class="lead">An independent check of the uploaded page’s Fourier transforms, width dependence, and causality claims—not a peer review of the underlying paper.</p>
+        <a href="optoacoustic.html">← Explore the optoacoustic paper</a>
+    </div>
+</header>
+<main class="wrap">
+    <section aria-labelledby="verdict">
+        <p class="eyebrow">The short version</p>
+        <h2 id="verdict">An interesting idea, not yet a variational result.</h2>
+        <div class="summary">
+            <p>Changing a source spectrum and studying the resulting kernel is a useful modeling idea. But the page’s displayed Gaussian pair has the wrong normalization, its displayed inverse transform has a further factor-of-two discrepancy under the convention below, and its cone-support claim is false for the displayed Gaussian kernel.</p>
+            <p>Its statements about maximizing amplitude and obtaining a variational principle need an objective, constraints, and additional analysis. The results below concern the <strong>uploaded page’s transcribed formulas</strong>; they do not establish that the original paper has the same errors.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="setup">
+        <h2 id="setup">The setup</h2>
+        <p>Use the three-dimensional Fourier convention below, consistent with the uploaded page’s factors of 2π. Let Δ &gt; 0, L² = Δ² + 4αt₀, a = v(t − t₀), and v &gt; 0. For the Gaussian formulas, assume L &gt; 0 and r &gt; 0; the origin is understood by a limit.</p>
+        <div class="math" role="region" aria-label="Fourier transform convention" tabindex="0">F[f](s) = ∫ℝ³ f(x) exp(−2πi s·x) d³x
+f(x)    = ∫ℝ³ F[f](s) exp(+2πi s·x) d³s</div>
+        <p class="muted">Here r = |x| and s = |s|. Numerical examples use dimensionless units. The paper’s physical interpretation and normalization must be checked under its own conventions before drawing conclusions about its derivation.</p>
+    </section>
+
+    <section aria-labelledby="findings">
+        <h2 id="findings">Claim by claim</h2>
+        <div class="card">
+            <span class="badge">Incorrect normalization</span>
+            <h3>1 / The stated Gaussian functions are not a Fourier pair</h3>
+            <p>The uploaded page gives P(r) = exp(−r²/Δ²)/Δ<sup>3/2</sup> and P(s) = π<sup>−3/2</sup> exp(−π²Δ²s²). Direct integration instead gives:</p>
+            <div class="math" role="region" aria-label="Gaussian transform calculation" tabindex="0">F[exp(−r²/Δ²) / Δ^(3/2)]
+    = π^(3/2) Δ^(3/2) exp(−π²Δ²s²)</div>
+            <p>At Δ = 1, the stated spectrum at s = 0 differs by a factor of π³. To obtain the stated spectrum using this convention, the real-space prefactor would instead be 1/(π³Δ³). A different Fourier convention requires a corresponding, explicitly stated change throughout.</p>
+        </div>
+        <div class="card">
+            <span class="badge">Normalization discrepancy</span>
+            <h3>2 / The displayed inverse and closed form differ by two</h3>
+            <p>For the spectrum and cosine multiplier written in the uploaded page, radial inversion gives the expression below, with <strong>1/(8π³)</strong>, not the displayed closed form’s 1/(4π³). Here erfi is the imaginary error function.</p>
+            <div class="math" role="region" aria-label="Inverse transform result" tabindex="0">F⁻¹{π^(−3/2) exp(−π²L²s²) cos(2πsa)/(4πsv)}
+= [exp(−((r+a)/L)²) erfi((r+a)/L)
+ + exp(−((r−a)/L)²) erfi((r−a)/L)] / (8π³vrL)</div>
+            <p>The calculation uses radial inversion, F⁻¹[g] = (2/r)∫₀∞ s g(s) sin(2πsr) ds. At r = v = L = 1 and a = 0, numerical integration gives 0.00489544; the uploaded closed form gives 0.00979088. The discrepancy may depend on how the source or propagator is normalized in the original derivation; it is a mismatch between the <em>displayed expressions</em>.</p>
+        </div>
+        <div class="card">
+            <span class="badge">Not established</span>
+            <h3>3 / Width does not give a universal amplitude maximum</h3>
+            <p>A smaller Δ broadens the Gaussian spectrum; diffusion suppresses high spatial frequencies. Those qualitative statements are sound for fixed normalization and positive αt₀. But a prefactor alone cannot establish the behavior of the whole oscillatory kernel, and “amplitude” must specify a point, norm, or physical observable and what is held fixed.</p>
+            <p>For the uploaded closed form at r = v = 1 and a = 2, the following values show that even its pointwise absolute value is not monotone in L. For example, take 4αt₀ = 0.01 and vary Δ so that L takes these values:</p>
+            <div class="table-wrap">
+                <table><thead><tr><th scope="col">L</th><th scope="col">Displayed K</th><th scope="col">|K|</th></tr></thead>
+                <tbody><tr><td>0.1 (limit Δ → 0)</td><td>−0.003055</td><td>0.003055</td></tr><tr><td>0.5</td><td>−0.003945</td><td>0.003945</td></tr><tr><td>1.0</td><td>−0.003274</td><td>0.003274</td></tr></tbody></table>
+            </div>
+            <p>Similarly, at fixed r and a, the displayed kernel falls as 1/L² for large L, not generally 1/L: its error-function factors also depend on L. Thermal confinement involves comparing diffusion and source scales; that comparison alone is not a proof of an optimum.</p>
+        </div>
+        <div class="card">
+            <span class="badge partial">Useful idea, conditions needed</span>
+            <h3>4 / An arbitrary source requires more than square integrability</h3>
+            <p>For fixed multipliers, mapping a source spectrum to a field by inverse Fourier transform is linear. At fixed (r, t), evaluation may define a linear functional when it is well-defined; the full map from source to spatial field is a linear operator. Neither fact alone defines a variational principle.</p>
+            <p>The multiplier contains 1/s, which is singular at s = 0. Square integrability of an arbitrary radial source spectrum by itself does not guarantee that the multiplied spectrum is square-integrable or that pointwise inversion is justified. Specify the function space, regularity, source normalization, initial conditions, and observable. The thermal factor supplies a characteristic frequency scale of order 1/(2π√(αt₀)) when αt₀ &gt; 0, but it does not impose a hard cutoff or by itself select the far field.</p>
+        </div>
+        <div class="card">
+            <span class="badge">Incorrect support claim</span>
+            <h3>5 / A causal wave does not imply a source-centered cone of support</h3>
+            <p>Set t = t₀, so a = 0. For every r &gt; 0, both terms in the displayed closed form are positive: exp(−(r/L)²) erfi(r/L) &gt; 0. The kernel is therefore nonzero even though r &gt; v(t − t₀) = 0. This directly contradicts the asserted support condition.</p>
+            <p>A Gaussian source is spatially extended. For a wave model with local initial data and finite propagation speed, influence must be considered from each source point, not just the origin. The multiplier here contains 1/s, however, so its causality and support cannot be inferred merely from that wave-equation argument. Restricting the formula to a chosen domain is different from proving it is zero outside that domain. Nor does imposing a cone by itself make an optimization problem well posed.</p>
+        </div>
+        <div class="card">
+            <span class="badge">Width interpretation needs care</span>
+            <h3>6 / Gaussian width and FWHM are not interchangeable</h3>
+            <p>For the Gaussian exp(−r²/Δ²) as written, Δ is its 1/e radius; its full width at half maximum along a line through the center is 2√(ln 2) Δ. Whether another parameter is a beam’s FWHM depends on the precise definition and whether the Gaussian describes intensity or field amplitude. The claim that a larger L produces a “narrow” kernel is also not a consequence of the displayed formula.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="next">
+        <h2 id="next">What would make a variational model?</h2>
+        <div class="grid">
+            <div class="card"><span class="badge partial">01 / Define</span><h3>Choose the objective</h3><p>Specify the observable—for example, a pressure at a detector, peak magnitude over a stated region, or total acoustic energy.</p></div>
+            <div class="card"><span class="badge partial">02 / Constrain</span><h3>Fix what is conserved</h3><p>State source energy or power, admissible profiles and widths, material parameters, and initial and boundary conditions.</p></div>
+            <div class="card"><span class="badge partial">03 / Demonstrate</span><h3>Derive or compute</h3><p>Establish the correctly normalized forward map, prove existence where needed, and test the proposed optimum against the constraints.</p></div>
+        </div>
+    </section>
+
+    <section aria-labelledby="sources">
+        <h2 id="sources">Sources &amp; limits</h2>
+        <div class="note">
+            <p><strong>Material reviewed:</strong> the user-supplied HTML page “Variational models from the Eq. (19) Fourier pair.” The calculations above check its displayed formulas directly.</p>
+            <p><strong>Primary reference:</strong> L. Cundin, W. Elliott, N. Barsalou and S. Voss, <a href="https://arxiv.org/abs/1211.1049v1">“A compact analytic solution describing optoacoustic phenomenon in absorbing fluid,” arXiv:1211.1049v1</a> (2012). The paper describes a compact kernel and its physical motivation.</p>
+            <p><strong>Update:</strong> The original PDF was subsequently supplied and inspected. See the <a href="optoacoustic-variational-model.html#comparison">updated comparison</a> for the paper’s printed equations, the explicit transform convention used for checking them, and distinctions between a restricted domain and a support claim.</p>
+        </div>
+    </section>
+</main>
+<footer><div class="wrap"><a href="../index.html">Portfolio home</a> · Independent mathematical review</div></footer>
+</body>
+</html>
