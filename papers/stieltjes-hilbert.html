@@ -74,7 +74,27 @@
                     <div class="equation"><p>F{H₂,σ[f]}(s) = −i (sgn(s) + σ) F{f}(s), &nbsp; σ ∈ {−1, +1}</p></div>
                     <p class="equation-note">For σ = +1, positive frequencies are retained and scaled by −2i; for σ = −1, negative frequencies are retained and scaled by +2i. The zero and Nyquist bins need an explicit discrete convention.</p>
                 </div>
-                <p>Writing the classical Hilbert transform as H₁, the paper’s branch-dependent Fourier relations are used to connect the second form to H₁ and the original function. Depending on the sign and logarithm branch, the paper reports relations of the form H₂ = −H₁ ± 2if. Those coefficients should be interpreted together with the equations’ Fourier convention and zero-frequency treatment.</p>
+                <p>With the first-form convention above, equation (2.8) gives \(H_{2,\sigma}=-H_1-i\sigma f\), for \(\sigma=\pm1\), under the assumptions below. Equation (2.11) of the paper instead prints an imaginary term of magnitude \(2f\); that factor does not follow from equation (2.8).</p>
+                <h3>Logarithmic boundary values and quadrature</h3>
+                <p>For a real Schwartz function \(f\), take the principal logarithm as a boundary value and let \(\theta\) denote the Heaviside function. The real logarithmic kernel and its complex boundary values give</p>
+                <div class="math-box">
+                    <div class="equation"><p>\[
+                        \log(x\pm i0)=\log|x|\pm i\pi\theta(-x),\qquad
+                        H_{2,\pm}f=\frac1\pi\int_{\mathbb R}\log(x-t\pm i0)f'(t)\,dt.
+                    \]</p></div>
+                </div>
+                <p>Integration by parts gives \(\pi^{-1}\log|x|*f'=-H_1f\). Since \(\int_x^\infty f'(t)\,dt=-f(x)\), the branch jump contributes \(\mp if\). Hence</p>
+                <div class="math-box">
+                    <div class="equation"><p>\[
+                        H_{2,+}f=-H_1f-if,\qquad
+                        H_{2,-}f=-H_1f+if.
+                    \]</p></div>
+                    <div class="equation"><p>\[
+                        \widehat{H_{2,+}f}=-2i\theta(s)\hat f(s),\qquad
+                        \widehat{H_{2,-}f}=+2i\theta(-s)\hat f(s).
+                    \]</p></div>
+                </div>
+                <p>The real part of either branch is \(-H_1f\); the imaginary part is respectively \(-f\) or \(+f\). The one-sided spectrum contains the same information as the two-sided spectrum for a real signal by Hermitian symmetry. The real logarithm alone produces only \(-H_1f\), without an imaginary signal term. For ordinary continuous spectra, changing a multiplier at the single point \(s=0\) does not add a Dirac delta; discrete DC and Nyquist bins need explicit treatment.</p>
             </section>
 
             <section class="paper-section">
@@ -87,7 +107,7 @@
                     <div class="equation"><p>\(\hat f[k]=N^{-1/2}\sum_{n=0}^{N-1}f[n]e^{-2πikn/N}\)</p></div>
                     <div class="equation"><p>\(f[n]=N^{-1/2}\sum_{k=0}^{N-1}\hat f[k]e^{+2πikn/N}\)</p></div>
                 </div>
-                <p>Hermitian symmetry gives \(\hat f[N-k]=\overline{\hat f[k]}\). Consequently, positive-frequency bins determine their negative-frequency conjugates. DC and Nyquist are their own conjugates and require separate conventions.</p>
+                <p>Hermitian symmetry gives \(\hat f[N-k]=\overline{\hat f[k]}\). Consequently, positive-frequency bins determine their negative-frequency conjugates. DC and Nyquist are their own conjugates and require separate conventions. In this section the paper’s first-form discrete Hilbert transform is defined by \(\widehat{\mathcal H f}[k]=i\,\mathrm{sgn}_N[k]\hat f[k]\), where \(\mathrm{sgn}_N[0]=\mathrm{sgn}_N[M]=0\), \(\mathrm{sgn}_N[k]=1\) for \(1\le k&lt;M\), and \(-1\) for \(M&lt;k&lt;N\).</p>
 
                 <h3>Positive-frequency branch</h3>
                 <p>For \(k=0,\ldots,M-1\), define the half-spectrum</p>
@@ -95,8 +115,8 @@
                     <div class="equation"><p>\[
                         \hat g_+[k]=
                         \begin{cases}
-                        -i\hat f[0], & k=0,\\
-                        -2i\hat f[k], & 1\le k\le M-1.
+                        -i\hat f[0], &amp; k=0,\\
+                        -2i\hat f[k], &amp; 1\le k\le M-1.
                         \end{cases}
                     \]</p></div>
                 </div>
@@ -104,7 +124,7 @@
                 <div class="math-box">
                     <div class="equation"><p>\[
                         z_+[m]=M^{-1/2}\sum_{k=0}^{M-1}\hat g_+[k]e^{+2πikm/M},
-                        \qquad 0\le m<M,
+                        \qquad 0\le m&lt;M,
                     \]</p></div>
                 </div>
                 <p>reduces an \(N\)-point inverse evaluated at even indices to a shorter transform:</p>
@@ -130,12 +150,12 @@
                     <div class="equation"><p>\[
                         \hat g_- [k]=
                         \begin{cases}
-                        +i\hat f[0], & k=0,\\
-                        +2i\hat f[M+k], & 1\le k\le M-1.
+                        +i\hat f[0], &amp; k=0,\\
+                        +2i\hat f[M+k], &amp; 1\le k\le M-1.
                         \end{cases}
                     \]</p></div>
                 </div>
-                <p>Its inverse at even indices is</p>
+                <p>Let \(z_-\) be the unitary \(M\)-point inverse of \(\hat g_-\). The nonzero upper-half index \(M+k\) is congruent to \(k\) modulo \(M\), so its even-grid inverse has the same spatial ordering:</p>
                 <div class="math-box">
                     <div class="equation"><p>\[
                         Z_-[2m]=-\mathcal Hf[2m]+i\bigl(f[2m]-a\bigr).
@@ -149,17 +169,19 @@
                 <p>Thus the two branches agree in the real quadrature and differ only by the sign of the recovered signal component. This sign change is a deterministic \(\pi\)-radian phase reversal, not loss of information.</p>
 
                 <h3>Odd-sample reconstruction</h3>
-                <p>The even-grid inverse is evaluated at \(n=2m\). To obtain the complementary odd grid \(n=2m+1\), apply the half-sample phase modulation</p>
+                <p>The even-grid inverse is evaluated at \(n=2m\). To obtain the complementary odd grid \(n=2m+1\), apply a one-original-sample phase shift to the retained spectrum. The negative branch needs an additional minus sign for \(k&gt;0\), because its original frequency index is \(M+k\):</p>
                 <div class="math-box">
                     <div class="equation"><p>\[
-                        \hat g_{+,\mathrm{odd}}[k]
-                        =\hat g_+[k]e^{+2πik/N},
+                        \hat g_{+,\mathrm{odd}}[k]=\hat g_+[k]e^{2\pi ik/N},
                         \qquad
-                        \hat g_{-,\mathrm{odd}}[k]
-                        =\hat g_- [k]e^{+2πik/N}.
+                        \hat g_{-,\mathrm{odd}}[k]=
+                        \begin{cases}
+                        \hat g_-[0],&amp; k=0,\\
+                        -\hat g_-[k]e^{2\pi ik/N},&amp;1\le k&lt;M.
+                        \end{cases}
                     \]</p></div>
                 </div>
-                <p>Because</p>
+                <p>For the positive branch the following factorization gives an \(M\)-point inverse; for the negative branch replace \(k\) by \(M+k\), yielding the additional factor \(e^{i\pi}=-1\):</p>
                 <div class="math-box">
                     <div class="equation"><p>\[
                         e^{+2πik(2m+1)/N}
@@ -194,17 +216,51 @@
                 </div>
                 <p>Interchanging branches gives equivalent expressions. The negative branch places the opposite sign on the imaginary signal component.</p>
 
+                <h3>Why the reconstruction is exact</h3>
+                <p><strong>Even grid.</strong> Let \(Z_+\) be the full \(N\)-point inverse of the positive unilateral spectrum, with DC \(-i\hat f[0]\), interior positive bins \(-2i\hat f[k]\), and all other bins zero. Since \(N=2M\), its even samples obey</p>
+                <div class="math-box">
+                    <div class="equation"><p>\[
+                        Z_+[2m]=\frac1{\sqrt N}\sum_{k=0}^{M-1}\hat g_+[k]e^{2\pi ikm/M}
+                        =\frac{z_+[m]}{\sqrt2}.
+                    \]</p></div>
+                    <div class="equation"><p>\[
+                        \hat Z_+[k]=-i\,\mathrm{sgn}_N[k]\hat f[k]
+                        -i\bigl(\hat f[k]-\hat f[M]\delta_{kM}\bigr).
+                    \]</p></div>
+                </div>
+                <p>Taking the inverse gives \(Z_+[n]=-{\mathcal H}f[n]-i(f[n]-a(-1)^n)\). The even and odd formulas follow by setting \(n=2m\) and \(n=2m+1\). The negative spectrum analogously satisfies \(\hat Z_-=-i\,\mathrm{sgn}_N\hat f+i(\hat f-\hat f[M]\delta_{kM})\), yielding the same real part and the opposite imaginary part.</p>
+                <p><strong>Full-sequence invertibility.</strong> An \(M\)-point DFT of \(z_+\) recovers \(\hat g_+\), hence DC and the positive-frequency bins. Hermitian symmetry supplies the negative bins; retaining \(\hat f[M]\) supplies Nyquist. These determine the full real sequence uniquely. Alternatively, a second phase-modulated \(M\)-point inverse produces the odd-grid values directly. A single even-grid inverse does not itself output the odd samples.</p>
+                <h3>Nonunitary normalization</h3>
+                <p>With \(\hat f[k]=\sum_n f[n]e^{-2\pi ikn/N}\) and \(M\)-point inverse \(z=M^{-1}\sum_k\hat g[k]e^{2\pi ikm/M}\), define \(a=\hat f[M]/N\). Using the same \(\hat g_+\) weights as above, the shorter inverse is <strong>twice</strong> the full \(N\)-point inverse evaluated on the corresponding grid:</p>
+                <div class="math-box">
+                    <div class="equation"><p>\[
+                        z_+[m]=-2\mathcal Hf[2m]-2i\bigl(f[2m]-a\bigr),
+                    \]</p></div>
+                    <div class="equation"><p>\[
+                        z_{+,\mathrm{odd}}[m]=-2\mathcal Hf[2m+1]-2i\bigl(f[2m+1]+a\bigr).
+                    \]</p></div>
+                </div>
+                <p>Divide these outputs by two to obtain the corresponding full-inverse quadratures. The negative branch has the same real component and the opposite imaginary component. These factors follow from \(1/M=2/N\); they are not the unitary \(\sqrt2\) factors.</p>
+
+                <h3>Inverse-stage complexity and memory</h3>
+                <p>For radix-2 lengths, the following compares inverse transforms only. Forward transforms, spectrum preparation, Nyquist handling, output storage, and hardware-dependent performance are separate costs.</p>
+                <div class="code-panel"><pre><code>Method                     Inverse FFT work          Samples returned
+Full inverse               O(N log₂ N)              N
+Half-length, even grid     O(M log₂ M)              M
+Half-length, both grids    2 × O(M log₂ M) + O(M)  N</code></pre></div>
+                <p>The additional \(O(M)\) work phase-modulates the odd spectrum and interleaves outputs. The two inverses can run sequentially using an \(M\)-element transform buffer or in parallel using two; total peak memory also includes the retained spectrum and outputs. Efficient real-FFT implementations may already exploit Hermitian symmetry, so any end-to-end speedup or memory reduction must be benchmarked against an appropriate baseline.</p>
+
                 <h3>Meaning and use</h3>
                 <ul class="contributions-list">
                     <li><strong>Analytic quadrature:</strong> The real and imaginary components simultaneously represent the Hilbert conjugate and the original signal on each spatial subgrid.</li>
                     <li><strong>Nyquist precision:</strong> The scalar \(\hat f[M]\) must be retained because, on the even grid, \(1\) and \((-1)^n\) can otherwise alias in the DC/Nyquist block.</li>
-                    <li><strong>Memory reduction:</strong> The inverse transform and its retained spectrum use only \(M=N/2\) complex bins instead of \(N\) bins.</li>
+                    <li><strong>Half-length transform:</strong> Each inverse operates on \(M=N/2\) complex bins; total memory depends on buffer reuse, the stored spectrum, and outputs.</li>
                     <li><strong>Complete reconstruction:</strong> It requires two \(M\)-point inverses—one even, one phase-shifted odd—plus interleaving. It is not a single inverse transform producing every sample of \(f\).</li>
                     <li><strong>Bounded claim:</strong> This construction reduces inverse-stage work and stores one half-spectrum, but it is not an end-to-end \(N/2\)-operation Hilbert pipeline unless the forward transform and odd reconstruction are also avoided.</li>
                 </ul>
 
                 <div class="analysis-note">
-                    <strong>Normalization caveat:</strong> The factors \(\sqrt2\) and the Nyquist offset disappear or change under nonunitary DFT normalization. The formulas above use unitary forward and inverse transforms. A nonunitary implementation must consistently replace \(\hat f[M]/\sqrt N\) by \(\hat f[M]/N\) and adjust the inverse normalization.
+                    <strong>Scope:</strong> Exactness applies to the stated real, periodic discrete sequence and bin conventions, up to numerical roundoff. One-sided spectral storage is lossless with the retained Nyquist scalar; an even-grid-only output is not the full-resolution signal.
                 </div>
             </section>
 
