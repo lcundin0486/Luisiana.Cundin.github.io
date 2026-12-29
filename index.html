@@ -6,7 +6,7 @@
     <meta name="description" content="Professional portfolio of Luisiana Cundin, applied physicist and mathematical modeler specializing in electromagnetics, biophysics, and scientific computing.">
     <title>Luisiana Cundin - Applied Physics & Mathematical Modeling</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/main.css?v=dark-research-1">
+    <link rel="stylesheet" href="css/main.css?v=featured-work-1">
 </head>
 <body>
     <nav class="navbar" aria-label="Primary navigation">
@@ -14,6 +14,7 @@
             <a href="#top" class="nav-logo">Luisiana Cundin</a>
             <ul class="nav-menu">
                 <li><a href="#profile">Profile</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="resume.html">Résumé</a></li>
@@ -27,18 +28,77 @@
             <p class="eyebrow">Applied Physics · Engineering · Scientific Computing</p>
             <h1 class="hero-title">Mathematical insight for complex physical systems.</h1>
             <p class="hero-subtitle">
-                Research and engineering portfolio spanning mathematical physics,
-                electromagnetic theory, biophysics, and analytical modeling.
+                Applied physics and engineering, from cleanroom fabrication and integrated optics
+                to mathematical modeling, biophysics, and scientific computing.
             </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="#publications">Explore publications</a>
-                <a class="btn btn-secondary" href="#research">View research</a>
+                <a class="btn btn-primary" href="#projects">Explore featured work</a>
+                <a class="btn btn-secondary" href="#publications">View publications</a>
                 <a class="btn btn-secondary" href="resume.html">View résumé</a>
             </div>
         </div>
     </header>
 
     <main>
+        <section id="projects" class="section featured-work">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Selected projects</p>
+                    <h2 class="section-title">Ideas into insight.</h2>
+                    <p class="featured-intro">Explore the experiments, mathematics, and interactive tools behind the research.</p>
+                </div>
+                <div class="featured-grid">
+                    <article class="project-card">
+                        <figure class="project-visual project-photo">
+                            <img src="assets/mach-zehnder-electrode-turn.jpeg" width="1198" height="794" alt="Curved electrode pattern on a Mach–Zehnder device">
+                            <figcaption>Device photograph · NRL work</figcaption>
+                        </figure>
+                        <div class="project-copy">
+                            <p class="project-category">01 / Integrated optics</p>
+                            <h3>Building with light</h3>
+                            <p>For electro-optic field sensing, Luisiana re-engineered an SU-8 photolithography process to enable multilayer electrode structures and electrically isolated gold electrodes.</p>
+                            <p class="project-method"><strong>Methods</strong> Photolithography · Microfabrication</p>
+                            <a class="btn-link" href="papers/mach-zehnder.html">Explore the Mach–Zehnder project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-visual project-wave" aria-hidden="true">
+                            <svg viewBox="0 0 360 180" focusable="false">
+                                <circle cx="180" cy="90" r="22"/><circle cx="180" cy="90" r="46"/><circle cx="180" cy="90" r="72"/>
+                                <path d="M66 6 L174 84 M75 0 L181 84"/>
+                                <circle class="wave-center" cx="180" cy="90" r="4"/>
+                            </svg>
+                            <span>Light → heat → sound · conceptual</span>
+                        </div>
+                        <div class="project-copy">
+                            <p class="project-category">02 / Mathematical physics</p>
+                            <h3>When light becomes sound</h3>
+                            <p>Cundin and colleagues use spherical Fourier transforms to connect laser heating and acoustic waves in an absorbing fluid, yielding a closed-form kernel.</p>
+                            <p class="project-method"><strong>Methods</strong> Fourier transforms · Analytic modeling</p>
+                            <a class="btn-link" href="papers/optoacoustic.html">Explore the optoacoustic solution <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-visual project-spectrum" aria-hidden="true">
+                            <svg viewBox="0 0 360 180" focusable="false">
+                                <path class="spectrum-grid" d="M35 30H325 M35 70H325 M35 110H325 M35 150H325 M35 30V150 M107 30V150 M180 30V150 M252 30V150 M325 30V150"/>
+                                <path class="spectrum-line" d="M35 125 C65 119 78 90 107 98 S150 65 180 77 S218 122 252 92 S294 51 325 55"/>
+                                <circle cx="252" cy="92" r="5"/>
+                            </svg>
+                            <span>Frequency response · conceptual</span>
+                        </div>
+                        <div class="project-copy">
+                            <p class="project-category">03 / Biological electromagnetics</p>
+                            <h3>Exploring skin optics</h3>
+                            <p>A Kramers–Kronig analysis relates optical constants across frequencies. The interactive lookup interpolates refractive and absorption indices from the paper’s tables.</p>
+                            <p class="project-method"><strong>Methods</strong> Hilbert transforms · Scientific computing</p>
+                            <a class="btn-link" href="papers/kramers-kronig.html#lookup">Try the frequency lookup <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section id="profile" class="section">
             <div class="container profile-layout">
                 <div>
