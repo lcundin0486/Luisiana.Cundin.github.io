@@ -50,7 +50,7 @@
 .kk-lookup-result dl > div { min-width: 0; padding: 1.1rem; background: #111f2e; }
 .kk-lookup-result dt { color: #c6d3de; font-size: .9rem; }
 .kk-lookup-result dd { margin: .35rem 0; color: #f4f8fc; font-size: clamp(1.3rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.kk-lookup-result small { color: #9eb2c2; }
+.kk-lookup-result small { display: block; margin-top: .35rem; color: #9eb2c2; font-size: .85rem; }
 .kk-lookup-caveat { padding-top: 1rem; border-top: 1px solid #3b5064; }
 .kk-lookup-caveat a { color: #a4e7de; text-decoration: underline; }
 
