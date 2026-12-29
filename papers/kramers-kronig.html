@@ -216,12 +216,12 @@
                         <p id="skin-lookup-status" class="kk-result-status"></p>
                         <dl>
                             <div><dt>Refractive index <i>n</i></dt><dd><span id="skin-result-n"></span><small>Real part, dimensionless</small></dd></div>
-                            <div><dt>Absorption index <i>k</i></dt><dd><span id="skin-result-k"></span><small>Imaginary part, dimensionless</small></dd></div>
+                            <div><dt>Absorption index <i>k</i></dt><dd><span id="skin-result-k"></span><small>Dimensionless, linear scale; shown in base-10 scientific notation (not log<sub>10</sub>(<i>k</i>))</small></dd></div>
                         </dl>
                         <p id="skin-lookup-detail" class="kk-lookup-help"></p>
                     </div>
                     <noscript><p class="kk-lookup-error">Enable JavaScript to use the frequency lookup.</p></noscript>
-                    <p class="kk-lookup-caveat">Source: <a href="https://arxiv.org/abs/1010.3752v1" target="_blank" rel="noopener noreferrer">Cundin &amp; Roach, tables 1–4</a>. Values between table entries are estimates: <i>n</i> and log<sub>10</sub>(<i>k</i>) are linearly interpolated against log<sub>10</sub>(frequency). This is not a new Kramers–Kronig calculation. The published model includes interpolated and water-derived data, and sparse tables can miss spectral features; it is not a clinical measurement.</p>
+                    <p class="kk-lookup-caveat">Source: <a href="https://arxiv.org/abs/1010.3752v1" target="_blank" rel="noopener noreferrer">Cundin &amp; Roach, tables 1–4</a>. The paper tabulates log<sub>10</sub>(<i>k</i>); the result above converts it to linear <i>k</i> = 10<sup>log<sub>10</sub>(<i>k</i>)</sup>. Values between table entries are estimates: <i>n</i> and log<sub>10</sub>(<i>k</i>) are linearly interpolated against log<sub>10</sub>(frequency). This is not a new Kramers–Kronig calculation. The published model includes interpolated and water-derived data, and sparse tables can miss spectral features; it is not a clinical measurement.</p>
                 </div>
             </section>
 
