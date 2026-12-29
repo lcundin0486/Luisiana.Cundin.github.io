@@ -4,9 +4,7 @@
 
 /* Base Styles */
 .paper-header {
-    background:
-        radial-gradient(circle at 85% 20%, rgba(153, 167, 255, 0.15), transparent 24rem),
-        linear-gradient(135deg, #111827 0%, #29366d 58%, #4d356f 100%);
+    background: var(--hero-background);
     color: white;
     padding: 3rem 0;
     margin-bottom: 2rem;
@@ -78,8 +76,8 @@
 }
 
 .btn-primary {
-    background: white;
-    color: #667eea;
+    background: #dce5ff;
+    color: #18243a;
 }
 
 .btn-primary:hover {
@@ -111,7 +109,7 @@
 .paper-content {
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0;
 }
 
 .paper-section {
@@ -159,7 +157,7 @@
 }
 
 .contributions-list li strong {
-    color: #764ba2;
+    color: #c4ceff;
 }
 
 /* Math Box */
@@ -239,10 +237,9 @@
 }
 
 .finding-card h3 {
-    color: #b2a0d8;
     margin-top: 0;
     margin-bottom: 1rem;
-    color: #b0bad0;
+    color: #d4dcf0;
 }
 
 .paper-content {
@@ -380,83 +377,6 @@
     .impact-grid {
         grid-template-columns: 1fr;
     }
-}
-
-/* Container utility */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-/* Navbar (if not already defined in main.css) */
-.navbar {
-    background: #2c3e50;
-    padding: 1rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nav-logo {
-    color: white;
-    text-decoration: none;
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-.nav-menu {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
-}
-
-.nav-menu a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.nav-menu a:hover {
-    color: #667eea;
-}
-
-/* Footer */
-.footer {
-    background: #2c3e50;
-    color: white;
-    padding: 2rem 0;
-    margin-top: 4rem;
-    text-align: center;
-}
-
-.footer-links {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-}
-
-.footer-links a {
-    color: white;
-    text-decoration: none;
-}
-
-.footer-links a:hover {
-    color: #667eea;
 }
 
 /* Kramers-Kronig page */
@@ -838,17 +758,17 @@
 
 /* Editorial treatment for the Kramers-Kronig feature */
 .kk-page {
-    --kk-ink: #14242b;
-    --kk-muted: #52616a;
-    --kk-paper: #f4f1e8;
-    --kk-line: #d8d4c9;
-    --kk-accent: #bd593d;
+    --kk-ink: var(--color-text);
+    --kk-muted: var(--color-muted);
+    --kk-paper: var(--color-background);
+    --kk-line: var(--color-border);
+    --kk-accent: var(--color-accent-bright);
     color: var(--kk-ink);
     background: var(--kk-paper);
 }
 
 .kk-page .navbar {
-    background: #101d24;
+    background: rgba(14, 23, 39, 0.97);
     box-shadow: none;
 }
 
@@ -858,9 +778,7 @@
     overflow: hidden;
     padding: clamp(4rem, 8vw, 7.5rem) 0 clamp(3.5rem, 7vw, 6rem);
     border: 0;
-    background:
-        radial-gradient(ellipse at 85% 85%, rgba(39, 103, 101, 0.28), transparent 36rem),
-        #14262d;
+    background: var(--hero-background);
 }
 
 .kk-page .kk-header::before {
@@ -945,12 +863,12 @@
 }
 
 .kk-page .paper-links .btn-primary {
-    background: #e9a37e;
-    color: #1d2523;
+    background: #dce5ff;
+    color: #18243a;
 }
 
 .kk-page .paper-links .btn-primary:hover {
-    background: #f2b393;
+    background: #f0f3ff;
 }
 
 .kk-page .paper-links .btn-secondary {
@@ -1069,7 +987,7 @@
 
 .kk-facts {
     border-bottom: 1px solid var(--kk-line);
-    background: #eae6dc;
+    background: var(--color-surface);
 }
 
 .kk-facts-inner {
@@ -1085,7 +1003,7 @@
     column-gap: .55rem;
     align-items: center;
     padding: .15rem 1.3rem;
-    border-left: 1px solid #d2cec3;
+    border-left: 1px solid var(--kk-line);
 }
 
 .kk-facts-inner > div:first-child {
@@ -1113,12 +1031,8 @@
 }
 
 .kk-index {
-    position: sticky;
-    top: 69px;
-    z-index: 20;
     border-bottom: 1px solid var(--kk-line);
-    background: rgba(244, 241, 232, .96);
-    backdrop-filter: blur(12px);
+    background: var(--color-surface-alt);
 }
 
 .kk-index-inner {
@@ -1138,7 +1052,7 @@
 }
 
 .kk-index a {
-    color: #4c5a5d;
+    color: var(--kk-muted);
     font-size: .78rem;
     text-decoration: none;
 }
@@ -1191,7 +1105,7 @@
     border-left: 2px solid var(--kk-accent);
     border-radius: 0;
     background: transparent;
-    color: #3e4a4d;
+    color: var(--color-text);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1.15rem, 2vw, 1.4rem);
     line-height: 1.8;
@@ -1228,7 +1142,7 @@
 .kk-page .finding-index {
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid #c9c3b4;
+    border: 1px solid var(--kk-line);
     border-radius: 50%;
     background: transparent;
     color: var(--kk-accent);
@@ -1260,7 +1174,7 @@
     padding: 2.2rem;
     border: 0;
     border-radius: 0;
-    background: #193139;
+    background: #18283a;
 }
 
 .kk-page .math-box h3 {
@@ -1289,7 +1203,7 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     margin-top: 2.5rem;
-    border-top: 1px solid #bdb8ad;
+    border-top: 1px solid var(--kk-line);
 }
 
 .kk-page .method-steps li {
@@ -1355,7 +1269,7 @@
 .kk-page .impact-item {
     padding: 1.4rem 0 0;
     border: 0;
-    border-top: 2px solid #a9bdb1;
+    border-top: 2px solid var(--color-accent-bright);
     border-radius: 0;
     background: transparent;
 }
@@ -1387,7 +1301,7 @@
 }
 
 .kk-page .related-list a {
-    color: #315d59;
+    color: var(--color-accent);
 }
 
 .kk-page .related-list a:hover {
@@ -1400,7 +1314,7 @@
 
 .kk-page .footer {
     margin-top: 0;
-    background: #101d24;
+    background: #070b14;
 }
 
 @media (max-width: 900px) {
@@ -1441,6 +1355,10 @@
         font-size: clamp(2.7rem, 13vw, 3.6rem);
     }
 
+    .kk-page .paper-meta span + span::before {
+        content: none;
+    }
+
     .kk-page .paper-links {
         flex-direction: row;
     }
@@ -1462,10 +1380,6 @@
     .kk-facts-inner > div:nth-child(3) {
         padding-left: 0;
         border-left: 0;
-    }
-
-    .kk-index {
-        top: 84px;
     }
 
     .kk-index-inner {
