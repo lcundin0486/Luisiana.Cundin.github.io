@@ -1,0 +1,442 @@
+.optics-page {
+    --optics-text: #f2f4fb;
+    --optics-muted: #bdc9d8;
+    --optics-accent: #8cdbd4;
+    --optics-line: #34445a;
+    color: var(--optics-text);
+    background: #0b1120;
+}
+
+.optics-skip {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 2000;
+    padding: .7rem 1rem;
+    color: #0b1120;
+    background: #fff;
+}
+
+.optics-skip:focus {
+    top: 0;
+}
+
+.optics-hero {
+    overflow: hidden;
+    padding: clamp(4rem, 8vw, 7rem) 0;
+    background: radial-gradient(ellipse at 75% 40%, rgba(80, 128, 158, .2), transparent 35rem), #111c2c;
+}
+
+.optics-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+}
+
+.optics-kicker {
+    color: var(--optics-accent);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.optics-kicker span {
+    margin: 0 .45rem;
+    color: #7993a6;
+}
+
+.optics-hero h1 {
+    margin: 1.3rem 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+    font-weight: 400;
+    letter-spacing: -.055em;
+    line-height: .98;
+}
+
+.optics-deck {
+    max-width: 35rem;
+    color: #cbd6e2;
+    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+    line-height: 1.7;
+}
+
+.optics-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 2rem 0 2.5rem;
+}
+
+.optics-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: .85rem 1.1rem;
+    border: 1px solid #788b9f;
+    border-radius: 3px;
+    font-size: .86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.optics-button-primary {
+    border-color: #b6e4dc;
+    color: #0b2025;
+    background: #b6e4dc;
+}
+
+.optics-button-primary:hover {
+    background: #dcf4ef;
+}
+
+.optics-button-secondary:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.optics-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    color: #9fb0c2;
+    font-size: .8rem;
+}
+
+.optics-hero-image {
+    position: relative;
+    margin: 0;
+    padding: .65rem;
+    border: 1px solid #53677b;
+    background: #142134;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, .22);
+}
+
+.optics-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.optics-hero-image figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .4rem;
+    padding: .85rem .3rem .2rem;
+    color: #b7c8d3;
+    font-size: .7rem;
+}
+
+.optics-hero-image figcaption span:first-child,
+.optics-gallery figcaption span {
+    color: var(--optics-accent);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.optics-facts {
+    border-bottom: 1px solid var(--optics-line);
+    background: #152034;
+}
+
+.optics-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+}
+
+.optics-facts-grid > div {
+    padding: 0 1.5rem;
+    border-left: 1px solid var(--optics-line);
+}
+
+.optics-facts-grid > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.optics-facts-grid span,
+.optics-facts-grid strong,
+.optics-facts-grid small {
+    display: block;
+}
+
+.optics-facts-grid span {
+    color: var(--optics-accent);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.optics-facts-grid strong {
+    margin: .25rem 0 .1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    font-weight: 400;
+}
+
+.optics-facts-grid small {
+    color: var(--optics-muted);
+    font-size: .75rem;
+}
+
+.optics-content {
+    max-width: 1100px;
+}
+
+.optics-section {
+    padding: clamp(4rem, 7vw, 6.5rem) 0;
+    border-bottom: 1px solid var(--optics-line);
+}
+
+.optics-page h2 {
+    margin-top: .6rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.25rem, 4vw, 3.6rem);
+    font-weight: 400;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+}
+
+.optics-page h2 em {
+    color: var(--optics-accent);
+    font-weight: 400;
+}
+
+.optics-overview {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 4rem;
+}
+
+.optics-prose p,
+.optics-steps p,
+.optics-results article > p:last-child {
+    color: var(--optics-muted);
+    line-height: 1.8;
+}
+
+.optics-prose p + p {
+    margin-top: 1.1rem;
+}
+
+.optics-prose .optics-lead {
+    color: var(--optics-text);
+    font-size: 1.2rem;
+}
+
+.optics-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.optics-section-heading > p {
+    max-width: 24rem;
+    color: var(--optics-muted);
+    font-size: .9rem;
+}
+
+.optics-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.optics-gallery figure {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--optics-line);
+    background: #141d2d;
+}
+
+.optics-gallery a {
+    display: block;
+    background: #101725;
+}
+
+.optics-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+.optics-gallery figcaption {
+    display: grid;
+    gap: .25rem;
+    padding: 1.2rem;
+}
+
+.optics-gallery figcaption strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.optics-gallery figcaption small {
+    color: var(--optics-muted);
+}
+
+.optics-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.optics-steps article {
+    padding-top: 1.25rem;
+    border-top: 1px solid #708b96;
+}
+
+.optics-steps article > span {
+    color: var(--optics-accent);
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.optics-steps h3 {
+    margin: 1.1rem 0 .6rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.optics-steps p {
+    font-size: .94rem;
+}
+
+.optics-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 2rem;
+    border: 1px solid var(--optics-line);
+    background: var(--optics-line);
+}
+
+.optics-results article {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: #141d2d;
+}
+
+.optics-result-label {
+    color: var(--optics-accent);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.optics-metric {
+    margin: .8rem 0;
+    color: #f5f2e8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.optics-metric span {
+    font-family: Inter, sans-serif;
+    font-size: .95rem;
+}
+
+.optics-results article > p:last-child {
+    font-size: .92rem;
+}
+
+.optics-publication {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin: 4.5rem 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--optics-line);
+    background: #17283a;
+}
+
+.optics-publication > div {
+    max-width: 44rem;
+}
+
+.optics-publication h2 {
+    margin: .8rem 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    line-height: 1.2;
+}
+
+.optics-publication p:not(.optics-kicker) {
+    margin-top: .4rem;
+    color: var(--optics-muted);
+    font-size: .9rem;
+}
+
+.optics-publication .optics-button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+    .optics-hero-grid,
+    .optics-overview {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .optics-hero-image {
+        max-width: 650px;
+    }
+
+    .optics-facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 0;
+    }
+
+    .optics-facts-grid > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .optics-section-heading,
+    .optics-publication {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .optics-hero {
+        padding: 3.5rem 0;
+    }
+
+    .optics-hero h1 {
+        font-size: clamp(3.2rem, 13vw, 4.5rem);
+    }
+
+    .optics-gallery,
+    .optics-steps,
+    .optics-results {
+        grid-template-columns: 1fr;
+    }
+
+    .optics-steps {
+        gap: 2rem;
+    }
+
+    .optics-facts-grid > div {
+        padding-right: .5rem;
+        padding-left: 1rem;
+    }
+
+    .optics-publication {
+        margin: 3rem 0;
+    }
+}
