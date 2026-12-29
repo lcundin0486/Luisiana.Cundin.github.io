@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore wavelet formulas and hear a Morlet-inspired audio filter in action.">
+    <title>Wavelet Project: Listening to the Mathematics - Luisiana Cundin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/main.css?v=dark-research-1">
+    <link rel="stylesheet" href="../css/research-paper.css?v=dark-research-1">
+    <link rel="stylesheet" href="../css/wavelet-project.css">
+    <script type="module" src="../scripts/wavelet-project.mjs"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Luisiana Cundin</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#publications">Publications</a></li>
+                <li><a href="../resume.html">Résumé</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="paper-header">
+        <div class="container">
+            <span class="paper-type">Interactive signal processing</span>
+            <h1 class="paper-title">Wavelet Project</h1>
+            <div class="paper-authors">Formulas and audio application inspired by the project of <strong>Luisiana X. Cundin</strong></div>
+            <p class="wavelet-intro">Listen to how a localized oscillation can isolate a frequency band, and explore the mathematics behind it.</p>
+            <div class="paper-links"><a class="btn btn-primary" href="#listen">Try the filter</a><a class="btn btn-secondary" href="#formulas">Explore the formulas</a></div>
+        </div>
+    </header>
+
+    <main class="paper-content">
+        <div class="container">
+            <section id="introduction" class="paper-section">
+                <p class="section-kicker">01 / The project</p>
+                <h2>Listening through a wavelet</h2>
+                <p>How can a short sound be separated from its surroundings without losing when it occurs? Luisiana X. Cundin’s <cite>Wavelet Project</cite> explores that question through animal calls, comparing a conventional frequency-domain bandpass with wavelet-based analysis and denoising.</p>
+                <p>The original study examines an egret call near 1,352 Hz and a second bird recording. It compares coefficient energy and entropy across wavelet families, experiments with thresholding, and turns to the Morlet wavelet to examine sound in both time and frequency. The project also investigates a cosine-modulated variation of the Morlet form.</p>
+                <p>A Fourier transform describes the frequency content of a whole signal; a wavelet correlation instead compares the signal with a localized pattern at different times and scales. This page presents the underlying formulas and a listening experiment using a complex Morlet transform with a different bird recording; it does not reproduce the original project’s numerical results.</p>
+            </section>
+            <section id="listen" class="paper-section">
+                <p class="section-kicker">02 / Hear the difference</p>
+                <h2>A signal in the noise</h2>
+                <p>Listen to a Cape white-eye (<em>Zosterops virens</em>), then compare it with a filtered version of the same recording. The initial setting targets approximately 4 kHz, a prominent frequency region in this recording. Adjust the center and width to explore other parts of its spectrum.</p>
+                <p>Recording: <a href="https://xeno-canto.org/1204657">Jorge Leitão, XC1204657</a>, via xeno-canto. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The comparison audio is downmixed to mono and resampled to 22,050 Hz; the reconstructed version is a further adaptation and is offered under the same license. <a href="../assets/XC1204657-cape-white-eye.wav">Download the original stereo WAV</a>.</p>
+                <div class="demo-panel">
+                    <div class="demo-heading"><div><h3>Complex Morlet analysis and reconstruction</h3><p id="audio-details">Loading recording details…</p></div><span class="demo-badge">Processed locally</span></div>
+                    <div class="scalogram-panel">
+                        <h4>Morlet scalogram</h4>
+                        <canvas id="scalogram" width="384" height="28" role="img" aria-label="Complex Morlet coefficient magnitude by time and logarithmic frequency; brighter means greater magnitude"></canvas>
+                        <p id="scale-range">Waiting for analysis…</p>
+                        <p>Time runs left to right; brightness shows coefficient magnitude. Edge values can be affected by zero padding.</p>
+                    </div>
+                    <div class="control-grid">
+                        <label for="frequency">Selected scale center <output id="frequency-value" for="frequency">4000 Hz</output>
+                            <input id="frequency" type="range" min="500" max="9000" step="10" value="4000" disabled>
+                        </label>
+                        <label for="bandwidth">Scale-selection width <output id="bandwidth-value" for="bandwidth">800 Hz</output>
+                            <input id="bandwidth" type="range" min="200" max="2000" step="10" value="800" disabled>
+                        </label>
+                    </div>
+                    <button class="wavelet-button" id="apply-filter" type="button" disabled>Reconstruct selection</button>
+                    <p class="demo-note" id="status" role="status" aria-live="polite">Loading the recording…</p>
+                    <noscript><p class="demo-note">Enable JavaScript to prepare and filter the recording. The original stereo WAV is available above.</p></noscript>
+                    <div class="audio-grid">
+                        <div class="audio-card"><h4>Original · mono mix</h4><canvas id="original-wave" width="640" height="130" role="img" aria-label="Waveform of the original recording mixed to mono"></canvas><audio id="original-audio" controls preload="metadata" aria-label="Play original recording mixed to mono"></audio></div>
+                        <div class="audio-card"><h4>Filtered · mono mix</h4><canvas id="filtered-wave" width="640" height="130" role="img" aria-label="Waveform of the filtered recording"></canvas><audio id="filtered-audio" controls preload="metadata" aria-label="Play filtered recording"></audio></div>
+                    </div>
+                    <p class="demo-note">The reconstructed track is automatically adjusted toward the original’s RMS level, with peaks limited to prevent clipping. Peak limiting may prevent an exact match, and equal RMS does not guarantee equal perceived loudness. Both waveforms use the same amplitude scale; scale selection cannot guarantee separation of overlapping sounds.</p>
+                </div>
+            </section>
+
+            <section id="formulas" class="paper-section">
+                <p class="section-kicker">03 / The mathematics</p>
+                <h2>From wavelet to filter</h2>
+                <p>The source project compares Fourier filtering, discrete wavelet denoising, and a Gaussian-windowed Morlet wavelet. The expressions below use a consistent Fourier convention and clarify the formulas used in this demonstration.</p>
+                <div class="formula-card">
+                    <h3>Continuous wavelet transform</h3>
+                    <div class="formula">W<sub>x</sub>(a, b) = 1/√a ∫ x(t) ψ̅((t − b)/a) dt, &nbsp; a &gt; 0</div>
+                    <p>Scale <em>a</em> stretches the analyzing wavelet; translation <em>b</em> moves it through time. The bar denotes complex conjugation. This is a correlation with a scaled wavelet.</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Deriving the correlation formula</h3>
+                    <p>Start with the scaled wavelet ψ<sub>a</sub>(t) = ψ(t/a)/√a. Comparing the signal with a copy shifted to time <em>b</em> gives the correlation</p>
+                    <div class="formula">W<sub>x</sub>(a, b) = ∫ x(t) ψ̅<sub>a</sub>(t − b) dt.</div>
+                    <p>Define the reversed, conjugated kernel h<sub>a</sub>(t) = ψ̅<sub>a</sub>(−t). Then h<sub>a</sub>(b − t) = ψ̅<sub>a</sub>(t − b), so the correlation is a convolution evaluated at <em>b</em>:</p>
+                    <div class="formula">W<sub>x</sub>(a, b) = ∫ x(t) h<sub>a</sub>(b − t) dt = (x ∗ h<sub>a</sub>)(b).</div>
+                    <p>Use the Fourier convention X(f) = ∫x(t)e<sup>−2πift</sup>dt. Changing variables in the transform of h<sub>a</sub>, with q = −t/a, gives</p>
+                    <div class="formula">ĥ<sub>a</sub>(f) = √a ∫ ψ̅(q)e<sup>2πi(af)q</sup>dq = √a ψ̂̅(af).</div>
+                    <p>The convolution theorem therefore gives the frequency-domain correlation, and inverse transformation returns its value at each time:</p>
+                    <div class="formula">Ŵ<sub>x</sub>(a, f) = X(f) √a ψ̂̅(af), &nbsp; W<sub>x</sub>(a, b) = ∫ X(f) √a ψ̂̅(af) e<sup>2πifb</sup> df.</div>
+                    <p>The conjugate is essential for a complex wavelet. At each scale, this multiplies the signal spectrum by a scaled wavelet response; changing <em>b</em> locates the resulting correlation in time. These identities use sufficiently well-behaved signals and wavelets; the precise normalization and signs depend on convention.</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Morlet form in the project</h3>
+                    <div class="formula">ψ(t) = e<sup>−(bt)²</sup> e<sup>iωt</sup></div>
+                    <div class="formula">ψ̂(f) = √π/b · e<sup>−π²(f − ω/(2π))²/b²</sup>, &nbsp; b &gt; 0</div>
+                    <p>With ψ̂(f) = ∫ψ(t)e<sup>−2πift</sup>dt, the Gaussian window becomes a Gaussian in frequency centered at ω/(2π). The uncorrected form has nonzero mean, so exact CWT admissibility requires a zero-mean correction.</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Cosine-modulated form</h3>
+                    <div class="formula">ψ<sub>c</sub>(t) = cos(2πt/δt) e<sup>−(bt)²</sup> e<sup>iωt</sup></div>
+                    <p>The project also proposes this alternating modulation. By the frequency-shift identity, its transform is one half the sum of two Morlet spectra centered at ω/(2π) ± 1/δt. This transcription follows the shifts shown in the source; symbols and normalization conventions matter.</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Complex Morlet analysis used here</h3>
+                    <p>The demonstration uses the project’s complex Gaussian-windowed oscillation, with a correction to make its mean zero. Overall normalization cancels during reconstruction:</p>
+                    <div class="formula">ψ(t) ∝ e<sup>−t²/2</sup>(e<sup>iω₀t</sup> − e<sup>−ω₀²/2</sup>), &nbsp; ω₀ = 6</div>
+                    <p>For each of 28 logarithmically spaced center frequencies <em>f</em><sub>j</sub>, the scale in samples is <em>a</em><sub>j</sub> = ω₀<em>f</em><sub>s</sub>/(2π<em>f</em><sub>j</sub>). With angular digital frequency Ω, the corresponding sampled spectral response is</p>
+                    <div class="formula">H<sub>j</sub>(Ω) = √a<sub>j</sub> [e<sup>−(a<sub>j</sub>Ω − ω₀)²/2</sup> − e<sup>−ω₀²/2</sup>e<sup>−(a<sub>j</sub>Ω)²/2</sup>]</div>
+                    <div class="formula">Ŵ<sub>j</sub>(Ω) = X(Ω) H̅<sub>j</sub>(Ω), &nbsp; W<sub>j</sub>[n] = IFFT{Ŵ<sub>j</sub>}[n]</div>
+                    <p>Both real and imaginary parts of each coefficient are computed. The scalogram displays the root-mean-square magnitude of W<sub>j</sub> in each time window. The audio is zero-padded before the FFT; its boundaries and the finite set of scales limit the approximation to a continuous transform.</p>
+                    <h3>Scale selection and reconstruction</h3>
+                    <p>For selected center <em>f</em><sub>0</sub> and width <em>B</em>, a Gaussian weight is applied to each scale. For positive frequency bins, the dual-frame reconstruction is:</p>
+                    <div class="formula">q<sub>j</sub> = e<sup>−(f<sub>j</sub> − f<sub>0</sub>)²/(2B²)</sup>, &nbsp; Z(Ω) = [∑<sub>j</sub>q<sub>j</sub>H<sub>j</sub>(Ω)Ŵ<sub>j</sub>(Ω)] / [∑<sub>j</sub>|H<sub>j</sub>(Ω)|²]</div>
+                    <p>Negative frequency bins are restored by conjugate symmetry for real audio. DC, the Nyquist bin, and bins with negligible frame energy are omitted. Because scale weights are constant in time, synthesis is evaluated directly from the coefficient spectra; no time-varying mask is applied. <em>B</em> controls the width of the scale weights, not a sharp frequency cutoff.</p>
+                    <div class="formula">z[n] = IFFT{Z}[n], &nbsp; y[n] = λz[n]</div>
+                    <p>To make the comparison easier to hear, the filtered signal <em>z</em> is adjusted toward the original RMS level without allowing a peak above 0.98:</p>
+                    <div class="formula">λ = min(√(∑<sub>n</sub>x[n]² / ∑<sub>n</sub>z[n]²), &nbsp; 0.98 / max<sub>n</sub>|z[n]|)</div>
+                    <p>When <em>z</em> is silent, it stays silent. The gain adjustment is applied after filtering; it cannot recover frequencies removed by the filter.</p>
+                    <p>This is a finite-scale numerical CWT and frame reconstruction, not an exact continuous integral or the project’s Daubechies denoising procedure. Frequencies beyond the resampled Nyquist limit are not represented.</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Coefficient energy and entropy</h3>
+                    <div class="formula">p<sub>k</sub> = |c<sub>k</sub>|² / ∑<sub>j</sub>|c<sub>j</sub>|², &nbsp; H = −∑<sub>k</sub> p<sub>k</sub> log p<sub>k</sub></div>
+                    <p>These standard expressions formalize the project’s discussion of energy-weighted entropy. A concentrated distribution has lower entropy; entropy alone does not establish denoising quality. The audio demo uses scale weighting rather than coefficient thresholding.</p>
+                </div>
+            </section>
+            <section class="paper-section">
+                <h2>About the source</h2>
+                <p>Based on <cite>Wavelet Project</cite> by Luisiana X. Cundin, created in Mathematica in 2005. The supplied document’s original examples include egret and jay recordings, Daubechies and biorthogonal decompositions, and Morlet-based filtering. The Cape white-eye recording and numerical CWT on this page form a new demonstration, not a reproduction of those recordings or numerical results.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="footer"><div class="container footer-layout"><p>&copy; 2026 Luisiana Cundin</p><a href="../index.html">Portfolio home</a></div></footer>
+</body>
+</html>
