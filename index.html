@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional portfolio of Luisiana Cundin, applied physicist and mathematical modeler specializing in electromagnetics, biophysics, and scientific computing.">
-    <title>Luisiana Cundin - Applied Physics & Mathematical Modeling</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">e="image/svg+xml">
     <link rel="stylesheet" href="css/main.css?v=academic-layout-2">
     <link rel="stylesheet" href="css/portfolio-theme.css?v=academic-theme-3">
 </head>
@@ -366,7 +362,55 @@
                     <a class="btn btn-primary" href="https://www.researchgate.net/profile/Luisiana-Cundin" target="_blank" rel="noopener noreferrer">
                         View profile
                     </a>
-                    <a class="btn btn-secondary" href="mailto:luisiana.cundin@gmail.com">Email</a>
+                    <!-- Keep your ResearchGate button right above it -->
+<a class="btn btn-primary" href="...">View profile</a>
+<!-- Inside your existing "Get in touch / Professional contact" section -->
+<div class="contact-card">
+  <h3>ResearchGate</h3>
+  <p>Research profile and publication history</p>
+  <a href="...">View profile</a>
+</div>
+
+<!-- PASTE THE FORMSPREE FORM HERE -->
+<form action="https://formspree.io" method="POST" class="portfolio-form">
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Dr. Jane Doe" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="jane.doe@institution.edu" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="subject">Inquiry Type</label>
+    <select id="subject" name="subject">
+      <option value="Research Collaboration">Research Collaboration</option>
+      <option value="Engineering / QA Consulting">Engineering / QA Consulting</option>
+      <option value="Publication / Preprint Question">Publication / Preprint Question</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+  </div>
+
+  <button type="submit" class="btn-submit">Send Message</button>
+</form>
+
+<!-- Above your existing footer -->
+<footer>
+  <p>© 2026 Luisiana Cundin</p>
+</footer>
+
+
                 </div>
             </div>
         </section>
