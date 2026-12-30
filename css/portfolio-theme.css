@@ -24,6 +24,7 @@
     --portfolio-highlight: #f0fdfa;
     --portfolio-code: #f8fafc;
     --portfolio-header: linear-gradient(135deg, #f8fafc, #e6f7f4);
+    --hero-background: var(--portfolio-header);
     --portfolio-shadow: var(--shadow-subtle);
     --bg: var(--bg-primary);
     --panel: var(--bg-secondary);
@@ -352,17 +353,6 @@ header a:not(.btn-primary):not(.acoustic-button.primary):not(.optics-button-prim
 
 body.optics-page .optics-facts {
     background: var(--portfolio-highlight);
-}
-
-.hero .eyebrow,
-.hero .section-kicker,
-.paper-header .paper-type,
-.resume-hero .eyebrow,
-.acoustic-hero .eyebrow-line,
-.acoustic-hero .section-label,
-.optics-hero .optics-kicker,
-.kk-header .paper-type {
-    color: var(--color-accent);
 }
 
 main .eyebrow,

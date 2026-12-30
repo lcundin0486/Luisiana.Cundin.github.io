@@ -2,20 +2,6 @@
    Main Portfolio Styles
    =================================== */
 
-:root {
-    --color-background: #0b1120;
-    --color-surface: #141d2d;
-    --color-surface-alt: #101827;
-    --color-border: #34425a;
-    --color-text: #e4eaf6;
-    --color-muted: #b6c1d5;
-    --color-accent: #aabaff;
-    --color-accent-bright: #83d8d2;
-    --hero-background:
-        radial-gradient(ellipse at 82% 25%, rgba(87, 136, 188, 0.19), transparent 30rem),
-        linear-gradient(125deg, #121d32 0%, #233755 65%, #263b4e 100%);
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -179,10 +165,6 @@ a:focus-visible {
 }
 
 /* Featured projects */
-.featured-work {
-    background: #101827;
-}
-
 .featured-intro {
     color: var(--color-muted);
     margin-top: 1rem;
@@ -287,7 +269,6 @@ a:focus-visible {
 
 .project-copy h3 {
     margin: .45rem 0 .75rem;
-    color: #f2f5ff;
     font-size: 1.45rem;
     line-height: 1.2;
 }
@@ -303,7 +284,6 @@ a:focus-visible {
 
 .project-method strong {
     display: block;
-    color: #e4eaf6;
 }
 
 .project-copy .btn-link {
@@ -325,17 +305,13 @@ a:focus-visible {
 }
 
 .research-card {
-    background: var(--color-surface);
     padding: 2rem;
     border: 1px solid var(--color-border);
-    border-radius: 10px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .research-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .research-card h3 {
@@ -354,37 +330,21 @@ a:focus-visible {
 }
 
 .research-card p {
-    color: #b0bad0;
     line-height: 1.6;
 }
 
 /* Publication Cards */
 .publication-card {
-    background: #141d2d;
-    border: 1px solid #29344a;
-    border-radius: 8px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     position: relative;
     transition: box-shadow 0.3s ease;
-}
-
-.publication-card:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-}
-
-.publication-card.featured {
-    border-left: 5px solid #667eea;
-    background: linear-gradient(to right, #182239, #141d2d);
 }
 
 .publication-badge {
     position: absolute;
     top: -10px;
     right: 20px;
-    background: #667eea;
-    color: white;
     padding: 0.3rem 1rem;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -396,13 +356,8 @@ a:focus-visible {
 }
 
 .publication-card h3 a {
-    color: #f0f3ff;
     text-decoration: none;
     font-size: 1.4rem;
-}
-
-.publication-card h3 a:hover {
-    color: #667eea;
 }
 
 .publication-meta {
@@ -420,7 +375,6 @@ a:focus-visible {
 }
 
 .publication-summary {
-    color: #b0bad0;
     line-height: 1.7;
     margin-bottom: 1rem;
 }
@@ -430,14 +384,6 @@ a:focus-visible {
     gap: 0.5rem;
     margin-bottom: 1rem;
     flex-wrap: wrap;
-}
-
-.tag {
-    background: #252f43;
-    color: #cbd3e4;
-    padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-size: 0.85rem;
 }
 
 .btn-link {
@@ -516,11 +462,8 @@ a:focus-visible {
 }
 
 .contact-card {
-    background: #141d2d;
     padding: 2rem;
-    border-radius: 8px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .contact-card h4 {
@@ -656,24 +599,15 @@ a:focus-visible {
 }
 
 .contact-card {
-    background: #172033;
-    color: white;
     text-align: left;
 }
 
 .contact-card h3 {
-    color: white;
     margin-bottom: 0.5rem;
 }
 
 .contact-card p {
-    color: #bcc5d8;
     margin-bottom: 1.5rem;
-}
-
-.contact-card .btn-primary {
-    background: white;
-    color: #172033;
 }
 
 .footer-layout {
@@ -734,7 +668,6 @@ a:focus-visible {
 
 .resume-summary {
     padding: 2.5rem 0;
-    background: #101827;
     border-bottom: 1px solid #29344a;
 }
 
@@ -747,10 +680,6 @@ a:focus-visible {
 
 .resume-section {
     padding: 3.25rem 0;
-}
-
-.resume-section-alt {
-    background: #101827;
 }
 
 .resume-section-heading {

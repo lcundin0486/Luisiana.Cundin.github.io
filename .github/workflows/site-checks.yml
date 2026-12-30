@@ -1,0 +1,25 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run numerical tests
+        run: node --test tests/*.test.mjs
+      - name: Check local links and assets
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/check-site.py
+      - name: Check mobile layouts
+        run: node scripts/check-mobile.mjs
