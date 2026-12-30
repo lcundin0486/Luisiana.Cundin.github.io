@@ -1,0 +1,621 @@
+:root {
+    color-scheme: light;
+    --color-background: #fdfbf7;
+    --color-surface: #fff;
+    --color-surface-alt: #f4f6f7;
+    --color-border: #d1d8e0;
+    --color-text: #2c3e50;
+    --color-muted: #607080;
+    --color-accent: #0f7174;
+    --color-accent-bright: #0f7174;
+    --portfolio-heading: #1a252f;
+    --portfolio-highlight: #e8f4f5;
+    --portfolio-code: #f4f6f7;
+    --portfolio-header: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    --portfolio-shadow: 0 4px 12px rgba(26, 37, 47, .07);
+}
+
+html {
+    color-scheme: light;
+}
+
+body,
+.kk-page,
+.optics-page,
+.acoustic-page {
+    color: var(--color-text);
+    background: var(--color-background);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+body.pennes-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.optics-page {
+    --optics-text: #2c3e50;
+    --optics-muted: #607080;
+    --optics-accent: #0f7174;
+    --optics-line: #d1d8e0;
+}
+
+body.acoustic-page {
+    --ink: #2c3e50;
+    --muted: #607080;
+    --accent: #0f7174;
+    --line: #d1d8e0;
+}
+
+body.acoustic-page .acoustic-hero h1 em,
+body.acoustic-page .acoustic-hero h2 em {
+    color: #b7e0dd;
+}
+
+body.acoustic-page .acoustic-button.primary,
+body.optics-page .optics-button-primary {
+    color: #fff;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+body.acoustic-page .acoustic-button.primary:hover,
+body.optics-page .optics-button-primary:hover {
+    color: #fff;
+    background: #0a5558;
+}
+
+body.optics-page .optics-hero-image figcaption {
+    color: var(--color-muted);
+}
+
+body.kk-page .kk-header {
+    background: var(--portfolio-header);
+    border-bottom: 4px solid var(--color-accent);
+}
+
+body.kk-page .kk-lookup-card {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--portfolio-shadow);
+}
+
+body.kk-page .kk-lookup-fields label,
+body.kk-page .kk-lookup-result dd {
+    color: var(--color-text);
+}
+
+body.kk-page .kk-lookup-fields input,
+body.kk-page .kk-lookup-fields select {
+    color: var(--color-text);
+    background: var(--portfolio-code);
+    border-color: var(--color-border);
+}
+
+body.kk-page .kk-lookup-result dl {
+    background: var(--color-border);
+    border-color: var(--color-border);
+}
+
+body.kk-page .kk-lookup-result dt,
+body.kk-page .kk-lookup-result small {
+    color: var(--color-muted);
+}
+
+body.kk-page .kk-lookup-caveat a {
+    color: var(--color-accent);
+}
+
+body.kk-page .contributions-list li p,
+body.kk-page .method-steps li p,
+body.kk-page .finding-card p,
+body.kk-page .impact-item p {
+    color: var(--color-muted);
+}
+
+body.kk-page .math-box h3 {
+    color: var(--color-accent);
+}
+
+body.pennes-page > header {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+body.pennes-page > main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+a {
+    color: var(--color-accent);
+}
+
+a:hover {
+    color: #0a5558;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline-color: var(--color-accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+.section-title,
+.paper-title {
+    color: var(--portfolio-heading);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+}
+
+header,
+.hero,
+.paper-header,
+.resume-hero,
+.acoustic-hero,
+.optics-hero,
+.kk-header,
+.top,
+.navbar {
+    color: #fdfbf7;
+    background: var(--portfolio-header);
+    border-bottom: 4px solid var(--color-accent);
+}
+
+header h1,
+header h2,
+header h3,
+.hero h1,
+.hero h2,
+.paper-header h1,
+.paper-header h2,
+.resume-hero h1,
+.acoustic-hero h1,
+.acoustic-hero h2,
+.optics-hero h1,
+.kk-header h1 {
+    color: #fdfbf7;
+}
+
+header a:not(.btn-primary):not(.acoustic-button.primary):not(.optics-button-primary) {
+    color: #b7e0dd;
+}
+
+header a:not(.btn-primary):not(.acoustic-button.primary):not(.optics-button-primary):hover {
+    color: #e8f4f5;
+}
+
+.hero .eyebrow,
+.hero .section-kicker,
+.paper-header .paper-type,
+.resume-hero .eyebrow,
+.acoustic-hero .eyebrow-line,
+.acoustic-hero .section-label,
+.optics-hero .optics-kicker,
+.kk-header .paper-type {
+    color: #b7e0dd;
+}
+
+.hero-subtitle,
+.hero .lead,
+.paper-meta,
+.paper-authors,
+.paper-header .co-authors,
+.resume-hero p,
+.acoustic-hero .hero-intro,
+.acoustic-hero .hero-authors,
+.optics-hero .optics-deck,
+.optics-hero .optics-hero-meta,
+.kk-header .kk-deck {
+    color: #e2e8e8;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+    background: #1a252f;
+    border-bottom-width: 2px;
+}
+
+.navbar .nav-logo,
+.navbar .nav-menu a,
+.top a {
+    color: #fdfbf7;
+}
+
+.navbar .nav-menu a:hover,
+.navbar .nav-menu a:focus-visible,
+.navbar .nav-menu a[aria-current="page"],
+.footer a:hover {
+    color: #9bd4d0;
+}
+
+.section-alt,
+.kk-page,
+.optics-page,
+.acoustic-page {
+    background-color: var(--color-background);
+}
+
+.section-title,
+.section-text,
+.section-intro,
+.profile-copy,
+.paper-content,
+.paper-section,
+.paper-section p,
+.story-prose p,
+.pathway p,
+.symbol-grid span,
+.project-copy > p:not(.project-category) {
+    color: var(--color-text);
+}
+
+.resume-summary p:last-child,
+.resume-content .resume-entry ul,
+.resume-content .resume-highlights,
+.resume-content .resume-publications,
+.resume-education p:last-child {
+    color: var(--color-text);
+}
+
+.resume-content .resume-employer,
+.resume-content .resume-highlights a,
+.resume-content .resume-publications a {
+    color: var(--color-accent);
+}
+
+.resume-content .resume-date,
+.resume-content .resume-context {
+    color: var(--color-muted);
+}
+
+.resume-timeline {
+    border-color: var(--color-border);
+}
+
+.resume-entry::before {
+    border-color: var(--color-background);
+    background: var(--color-accent);
+}
+
+.resume-education,
+.skill-list li {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.project-copy h3,
+.project-method strong,
+.resume-section h2,
+.resume-section h3,
+.resume-summary h2,
+.resume-summary h3,
+.publication-card h3 a,
+.pub-item h4 a {
+    color: var(--portfolio-heading);
+}
+
+.card-number,
+.publication-badge {
+    color: #fff;
+    background: var(--color-accent);
+}
+
+.hero .btn-primary {
+    color: var(--color-accent);
+}
+
+.section-alt,
+.featured-work,
+.resume-summary,
+.resume-section-alt {
+    background: var(--color-surface-alt);
+}
+
+body.optics-page .optics-facts {
+    background: var(--portfolio-highlight);
+}
+
+.hero .eyebrow,
+.hero .section-kicker,
+.paper-header .paper-type,
+.resume-hero .eyebrow,
+.acoustic-hero .eyebrow-line,
+.acoustic-hero .section-label,
+.optics-hero .optics-kicker,
+.kk-header .paper-type {
+    color: #b7e0dd;
+}
+
+main .eyebrow,
+main .label,
+main .section-label,
+main .eyebrow-line,
+main .badge,
+main .key,
+main .optics-kicker,
+.section-kicker {
+    color: var(--color-accent);
+}
+
+.intro,
+.main-content,
+.formula-note,
+.kk-lookup-help,
+.kk-lookup-caveat {
+    color: var(--color-text);
+}
+
+.section-kicker,
+.project-category,
+.paper-section h2,
+.research-card h3,
+.contact-card h4,
+.impact-item h4 {
+    color: var(--color-accent);
+}
+
+.research-card,
+.publication-card,
+.pub-item,
+.contact-card,
+.finding-card,
+.interactive-card,
+.math-box,
+.analysis-note,
+.code-panel,
+.abstract-text,
+.contributions-list li,
+.formula-card,
+.demo-panel,
+.audio-card,
+.impact-item,
+.panel,
+.card,
+.step,
+.summary,
+.note,
+.potential-card,
+.paper-card,
+.optics-hero-image,
+.optics-fact-card,
+.kk-lookup-panel,
+.kk-lookup-result dl > div {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--portfolio-shadow);
+}
+
+.publication-card.featured {
+    background: linear-gradient(110deg, var(--portfolio-highlight), #fff 70%);
+    border-left-color: var(--color-accent);
+}
+
+.publication-card h3 a,
+.pub-item h4 a,
+.contact-card a,
+.related-list a {
+    color: var(--color-accent);
+}
+
+.publication-summary,
+.publication-meta,
+.pub-item p,
+.pub-item-meta,
+.research-card p,
+.profile-copy,
+.analysis-note,
+.interactive-card > p,
+.equation-note,
+.paper-figure figcaption,
+.gallery-item figcaption,
+.related-year,
+.contact-note,
+.demo-heading p,
+.demo-note,
+.step p,
+.muted,
+.hint {
+    color: var(--color-muted);
+}
+
+.publication-tags .tag,
+.paper-type,
+.demo-badge,
+.badge {
+    color: var(--color-accent);
+    background: var(--portfolio-highlight);
+    border-color: var(--color-border);
+}
+
+.math-box,
+.analysis-note,
+.summary,
+.callout,
+.highlight-box {
+    border-left-color: var(--color-accent);
+    background: var(--portfolio-highlight);
+}
+
+.math-box h3,
+.code-panel h3,
+.interactive-card h3,
+.finding-card h3,
+.formula-card h3 {
+    color: var(--color-accent);
+}
+
+.equation,
+.formula,
+.math,
+.math-block,
+.code-panel pre,
+.interactive-controls,
+.interactive-controls select,
+.control input,
+.result,
+.kk-lookup-result dl {
+    color: #334454;
+    background: var(--portfolio-code);
+    border-color: var(--color-border);
+}
+
+.interactive-controls label,
+.interactive-result,
+.control label,
+.interactive-plot-title,
+.kk-lookup-result dt,
+.kk-lookup-result dd {
+    color: var(--color-text);
+}
+
+.interactive-controls select,
+.control input {
+    color: var(--color-text);
+    background: var(--portfolio-code);
+    border-color: var(--color-border);
+}
+
+.control-grid label,
+.scalogram-panel p,
+.audio-card p,
+.formula-card p,
+.demo-heading p,
+.demo-note {
+    color: var(--color-muted);
+}
+
+.formula-card h3,
+.formula-card .formula,
+.wavelet-intro {
+    color: var(--color-text);
+}
+
+.formula-card math,
+.potential-card math,
+.formula-scroll math {
+    color: var(--color-text);
+}
+
+.interactive-controls output,
+.control-grid output,
+.related-list a,
+.kk-result-status {
+    color: var(--color-accent);
+}
+
+.interactive-controls input[type="range"],
+.control-grid input {
+    accent-color: var(--color-accent);
+}
+
+.interactive-button,
+.btn-primary,
+.wavelet-button,
+button {
+    color: #fff;
+    background: var(--color-accent);
+}
+
+.interactive-button:hover,
+.interactive-button:focus-visible,
+.wavelet-button:hover,
+button:hover {
+    color: #fff;
+    background: #0a5558;
+}
+
+.btn-secondary {
+    color: #fdfbf7;
+    border-color: #b7e0dd;
+}
+
+.btn-secondary:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+}
+
+.btn-github {
+    background: #2c3e50;
+}
+
+.paper-section h2 {
+    border-bottom-color: var(--color-accent);
+}
+
+.paper-section,
+.related-list li,
+.optics-facts,
+.optics-facts-grid > div,
+.pathway,
+.pathway div,
+.story-section,
+.insight-grid article,
+.formula-card,
+.footer {
+    border-color: var(--color-border);
+}
+
+.impact-item {
+    border-top-color: var(--color-accent);
+}
+
+.footer {
+    color: #e2e8e8;
+    background: #1a252f;
+    border-top: 3px solid var(--color-accent);
+}
+
+table {
+    border-collapse: collapse;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+th,
+td {
+    border-color: var(--color-border);
+}
+
+th {
+    color: #fdfbf7;
+    background: var(--portfolio-heading);
+}
+
+tr:nth-child(even) {
+    background: var(--portfolio-code);
+}
+
+.footer a,
+.footer-links a {
+    color: #fdfbf7;
+}
+
+.skip-link,
+.optics-skip {
+    color: var(--portfolio-heading);
+    background: #fff;
+}
+
+.kk-lookup-error,
+.error {
+    color: #a3312a;
+}
+
+@media (max-width: 700px) {
+    .navbar .nav-menu {
+        background: #1a252f;
+    }
+}
