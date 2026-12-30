@@ -2,6 +2,8 @@
 
 Professional research and engineering portfolio of Luisiana X. Cundin, featuring mathematical physics, applied mathematics, electromagnetics, biophysics, scientific computing, and engineering quality assurance.
 
+The site's publication-focused academic design is inspired by [al-folio](https://github.com/alshedivat/al-folio); it remains a standalone static site rather than a Jekyll migration.
+
 ## Knowledge, skills, and abilities
 
 - **Applied mathematics and physics:** Nonlinear partial differential equations, Fourier and spectral analysis, integral transforms, heat transfer, and mathematical modeling of physical systems.
@@ -17,7 +19,7 @@ Luisiana holds an MS in Applied Physics and a BS in Chemistry from the Universit
 - `index.html` and `resume.html`: portfolio and résumé.
 - `papers/`: research pages and interactive projects. The [Pennes spectral review](papers/pennes-spectral-analysis.html) has a descriptive URL; its former `Qwen_html_20261230_79rqzwlbm.html` address redirects to it.
 - `Experiment/`: supplementary research material, including the [Pennes variational-model reading guide](Experiment/pennes-variational-models.html). Existing links to this directory remain valid.
-- `css/`: shared academic theme (`portfolio-theme.css`), layout (`main.css`), and specialized page styles. Load the shared theme last when adding a portfolio page.
+- `css/`: shared academic theme (`portfolio-theme.css`), layout (`main.css`), and specialized page styles. Load the shared theme last when adding a portfolio page; homepage-specific layout rules use the `home-page` body class.
 - `js/`, `assets/`: project scripts and media.
 - `scripts/`, `tests/`: site checks and numerical tests.
 
