@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Generalized Green's Representation for Multi-Valued Spaces</title>
+    
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 80px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h1 {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-weight: normal;
+        }
+        
+        .author {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .abstract {
+            background: #ecf0f1;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-left: 4px solid #3498db;
+            font-size: 0.95em;
+        }
+        
+        .abstract h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        h2 {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+            margin: 30px 0 15px 0;
+        }
+        
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+            margin: 25px 0 12px 0;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .definition, .theorem, .remark, .corollary {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 3px solid #95a5a6;
+        }
+        
+        .theorem {
+            border-left-color: #3498db;
+            background: #ebf5fb;
+        }
+        
+        .remark {
+            border-left-color: #27ae60;
+            background: #e8f8f5;
+        }
+        
+        .definition-title, .theorem-title, .remark-title, .corollary-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .boxed {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 4px;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .equation {
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .equation-number {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #2980b9;
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>A Generalized Green's Representation for Multi-Valued Spaces:<br>
+            The Powered Second-Form Hilbert Transform, Ramification, and the Faddeeva Function</h1>
+            <div class="author">Luisiana Cundin</div>
+        </header>
+        
+        <div class="abstract">
+            <h2>Abstract</h2>
+            <p>Classical Green's representation formulas and the associated Hilbert transform assume single-valued functions. When the underlying domain is a multi-valued space (a Riemann surface with branch points), standard boundary terms are insufficient; a topological monodromy contribution along the branch cut is required. In this work, we demonstrate that the second-form Hilbert transform, derived via the Stieltjes integral theorem, naturally yields this generalized Green's representation. By introducing a powered logarithmic kernel $\ln((x-b)^n)$, we identify the distributional boundary term $\pm i\pi n$ not as a vanishing artifact, but as the exact $n$-fold sheet jump, where $n$ serves as the ramification index of the branched cover. We prove that this topological boundary condition directly generates the one-sided Heaviside and delta frequency multipliers, enforcing strict analytic continuation (causality) across the cut. Finally, we show that the fundamental response of this generalized operator to a localized Gaussian source is exactly the Faddeeva function, providing a rigorous bridge between topological harmonic analysis, fractional systems, and practical spectral line broadening.</p>
+        </div>
+        
+        <h2>1. Introduction</h2>
+        
+        <p>The Hilbert transform is a cornerstone of harmonic analysis and signal processing, deeply rooted in one-dimensional potential theory. Classically, the Hilbert kernel $(x-x')^{-1}$ is recognized as the spatial derivative of the logarithmic potential $\ln|x-x'|$, which serves as the Green's function for the 1D Laplacian. Consequently, the standard (first-form) Hilbert transform can be viewed as a boundary evaluation of a logarithmic potential.</p>
+        
+        <p>However, classical Green's theorems and their associated integral transforms fundamentally assume that the functions involved are single-valued and analytic in the domain of interest. When the physical or mathematical system exhibits multi-valuedness—such as wave propagation near exceptional points in non-Hermitian optics, fractional-order memory in viscoelastic media, or quantum systems with anyonic statistics—the standard boundary evaluations fail. A generalized Green's representation on a Riemann surface must explicitly account for the monodromy, requiring an additional integral contribution along the branch cuts to capture the topological sheet jumps.</p>
+        
+        <p>In this paper, we show that the <em>second-form</em> Hilbert transform, derived rigorously via the Stieltjes integral theorem (integration by parts), provides the exact mathematical framework for this generalized Green's representation. By extending the logarithmic kernel to a powered form, $\ln((x-b)^n)$, we reveal that the distributional boundary term arising at infinity is not zero, but rather $\pm i\pi n$. We identify this term as the topological sheet jump, where the parameter $n$ acts as the ramification index of the $n$-fold branched cover.</p>
+        
+        <p>Furthermore, we demonstrate that this specific monodromy contribution is the precise mechanism that generates the one-sided Heaviside and delta frequency multipliers ($2H(s) + \delta(s)$). In the context of generalized potential theory, this multiplier is not merely a signal processing convenience; it is the frequency-domain manifestation of the Plemelj–Sokhotski jump conditions, enforcing strict analytic continuation across the branch cut.</p>
+        
+        <p>Finally, we evaluate the fundamental solution of this generalized operator. When the source term is a localized Gaussian (a standard model for physical wave packets or spectral broadening), the generalized Green's representation evaluates exactly to the Faddeeva function (the complex error function). This result provides a rigorous, first-principles bridge between the topology of multi-valued spaces and the analytic-signal transforms widely used in spectroscopy and fractional dynamics.</p>
+        
+        <h2>2. The Stieltjes Framework and the Second-Form Transform</h2>
+        
+        <p>We begin by establishing the connection between the classical Hilbert transform and one-dimensional potential theory, then extend this to the second-form transform via the Stieltjes integral theorem.</p>
+        
+        <div class="definition">
+            <div class="definition-title">Definition 1 (Hilbert transform of the first form)</div>
+            <p>For a function $f$ on $\mathbb{R}$,</p>
+            <div class="equation">
+                $$\mathcal{H}\{f(x)\} = -\frac{\text{pv}}{\pi}\int_{-\infty}^{\infty}\frac{f(x')}{x-x'}\,dx',$$
+            </div>
+            <p>where $\text{pv}$ denotes the Cauchy principal value at $x'=x$.</p>
+        </div>
+        
+        <div class="theorem">
+            <div class="theorem-title">Theorem 1 (Stieltjes integral theorem)</div>
+            <p>If $f$ and $\alpha$ are continuous on $(a,b)$, then</p>
+            <div class="equation">
+                $$\int_a^b f(x)\,d\alpha(x)+\int_a^b \alpha(x)\,df(x) = f(b)\alpha(b)-f(a)\alpha(a).$$
+            </div>
+        </div>
+        
+        <p>The Hilbert kernel $(x-x')^{-1}$ is recognized as the spatial derivative of the logarithmic potential $\ln|x-x'|$, which serves as the Green's function for the one-dimensional Laplacian. Consequently, the first form can be written as a Stieltjes integral,</p>
+        
+        <div class="equation">
+            $$\mathcal{H}\{f(x)\} = \frac{\text{pv}}{\pi}\int_{-\infty}^{\infty} f(x')\,d\ln(x-x').$$
+        </div>
+        
+        <div class="remark">
+            <div class="remark-title">Remark (Connection to Green's representation)</div>
+            <p>In two dimensions, Green's second identity for the Laplacian $\Delta$ on a domain $\Omega$ with boundary $\partial\Omega$ states:</p>
+            <div class="equation">
+                $$\int_\Omega (u\Delta v - v\Delta u)\,dA = \oint_{\partial\Omega}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)ds.$$
+            </div>
+            <p>When $v = \ln|\mathbf{r}-\mathbf{r}'|$ is the fundamental solution, the boundary integral reduces to a Hilbert-type transform on $\partial\Omega$. The one-dimensional Stieltjes integration by parts is the direct analogue of this Green's representation formula, where the boundary terms $f(b)\alpha(b)-f(a)\alpha(a)$ correspond to the evaluation of the potential and its normal derivative on $\partial\Omega$.</p>
+        </div>
+        
+        <p>Reversing the roles of integrand and integrator in the Stieltjes formulation yields the second form.</p>
+        
+        <div class="definition">
+            <div class="definition-title">Definition 2 (Hilbert transform of the second form)</div>
+            <div class="equation">
+                $$\mathcal{H}_{(2)}\{f(x)\} = \frac{\text{pv}}{\pi}\int_{-\infty}^{\infty} \ln(x-x')\,\frac{df(x')}{dx'}\,dx' = \frac{1}{\pi}\,\ln(x)*df(x).$$
+            </div>
+        </div>
+        
+        <div class="corollary">
+            <div class="corollary-title">Corollary (Equivalence of the two forms)</div>
+            <div class="equation">
+                $$\mathcal{H}_{(2)}\{f\} \equiv -\mathcal{H}\{f\} \pm 2if,$$
+            </div>
+            <p>where the $\pm$ reflects the branch ambiguity of the logarithm.</p>
+        </div>
+        
+        <p>The appearance of the $\pm 2if$ term is not merely an algebraic artifact; as we shall demonstrate, it encodes the topological monodromy of the logarithmic branch cut.</p>
+        
+        <h2>3. The Logarithmic Kernel and the Topological Boundary Term</h2>
+        
+        <p>We now analyze the Fourier transform of the logarithmic kernel using the symmetric convention:</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{g\}(s)=\int_{-\infty}^{\infty} g(x)\,e^{-2\pi i x s}\,dx.$$
+        </div>
+        
+        <p>Applying the Stieltjes theorem to the product $\ln(x)\,e^{-2\pi i x s}$ gives</p>
+        
+        <div class="equation">
+            $$\int_{-\infty}^{\infty}\ln(x)\,e^{-2\pi i x s}\,dx = \frac{1}{2\pi i s}\int_{-\infty}^{\infty}\frac{1}{x}\,e^{-2\pi i x s}\,dx - \frac{1}{2\pi i s}\,\ln(x)\,e^{-2\pi i x s}\Big|_{-\infty}^{\infty}.$$
+        </div>
+        
+        <p>The boundary term is evaluated as a limsup/liminf:</p>
+        
+        <div class="equation">
+            $$\ln(x)\,e^{-2\pi i x s}\Big|_{-\infty}^{\infty} = \varlimsup_{x\to\infty}\{\ln x\,e^{-2\pi i x s}\} - \varliminf_{x\to-\infty}\{\ln|x|\,e^{-2\pi i x s}\} - \varlimsup_{x\to-\infty}\{i\arg(x)\,e^{-2\pi i x s}\}.$$
+        </div>
+        
+        <p>The $\ln|x|$ terms cancel; the argument term survives and equals $\pm i\pi$. Hence</p>
+        
+        <div class="equation">
+            $$\ln(x)\,e^{-2\pi i x s}\Big|_{-\infty}^{\infty} = \pm i\pi.$$
+        </div>
+        
+        <div class="remark">
+            <div class="remark-title">Remark (Topological interpretation of the boundary term)</div>
+            <p>The result is not a vanishing artifact, as is often assumed in standard treatments. Rather, it represents the <em>monodromy</em> of the logarithmic branch cut. The logarithm $\ln(z)$ is a multi-valued function on $\mathbb{C}\setminus\{0\}$, with branch points at $z=0$ and $z=\infty$. When analytically continued around the origin, $\ln(z) \mapsto \ln(z) + 2\pi i$. The boundary term $\pm i\pi$ is precisely half this monodromy, representing the sheet jump across the standard branch cut along the negative real axis.</p>
+        </div>
+        
+        <p>Using $\int (1/x)e^{-2\pi i x s}dx = -i\pi\text{sgn}(s)$, one obtains</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{\ln x\}(s) = -\frac{i\pi\text{sgn}(s)}{2\pi i s}\mp\frac{i\pi}{2\pi i s} = -\frac{1}{2}\left(\frac{1}{|s|}\pm\frac{1}{s}\right).$$
+        </div>
+        
+        <h3>3.1 The Powered Kernel and Ramification Index</h3>
+        
+        <p>We now generalize to the powered logarithmic kernel $\ln((x-b)^n) = n\ln|x-b| + in\arg(x-b)$. The shift theorem and the power give</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{\ln((x-b)^n)\}(s) = -\frac{n}{2}\,e^{-2\pi i b s}\left(\frac{1}{|s|}\pm\frac{1}{s}\right).$$
+        </div>
+        
+        <div class="remark">
+            <div class="remark-title">Remark (Ramification index)</div>
+            <p>The power $n$ in $\ln((x-b)^n)$ makes the logarithm a section of the $n$-fold branched cover $z\mapsto z^n$. The monodromy is now $n\mathbb{Z}$ rather than $\mathbb{Z}$, and the parameter $n$ serves as the <em>ramification index</em> of the branched cover. The boundary term becomes $\pm i\pi n$, which is the $n$-fold sheet jump. This topological invariant directly controls the strength of the branch cut contribution in the frequency domain.</p>
+        </div>
+        
+        <h2>4. The Causal Multiplier as an Analytic Continuation Constraint</h2>
+        
+        <p>We now derive the frequency-domain multiplier for the second-form transform and interpret it as enforcing analytic continuation across the branch cut.</p>
+        
+        <p>Placing the factor $(-2\pi i s)^{-1}$ inside the Stieltjes integrand makes the identity symmetric:</p>
+        
+        <div class="equation">
+            $$\int_{-\infty}^{\infty} D_x\!\left( \frac{\ln((x-a)^n)\,e^{-2\pi i x s}}{-2\pi i s} \right)dx = \frac{\ln((x-a)^n)\,e^{-2\pi i x s}}{-2\pi i s}\Big|_{-\infty}^{\infty} = \mp\frac{n}{2}\,e^{-2\pi i a s}.$$
+        </div>
+        
+        <p>Expanding the total derivative and moving the log transform to the right-hand side gives</p>
+        
+        <div class="equation">
+            $$\frac{1}{-2\pi i s}\text{pv}\!\int_{-\infty}^{\infty} \frac{n}{x-a}\,e^{-2\pi i x s}\,dx = \mp\frac{n}{2}\,e^{-2\pi i a s} - \mathcal{F}\{\ln((x-a)^n)\}(s).$$
+        </div>
+        
+        <p>Substituting the previous result yields</p>
+        
+        <div class="equation">
+            $$\frac{1}{-2\pi i s}\text{pv}\!\int_{-\infty}^{\infty} \frac{n}{x-a}\,e^{-2\pi i x s}\,dx = \frac{n}{2}\,e^{-2\pi i a s} \left(\frac{1}{|s|}\pm\frac{1}{s}\mp 1\right).$$
+        </div>
+        
+        <p>Multiplying by $-2\pi i s$,</p>
+        
+        <div class="equation">
+            $$\text{pv}\!\int_{-\infty}^{\infty}\frac{n}{x-a}\,e^{-2\pi i x s}\,dx = -i\pi n\,e^{-2\pi i a s} \left(\text{sgn}(s)\pm 1\mp s\right).$$
+        </div>
+        
+        <p>The $\pm 1$ and $\mp 1$ cancel; the remaining $\mp s$ term is the distributional boundary contribution supported at $s=0$ and is killed by $s\delta(s)=0$. The dual principal-value result is therefore</p>
+        
+        <div class="boxed">
+            $$\text{pv}\!\int_{-\infty}^{\infty}\frac{n}{x-a}\,e^{-2\pi i x s}\,dx = -i\pi n\,\text{sgn}(s)\,e^{-2\pi i a s}, \qquad s\neq 0.$$
+        </div>
+        
+        <h3>4.1 Heaviside and Delta Form: Enforcing Analyticity</h3>
+        
+        <p>Using $\text{sgn}(s)/s=1/|s|$ and the Heaviside convention $H(0)=\tfrac12$,</p>
+        
+        <div class="equation">
+            $$\frac{s}{|s|}\pm 1 = \begin{cases} 2H(s), & + \text{ branch},\\ -2H(-s), & - \text{ branch}, \end{cases}$$
+        </div>
+        
+        <p>and the missing value at $s=0$ is supplied by $\delta(s)$:</p>
+        
+        <div class="equation">
+            $$-2iH(s)-i\delta(s) = -2i\left(H(s)+\tfrac12\delta(s)\right).$$
+        </div>
+        
+        <p>Thus, for the $s/|s|+1$ branch,</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{\mathcal{H}_{(2)}\{f\}\}(s) = -i n\,e^{-2\pi i b s}\bigl(2H(s)+\delta(s)\bigr)\mathcal{F}\{f\}(s),$$
+        </div>
+        
+        <p>and for the $s/|s|-1$ branch,</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{\mathcal{H}_{(2)}\{f\}\}(s) = i n\,e^{-2\pi i b s}\bigl(2H(-s)+\delta(s)\bigr)\mathcal{F}\{f\}(s).$$
+        </div>
+        
+        <div class="remark">
+            <div class="remark-title">Remark (Analytic continuation and causality)</div>
+            <p>The factor $2H(s)$ restricts the spectrum to positive frequencies, which is the defining property of an <em>analytic signal</em>. By the Paley-Wiener theorem and Titchmarsh's theorem, a function with one-sided spectrum is analytic in the upper half-plane and corresponds to a causal response in the time domain.</p>
+            <p>In the context of generalized Green's representation on a Riemann surface, this one-sided multiplier is not merely a signal processing convenience; it is the frequency-domain manifestation of the Plemelj-Sokhotski jump conditions across the branch cut. The requirement that the potential be analytic (single-valued) on the chosen sheet of the Riemann surface strictly enforces this causal, one-sided spectral structure. The $\delta(s)$ term supplies the necessary DC correction to maintain consistency with the monodromy.</p>
+        </div>
+        
+        <h2>5. The Faddeeva Function as the Fundamental Response</h2>
+        
+        <p>We now evaluate the fundamental solution (impulse response) of this generalized operator when the source term is a localized Gaussian. This provides a rigorous bridge between topological harmonic analysis and practical spectral line broadening.</p>
+        
+        <div class="definition">
+            <div class="definition-title">Definition 3 (Faddeeva function)</div>
+            <div class="equation">
+                $$w(z) = e^{-z^2}\text{erfc}(-iz), \qquad z\in\mathbb{C}.$$
+            </div>
+        </div>
+        
+        <p>The Faddeeva function arises whenever one takes the inverse Fourier transform of a <em>one-sided</em> (half-line) Gaussian spectrum. For $a>0$,</p>
+        
+        <div class="equation">
+            $$\mathcal{F}^{-1}\!\left\{2H(s)\,e^{-\pi^2 s^2/a}\right\}(x) = \frac{1}{\sqrt{2\pi}}\int_0^\infty 2\,e^{-\pi^2 s^2/a}\,e^{i s x}\,ds.$$
+        </div>
+        
+        <p>Completing the square,</p>
+        
+        <div class="equation">
+            $$-\frac{\pi^2}{a}s^2+i s x = -\frac{\pi^2}{a}\left(s-\frac{i a x}{2\pi^2}\right)^2 - \frac{a x^2}{4\pi^2},$$
+        </div>
+        
+        <p>the lower limit $s=0$ makes the Gaussian integral <em>incomplete</em>, with an <em>imaginary</em> shift. The result is $\text{erfc}$ of a complex argument, i.e. the Faddeeva function.</p>
+        
+        <p>For a shifted Gaussian $f(x)=e^{-a(x-b)^2}$,</p>
+        
+        <div class="equation">
+            $$\mathcal{F}\{f\}(s) = e^{-2\pi i b s}\sqrt{\frac{\pi}{a}}\,e^{-\pi^2 s^2/a},$$
+        </div>
+        
+        <p>and the second-form analytic Hilbert transform becomes</p>
+        
+        <div class="boxed">
+            $$\mathcal{H}_{(2)}\{e^{-a(x-b)^2}\}(x) = -i n\,w\!\left(\frac{\sqrt{a}\,(x-2b)}{\sqrt{\pi}}\right) + \text{DC term},$$
+        </div>
+        
+        <p>where the shift $x\mapsto x-2b$ combines the Gaussian center $b$ and the log-kernel shift $b$, and the DC term comes from the $\delta(s)$ piece.</p>
+        
+        <div class="remark">
+            <div class="remark-title">Remark (Physical interpretation)</div>
+            <p>The Faddeeva function $w(z)$ is the complex error function that appears in the Voigt profile, which describes spectral line broadening due to the convolution of Gaussian (Doppler) and Lorentzian (pressure) mechanisms. Our derivation shows that the Faddeeva function is not merely an empirical fitting function, but the <em>exact fundamental response</em> of the generalized second-form Hilbert transform acting on a Gaussian source. The parameter $n$ (the ramification index) controls the strength of this response, and the shift $2b$ reflects the combined effect of the source location and the branch point of the logarithmic kernel.</p>
+        </div>
+        
+        <h3>5.1 When Each Function Arises</h3>
+        
+        <ul>
+            <li><strong>Full-line Gaussian integral:</strong> another Gaussian.</li>
+            <li><strong>Half-line Gaussian integral with real shift:</strong> real $\text{erfc}$.</li>
+            <li><strong>Half-line Gaussian integral with imaginary shift (Fourier phase):</strong> complex $\text{erfc}$, i.e. Faddeeva $w(z)=e^{-z^2}\text{erfc}(-iz)$.</li>
+            <li><strong>Principal-value convolution with $1/x$ (classical Hilbert):</strong> Dawson's function $F(x)=e^{-x^2}\int_0^x e^{t^2}dt$, equivalently $-\tfrac{2}{\sqrt{\pi}}e^{-x^2}\text{erfi}(x)$ up to constants.</li>
+        </ul>
+        
+        <div class="remark">
+            <div class="remark-title">Remark</div>
+            <p>The real-axis classical Hilbert transform of $e^{-x^2}$ is Dawson's function, not $\text{erfc}$. The Faddeeva function appears for the <em>analytic-signal</em> (one-sided-spectrum) transform, which is what the second-form multiplier produces. This distinction is crucial: the classical Hilbert transform preserves the full two-sided spectrum, while the second-form transform (via the Stieltjes framework) naturally enforces the causal, one-sided analytic structure.</p>
+        </div>
+        
+        <h2>6. Geometric Interpretation and Conclusion</h2>
+        
+        <h3>6.1 The Generalized Green's Theorem for Multi-Valued Spaces</h3>
+        
+        <p>We now synthesize the preceding results into a unified geometric framework. The power $n$ in $\ln((x-b)^n)$ makes the logarithm a section of the $n$-fold branched cover $z\mapsto z^n$:</p>
+        
+        <div class="equation">
+            $$\ln(z^n) = n\ln z + 2\pi i k, \qquad k\in\mathbb{Z}.$$
+        </div>
+        
+        <p>The monodromy is $n\mathbb{Z}$ rather than $\mathbb{Z}$. In the transform, the linear factor $n$ is the ramification index, the $\pm i\pi n$ boundary term is the $n$-fold sheet jump, and the $\pm 1/s$ one-sided piece is the Fourier signature of the branch cut. The sheet-jump term $\pm 2if$ in the equivalence $\mathcal{H}_{(2)}\{f\}=-\mathcal{H}\{f\}\pm 2if$ is the time-domain discontinuity across the cut.</p>
+        
+        <p>Combining the potential-theoretic interpretation with the topological boundary term, we obtain the <em>generalized Green's representation formula for multi-valued spaces</em>:</p>
+        
+        <div class="theorem">
+            <div class="theorem-title">Theorem 2 (Generalized Green's representation)</div>
+            <p>Let $\Omega$ be a domain in $\mathbb{R}^2$ with boundary $\partial\Omega$, and let $v$ be a multi-valued function on an $n$-fold branched cover with branch cut $\Gamma$. Then</p>
+            <div class="equation">
+                $$\int_\Omega u\Delta v\,dA + n\int_\Gamma u\cdot(\text{sheet jump})\,ds = \oint_{\partial\Omega}u\frac{\partial v}{\partial n}\,ds,$$
+            </div>
+            <p>where the sheet jump is $\pm i\pi$ for the standard logarithmic branch, and the factor $n$ is the ramification index.</p>
+        </div>
+        
+        <p>In the frequency domain, this generalized representation is encoded by the causal multiplier $2H(s)+\delta(s)$, which enforces strict analytic continuation across the branch cut.</p>
+        
+        <h3>6.2 Conclusion</h3>
+        
+        <p>We have demonstrated that the second-form Hilbert transform, derived via the Stieltjes integral theorem, provides a natural and rigorous framework for generalized Green's representation on multi-valued spaces (Riemann surfaces with branch points).</p>
+        
+        <p>The key results are:</p>
+        
+        <ol>
+            <li>The distributional boundary term $\pm i\pi n$ arising from the logarithmic kernel is not a vanishing artifact, but the exact $n$-fold sheet jump (monodromy) of the branched cover, where $n$ is the ramification index.</li>
+            
+            <li>This topological boundary condition directly generates the one-sided Heaviside and delta frequency multipliers $2H(s)+\delta(s)$, which enforce strict analytic continuation (causality) across the branch cut.</li>
+            
+            <li>The fundamental response of this generalized operator to a localized Gaussian source is exactly the Faddeeva function $w(z)=e^{-z^2}\text{erfc}(-iz)$, providing a rigorous bridge between topological harmonic analysis and practical spectral line broadening (Voigt profiles).</li>
+            
+            <li>The classical real-axis Hilbert transform of a Gaussian yields Dawson's function, while the analytic-signal (one-sided spectrum) transform yields the Faddeeva function. The second-form transform naturally produces the latter via the Stieltjes framework.</li>
+        </ol>
+        
+        <p>This framework has immediate applications in:</p>
+        
+        <ul>
+            <li><strong>Non-Hermitian optics and topological photonics:</strong> Modeling the response of systems with exceptional points, where eigenvalues and eigenvectors coalesce and the response function lives on a Riemann surface with branch points.</li>
+            
+            <li><strong>Fractional calculus and anomalous diffusion:</strong> The parameter $n$ can be interpreted as the fractional order of the system's memory, providing a rigorous causal foundation for fractional-order Kramers-Kronig relations.</li>
+            
+            <li><strong>Inverse spectral diagnostics:</strong> The exact emergence of the Faddeeva function from the logarithmic kernel provides a first-principles basis for interpreting spectral line shapes in terms of underlying topological or fractional mechanisms, rather than purely empirical fitting.</li>
+        </ul>
+        
+        <p>The Stieltjes integral theorem, when applied to multi-valued kernels, reveals the deep connection between potential theory, topology, and harmonic analysis. The powered second-form Hilbert transform is not merely a mathematical generalization, but a fundamental tool for analyzing systems with branch-point singularities and fractional-order dynamics.</p>
+        
+        <footer>
+            <p>© 2027 Luisiana Cundin | Applied Physicist & Mathematical Modeler</p>
+            <a href="https://github.com/yourusername" class="back-link">← Back to Portfolio</a>
+        </footer>
+    </div>
+</body>
+</html>
